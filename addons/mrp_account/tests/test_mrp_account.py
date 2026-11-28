@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from odoo.addons.mrp.tests.common import TestMrpCommon
 from odoo.addons.mrp_account.tests.common import TestBomPriceCommon, TestBomPriceOperationCommon
-from odoo.tests import Form, tagged
+from odoo.tests import Form, freeze_time, tagged
 from odoo.tests.common import new_test_user
 from odoo.tools import float_compare, float_round
 from odoo import Command, fields
@@ -802,6 +802,17 @@ class TestMrpAccountWorkorder(TestBomPriceOperationCommon):
             len(labour_moves), 1,
             "Labor entry should not be duplicated when backorder=always",
         )
+
+    def test_mrp_user_produces_mo_while_the_clock_moves_on(self):
+        """ Marking an order done dates its done moves again with the clock. Once the clock
+        has moved on since their completion, that replays their valuation, whose correction
+        entries a manufacturing user without accounting rights may not create.
+        """
+        mrp_user = new_test_user(self.env, 'temp_mrp_user_clock', 'mrp.group_mrp_user')
+        with freeze_time(fields.Datetime.now(), auto_tick_seconds=1):
+            mo_1 = self._create_mo(self.bom_1, 1)
+            mo_1.with_user(mrp_user).button_mark_done()
+        self.assertEqual(mo_1.state, 'done')
 
     def test_mrp_user_with_timesheet_permissions_can_produce_mo(self):
         """ Test that an MRP user with timesheet access but without accounting rights
