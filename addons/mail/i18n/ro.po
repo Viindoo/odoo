@@ -19,18 +19,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 17:36+0000\n"
-"PO-Revision-Date: 2026-08-02 13:25+0000\n"
-"Last-Translator: Adrian Cocos <adrian.cocos@capps.ai>\n"
-"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-19/mail/ro/"
-">\n"
+"POT-Creation-Date: 2026-11-27 18:33+0000\n"
+"PO-Revision-Date: 2026-11-28 16:45+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-19/mail/"
+"ro/>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.6.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_ir_actions_server__followers_type
@@ -44,10 +44,10 @@ msgid ""
 "        "
 msgstr ""
 "\n"
-"            - Următori specifici: selectați contacte specifice pentru a "
-"adauga/șterge din urmăritorii înregistrării.\n"
-"            - Următori dinamici: toate contactele din câmpul înregistrării "
-"vor fi adăugate/șterse din urmăritori.\n"
+"            - Urmăritori specifici: selectați contactele care vor fi "
+"adăugate sau eliminate din lista de urmăritori ai înregistrării.\n"
+"            - Urmăritori dinamici: toate contactele din câmpul selectat al "
+"înregistrării vor fi adăugate sau eliminate din lista de urmăritori.\n"
 "        "
 
 #. module: mail
@@ -320,7 +320,7 @@ msgstr "%(user)s a șters firul „%(thread_name)s”"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/web/discuss_core_web_service.js:0
 msgid "%(user)s just connected for the first time. Wish them luck!"
-msgstr ""
+msgstr "%(user)s tocmai s-a conectat pentru prima dată. Succes!"
 
 #. module: mail
 #. odoo-python
@@ -433,13 +433,13 @@ msgstr "&amp;nbsp;&amp;nbsp;"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/composer.xml:0
 msgid "(Keep formatting)"
-msgstr ""
+msgstr "(Păstrează formatarea)"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/composer.xml:0
 msgid "(Remove formatting)"
-msgstr ""
+msgstr "(Elimină formatarea)"
 
 #. module: mail
 #. odoo-javascript
@@ -505,7 +505,7 @@ msgstr "---------- Mesaj redirecționat ----------"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/search_message_result.js:0
 msgid "1 message found"
-msgstr ""
+msgstr "1 mesaj găsit"
 
 #. module: mail
 #. odoo-javascript
@@ -636,7 +636,7 @@ msgstr "<span class=\"d-block w-75 py-2\">Text buton</span>"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_kanban
 msgid "<span class=\"fw-bold me-1\">Credential:</span>"
-msgstr "<span class=\"fw-bold me-1\">Credential:</span>"
+msgstr "<span class=\"fw-bold me-1\">Date de autentificare:</span>"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_kanban
@@ -646,7 +646,7 @@ msgstr "<span class=\"fw-bold me-1\">Tip:</span>"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_kanban
 msgid "<span class=\"fw-bold me-1\">URI:</span>"
-msgstr ""
+msgstr "<span class=\"fw-bold me-1\">URI:</span>"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_kanban
@@ -670,6 +670,8 @@ msgid ""
 "<span class=\"o_form_label fw-bold\" invisible=\"not "
 "has_external_mail_server\">Outgoing Mail Server</span>"
 msgstr ""
+"<span class=\"o_form_label fw-bold\" invisible=\"not "
+"has_external_mail_server\">Server de e-mail de ieșire</span>"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_form_popup
@@ -733,6 +735,8 @@ msgid ""
 "<span style=\"font-weight: bold\">\n"
 "                    Browser:</span>"
 msgstr ""
+"<span style=\"font-weight: bold\">\n"
+"                    Browser:</span>"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.account_security_alert
@@ -1248,6 +1252,9 @@ msgid ""
 "GIF API key (service shutdown on June 30, 2026), please replace it here with "
 "a Klipy GIF API key"
 msgstr ""
+"Adaugă o cheie API Klipy GIF pentru a activa suportul GIF. Dacă foloseai o "
+"cheie API Tenor GIF (serviciul s-a închis la 30 iunie 2026), înlocuiește-o "
+"aici cu o cheie API Klipy GIF."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__tenor_api_key
@@ -1257,6 +1264,10 @@ msgid ""
 "If you were using a Tenor GIF API key (service shutdown on June 30, 2026), "
 "please replace it here with a Klipy GIF API key"
 msgstr ""
+"Adaugă o cheie API Klipy GIF pentru a activa suportul GIF. https://"
+"docs.klipy.com/getting-started\n"
+"Dacă foloseai o cheie API Tenor GIF (serviciul s-a închis la 30 iunie 2026), "
+"înlocuiește-o aici cu o cheie API Klipy GIF."
 
 #. module: mail
 #. odoo-javascript
@@ -1295,7 +1306,7 @@ msgstr "Adaugă contacte"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_scheduled_message_view_form
 msgid "Add contacts to notify..."
-msgstr "Adaugați contactele pentru a fi înștiințate..."
+msgstr "Adăugați contacte de notificat…"
 
 #. module: mail
 #. odoo-javascript
@@ -1364,7 +1375,7 @@ msgstr "Opțiuni Avansate"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/web/thread_actions.js:0
 msgid "Advanced Settings"
-msgstr "Configurari Avansate"
+msgstr "Setări avansate"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity_plan_template__delay_from__after_plan_date
@@ -1899,8 +1910,8 @@ msgstr "Mesaj automat"
 msgid ""
 "Automatically schedule this activity once the current one is marked as done."
 msgstr ""
-"Planifică automat această activitate odată ce activitatea curentă este "
-"marcată"
+"Planificați automat această activitate după ce cea curentă este marcată ca "
+"finalizată."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_type_view_form
@@ -1969,7 +1980,7 @@ msgstr "Avertisment de performanță pentru estomparea fundalului"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/blur_manager.js:0
 msgid "Background blur could not be loaded"
-msgstr ""
+msgstr "Nu s-a putut încărca estomparea fundalului"
 
 #. module: mail
 #. odoo-javascript
@@ -2199,7 +2210,7 @@ msgstr "Browser"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/device_select.xml:0
 msgid "Browser Default"
-msgstr ""
+msgstr "Implicit browser"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_push_device__endpoint
@@ -2232,7 +2243,7 @@ msgstr "În ordinea priorității serverului"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/composer.js:0
 msgid "CMD"
-msgstr ""
+msgstr "CMD"
 
 #. module: mail
 #. odoo-javascript
@@ -2482,7 +2493,7 @@ msgstr "Recipiente Copii Carbon"
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_template__email_cc
 msgid "Carbon copy recipients (placeholders may be used here)"
-msgstr "Destinatari cc (copie carbon) (aici puteti folosi inlocuitori)"
+msgstr "Destinatari CC (copie carbon; puteți folosi substituenți aici)"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_company__catchall_formatted
@@ -2533,7 +2544,7 @@ msgstr "Tip de înlănțuire"
 #. module: mail
 #: model:ir.actions.act_window,name:mail.action_res_users_my_fullpage
 msgid "Change My Preferences"
-msgstr "Schimba Preferintele mele"
+msgstr "Modifică preferințele mele"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_activity__activity_decoration
@@ -2813,8 +2824,8 @@ msgstr "ID-uri separate de virgule ale partenerilor destinatari"
 msgid ""
 "Comma-separated ids of recipient partners (placeholders may be used here)"
 msgstr ""
-"Id-uri despărțite prin virgule ale partenerilor destinatari (aici pot fi "
-"folositi înlocuitori)"
+"ID-urile partenerilor destinatari, separate prin virgulă (se pot folosi "
+"substituenți aici)"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_template_preview__email_to
@@ -2972,7 +2983,7 @@ msgstr "Conexiunea a eșuat: %s"
 #. odoo-python
 #: code:addons/mail/models/fetchmail.py:0
 msgid "Connection test failed: %s"
-msgstr "Test de Conexiune a esuat: %s"
+msgstr "Testul conexiunii a eșuat: %s"
 
 #. module: mail
 #. odoo-javascript
@@ -3000,8 +3011,8 @@ msgid ""
 "Connections are encrypted with SSL/TLS through a dedicated port (default: "
 "IMAPS=993, POP3S=995)"
 msgstr ""
-"Legaturile sunt codificate cu SSL/TLS printr-un port dedicat (implicit: "
-"IMAPS=993, POP3S=995)"
+"Conexiunile sunt criptate prin SSL/TLS, folosind un port dedicat (implicit: "
+"IMAPS=993, POP3S=995)."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__reply_to_force_new
@@ -3075,7 +3086,7 @@ msgstr "Conținut"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/composer.xml:0
 msgid "Continue with Full Composer?"
-msgstr ""
+msgstr "Continui cu compozitorul complet?"
 
 #. module: mail
 #. odoo-javascript
@@ -3353,12 +3364,12 @@ msgstr "Server ICE personalizat cu Twilio"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Custom ICE Servers"
-msgstr ""
+msgstr "Servere ICE personalizate"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Custom SFU Server"
-msgstr ""
+msgstr "Server SFU personalizat"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_template__template_category__custom_template
@@ -3602,7 +3613,7 @@ msgstr "Utilizator implicit"
 #: model:ir.model.fields,help:mail.field_fetchmail_server__priority
 msgid "Defines the order of processing, lower values mean higher priority"
 msgstr ""
-"Defineste ordinea procesarii, valorile mai mici inseamna prioritate mai mare"
+"Definește ordinea procesării; valorile mai mici indică o prioritate mai mare."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_type__delay_label
@@ -3612,7 +3623,7 @@ msgstr "Etichetă întârziere"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_type__delay_from
 msgid "Delay Type"
-msgstr "Tip intarziere"
+msgstr "Tipul întârzierii"
 
 #. module: mail
 #. odoo-javascript
@@ -3624,7 +3635,7 @@ msgstr "Întârziere după eliberarea apăsării pentru a vorbi"
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_unit
 #: model:ir.model.fields,field_description:mail.field_mail_activity_type__delay_unit
 msgid "Delay units"
-msgstr "Ore intarziere"
+msgstr "Unități pentru întârziere"
 
 #. module: mail
 #. odoo-javascript
@@ -3912,8 +3923,8 @@ msgid ""
 "Display an option on related documents to open a composition wizard with "
 "this template"
 msgstr ""
-"Afișează o opțiune în documentele asociate pentru a deschide un wizard de "
-"compoziite cu acest sablon"
+"Afișează în documentele asociate o opțiune pentru deschiderea asistentului "
+"de redactare cu acest șablon."
 
 #. module: mail
 #. odoo-javascript
@@ -4233,7 +4244,7 @@ msgstr "Culoare buton e-mail"
 #: model:ir.model.fields,field_description:mail.field_res_company__email_primary_color
 #: model:ir.model.fields,field_description:mail.field_res_config_settings__email_primary_color
 msgid "Email Button Text"
-msgstr ""
+msgstr "Text buton email"
 
 #. module: mail
 #: model:ir.model,name:mail.model_mail_thread_cc
@@ -4282,7 +4293,7 @@ msgstr "Șablon email"
 #. module: mail
 #: model:ir.model,name:mail.model_mail_template_preview
 msgid "Email Template Preview"
-msgstr "Previzualizare Sablon email"
+msgstr "Previzualizare șablon de e-mail"
 
 #. module: mail
 #: model:ir.actions.act_window,name:mail.action_email_template_tree_all
@@ -4388,19 +4399,19 @@ msgstr "Email-uri"
 #: model:ir.model.fields,field_description:mail.field_mail_mail__incoming_email_cc
 #: model:ir.model.fields,field_description:mail.field_mail_message__incoming_email_cc
 msgid "Emails Cc"
-msgstr ""
+msgstr "Emailuri Cc"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_mail__incoming_email_to
 #: model:ir.model.fields,field_description:mail.field_mail_message__incoming_email_to
 msgid "Emails To"
-msgstr ""
+msgstr "Emailuri To"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/views/fields/mail_server_configurator_selection/mail_server_configurator_selection.xml:0
 msgid "Emails sent via"
-msgstr ""
+msgstr "Emailuri trimise prin"
 
 #. module: mail
 #. odoo-javascript
@@ -4434,7 +4445,7 @@ msgstr "Activare Urmărire Comandată"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_call_history__end_dt
 msgid "End Dt"
-msgstr ""
+msgstr "Dată sfârșit"
 
 #. module: mail
 #. odoo-javascript
@@ -4644,6 +4655,13 @@ msgid ""
 "Template Source Snippet:\n"
 "%(template_src)s"
 msgstr ""
+"Șablonul QWeb pentru %(template_label)s nu a putut fi generat\n"
+"Model țintă: %(model_name)s\n"
+"Context lingvistic: %(lang_context)s\n"
+"Eroare: %(error_details)s\n"
+"\n"
+"Fragment din sursa șablonului:\n"
+"%(template_src)s"
 
 #. module: mail
 #. odoo-python
@@ -4652,6 +4670,8 @@ msgid ""
 "Failed to render inline_template template: %(template_txt)s\n"
 "Error details: %(error)s"
 msgstr ""
+"Șablonul inline_template nu a putut fi generat: %(template_txt)s\n"
+"Detalii eroare: %(error)s"
 
 #. module: mail
 #. odoo-python
@@ -4783,7 +4803,8 @@ msgstr "Câmpuri"
 #: model:ir.model.fields,help:mail.field_template_reset_mixin__template_fs
 msgid "File from where the template originates. Used to reset broken template."
 msgstr ""
-"Fișierul din care provine șablonul. Utilizat pentru a reseta șabloanele"
+"Fișierul din care provine șablonul. Este utilizat pentru a reseta un șablon "
+"defect."
 
 #. module: mail
 #. odoo-javascript
@@ -4977,13 +4998,13 @@ msgid ""
 "For Static values, the value will be used directly without evaluation, "
 "e.g.`42` or `My custom name` or the selected record."
 msgstr ""
-"For Python expressions, this field may hold a Python expression that can use "
-"the same values as for the code field on the server action,e.g. "
-"`env.user.name` to set the current user's name as the value or `record.id` "
-"to set the ID of the record on which the action is run.\n"
+"Pentru expresiile Python, acest câmp poate conține o expresie care folosește "
+"aceleași valori ca și câmpul de cod al acțiunii de server, de exemplu "
+"`env.user.name` pentru numele utilizatorului curent sau `record.id` pentru "
+"ID-ul înregistrării vizate.\n"
 "\n"
-"For Static values, the value will be used directly without evaluation, "
-"e.g.`42` or `My custom name` or the selected record."
+"Pentru valorile statice, valoarea este folosită direct, fără evaluare, de "
+"exemplu `42`, `My custom name` sau înregistrarea selectată."
 
 #. module: mail
 #. odoo-python
@@ -5012,7 +5033,7 @@ msgstr "E-mail formatat"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/composer.xml:0
 msgid "Formatting can only be restored in Full Composer."
-msgstr ""
+msgstr "Formatarea poate fi restaurată doar în editorul complet."
 
 #. module: mail
 #. odoo-javascript
@@ -5265,12 +5286,12 @@ msgstr "Are mesaj"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_template_preview__has_several_languages_installed
 msgid "Has Several Languages Installed"
-msgstr ""
+msgstr "Are mai multe limbi instalate"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_ir_attachment__has_thumbnail
 msgid "Has Thumbnail"
-msgstr ""
+msgstr "Are miniatură"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_schedule__has_warning
@@ -5331,7 +5352,7 @@ msgstr "Ascunde toate conversațiile"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_invitation.js:0
 msgid "Hide camera preview"
-msgstr ""
+msgstr "Ascunde previzualizarea camerei"
 
 #. module: mail
 #. odoo-javascript
@@ -5350,8 +5371,8 @@ msgstr "Ascundeți subtipul în opțiunile de urmărire"
 msgid ""
 "Hide to public / portal users, independently from subtype configuration."
 msgstr ""
-"Ascundeți utilizatorii publicului / portalului, independent de configurația "
-"subtipului."
+"Ascundeți mesajul pentru utilizatorii publici/portal, indiferent de "
+"configurarea subtipului."
 
 #. module: mail
 #. odoo-javascript
@@ -5387,7 +5408,7 @@ msgstr "Server ICE"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_form
 msgid "ICE Server Configuration"
-msgstr ""
+msgstr "Configurare servere ICE"
 
 #. module: mail
 #: model:ir.actions.act_window,name:mail.action_ice_servers
@@ -5571,7 +5592,7 @@ msgstr "Id-urile resurselor urmărite"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_email_server_search
 msgid "If SSL required."
-msgstr "Daca SSL este necesar."
+msgstr "Dacă este necesar SSL."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_discuss_channel__message_needaction
@@ -5715,6 +5736,8 @@ msgid ""
 "If you were using a Tenor API key, please replace it with a Klipy API key in "
 "the General Settings."
 msgstr ""
+"Dacă foloseați o cheie API Tenor, înlocuiți-o cu o cheie API Klipy în Setări "
+"generale."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel__image_128
@@ -5792,7 +5815,7 @@ msgstr "Server Intrare E-mail-uri"
 #: code:addons/mail/static/src/core/web/store_service_patch.js:0
 #: model:ir.model.fields.selection,name:mail.selection__mail_notification__notification_type__inbox
 msgid "Inbox"
-msgstr "Casuța poștală"
+msgstr "Căsuță poștală"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_message__message_type__email
@@ -6268,13 +6291,12 @@ msgid ""
 "- auth: The auth value should be treated as a secret and not shared outside "
 "of Odoo"
 msgstr ""
-"Se referă la cheile browserului utilizate de notificare: \n"
-"- p256dh: este cheia publică de abonament generată de browser. Browserul "
-"va \n"
-"          va păstra secretă cheia privată și o va utiliza pentru decriptarea "
-"încărcăturii\n"
-"- auth: Valoarea auth trebuie tratată ca un secret și nu trebuie partajată "
-"în afara Odoo"
+"Se referă la cheile browserului utilizate pentru notificări: \n"
+"- p256dh: cheia publică a abonamentului, generată de browser. Browserul "
+"păstrează cheia privată secretă și o folosește\n"
+"          pentru decriptarea conținutului.\n"
+"- auth: valoarea auth trebuie tratată ca secret și nu trebuie partajată în "
+"afara Odoo"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_tracking_duration_mixin__duration_tracking
@@ -6312,7 +6334,7 @@ msgstr "Alătură-te apelului video"
 #. module: mail
 #: model:ir.actions.act_window,name:mail.discuss_channel_action_view
 msgid "Join a group"
-msgstr "Alaturați-vă unui grup"
+msgstr "Alăturați-vă unui grup"
 
 #. module: mail
 #. odoo-javascript
@@ -6353,7 +6375,7 @@ msgstr "KB"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_fetchmail_server__attach
 msgid "Keep Attachments"
-msgstr "Pastrați Atașamentele"
+msgstr "Păstrați atașamentele"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__auto_delete_keep_log
@@ -6393,12 +6415,12 @@ msgstr "Cu stimă"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_config_settings__tenor_api_key
 msgid "Klipy API key"
-msgstr ""
+msgstr "Cheie API Klipy"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid "Klipy GIF API key"
-msgstr ""
+msgstr "Cheie API Klipy GIF"
 
 #. module: mail
 #. odoo-javascript
@@ -6419,7 +6441,7 @@ msgstr "Limba"
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_message_translation__target_lang
 msgid "Language code used as the target for the translation request."
-msgstr ""
+msgstr "Codul limbii folosit ca țintă pentru cererea de traducere."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_email_server_form
@@ -6851,7 +6873,7 @@ msgstr "Mail Mixin Compozitor"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_notification__mail_email_address
 msgid "Mail Email Address"
-msgstr ""
+msgstr "Adresă de e-mail"
 
 #. module: mail
 #. odoo-javascript
@@ -6917,7 +6939,7 @@ msgstr "Resetare Șablon Mail"
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Mail Template: '%(name)s' (ID: %(record_id)s)"
-msgstr ""
+msgstr "Șablon de e-mail: „%(name)s” (ID: %(record_id)s)"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.model_search_view
@@ -7057,7 +7079,7 @@ msgstr "Efectuat"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/thread_actions.js:0
 msgid "Mark Read"
-msgstr ""
+msgstr "Marchează ca citit"
 
 #. module: mail
 #. odoo-javascript
@@ -7088,7 +7110,7 @@ msgstr "Marchează ca efectuat"
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Mass Mailing Template: '%(name)s' (ID: %(record_id)s)"
-msgstr ""
+msgstr "Șablon de e-mailing în masă: „%(name)s” (ID: %(record_id)s)"
 
 #. module: mail
 #. odoo-javascript
@@ -7133,9 +7155,8 @@ msgid ""
 "Members of those groups will automatically added as followers. Note that "
 "they will be able to manage their subscription manually if necessary."
 msgstr ""
-"Membrii acelor grupuri vor fi adaugați automat ca persoane interesate. "
-"Observați că ei vor putea să își gestioneze manual abonamentul dacă este "
-"nevoie."
+"Membrii acestor grupuri vor fi adăugați automat ca urmăritori. Rețineți că, "
+"dacă este necesar, își vor putea gestiona manual abonamentul."
 
 #. module: mail
 #. odoo-javascript
@@ -7210,7 +7231,7 @@ msgstr "Mesaj copiat!"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "Message Copy Failed (Permission denied?)!"
-msgstr ""
+msgstr "Copierea mesajului a eșuat (permisiune refuzată?)!"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel__message_has_error
@@ -7249,7 +7270,7 @@ msgstr "Copierea linkului mesajului a eșuat (Permisiune refuzată?)!"
 #: model:ir.model.fields,field_description:mail.field_mail_mail__message_link_preview_ids
 #: model:ir.model.fields,field_description:mail.field_mail_message__message_link_preview_ids
 msgid "Message Link Preview"
-msgstr ""
+msgstr "Previzualizare link mesaj"
 
 #. module: mail
 #: model:ir.model,name:mail.model_mail_notification
@@ -7403,7 +7424,7 @@ msgstr "Căutare Mesaje"
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_call_history_message_id_unique_constraint
 msgid "Messages can only be linked to one call history"
-msgstr ""
+msgstr "Mesajele pot fi legate de un singur istoric de apeluri"
 
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_channel_from_message_id_unique
@@ -7441,7 +7462,7 @@ msgstr "Metadate pentru atașamentele vocale"
 #: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
 #: code:addons/mail/static/src/discuss/call/common/quick_voice_settings.xml:0
 msgid "Microphone"
-msgstr ""
+msgstr "Microfon"
 
 #. module: mail
 #. odoo-javascript
@@ -7739,7 +7760,7 @@ msgstr "Sumarul următoarei activități"
 #: model:ir.model.fields,field_description:mail.field_res_partner__activity_type_id
 #: model:ir.model.fields,field_description:mail.field_res_users__activity_type_id
 msgid "Next Activity Type"
-msgstr "Tip de activitate urmatoare"
+msgstr "Tipul activității următoare"
 
 #. module: mail
 #. odoo-javascript
@@ -7781,7 +7802,7 @@ msgstr "Niciun urmăritor"
 #. module: mail
 #: model_terms:ir.actions.act_window,help:mail.action_ice_servers
 msgid "No ICE servers found. Let's create one!"
-msgstr ""
+msgstr "Nu s-a găsit niciun server ICE. Să creăm unul!"
 
 #. module: mail
 #. odoo-javascript
@@ -7802,7 +7823,7 @@ msgstr "Nicio activitate."
 #. module: mail
 #: model_terms:ir.actions.act_window,help:mail.mail_canned_response_action
 msgid "No canned response found. Let's create one!"
-msgstr ""
+msgstr "Nu s-a găsit niciun răspuns predefinit. Să creăm unul!"
 
 #. module: mail
 #. odoo-javascript
@@ -7820,13 +7841,13 @@ msgstr "Nicio conversație găsită"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/public_web/discuss_content.xml:0
 msgid "No conversation selected."
-msgstr "Nicio conversație selectată"
+msgstr "Nicio conversație nu este selectată."
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/messaging_menu_patch.xml:0
 msgid "No conversation yet..."
-msgstr "Nicio conversație încă"
+msgstr "Încă nu există nicio conversație..."
 
 #. module: mail
 #. odoo-python
@@ -7844,7 +7865,7 @@ msgstr "Fără mesaje istorice"
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "No language detected in context"
-msgstr ""
+msgstr "Nu a fost detectată nicio limbă în context"
 
 #. module: mail
 #. odoo-javascript
@@ -7856,7 +7877,7 @@ msgstr "Niciun record legat"
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "No mail server configured"
-msgstr ""
+msgstr "Niciun server de email configurat"
 
 #. module: mail
 #. odoo-javascript
@@ -7868,7 +7889,7 @@ msgstr "Nu s-au găsit mesaje"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public/welcome_page.xml:0
 msgid "No one else is here."
-msgstr ""
+msgstr "Nu mai este nimeni aici."
 
 #. module: mail
 #. odoo-python
@@ -7940,7 +7961,7 @@ msgstr "Niciun utilizator găsit care nu este deja membru al acestui canal."
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/channel_invitation.xml:0
 msgid "No user found."
-msgstr ""
+msgstr "Nu s-a găsit niciun utilizator."
 
 #. module: mail
 #. odoo-javascript
@@ -7967,7 +7988,7 @@ msgstr "Fără"
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_mail
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_simple_modif_mail
 msgid "None planned"
-msgstr ""
+msgstr "Nimic planificat"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_gateway_allowed__email_normalized
@@ -8127,7 +8148,7 @@ msgstr "Anunță autorul"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__notify_author_mention
 msgid "Notify Author Mention"
-msgstr ""
+msgstr "Notifică mențiunea autorului"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_followers_edit__notify
@@ -8137,7 +8158,7 @@ msgstr "Notifică destinatarii"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__notify_skip_followers
 msgid "Notify Skip Followers"
-msgstr ""
+msgstr "Notifică fără urmăritori"
 
 #. module: mail
 #. odoo-javascript
@@ -8156,7 +8177,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/composer.xml:0
 msgid "Notify users with this role"
-msgstr ""
+msgstr "Notifică utilizatorii cu acest rol"
 
 #. module: mail
 #. odoo-javascript
@@ -8288,7 +8309,7 @@ msgstr "Deconectat - %(offline_count)s"
 #: model:ir.model.fields,field_description:mail.field_res_partner__offline_since
 #: model:ir.model.fields,field_description:mail.field_res_users__offline_since
 msgid "Offline since"
-msgstr ""
+msgstr "Offline din"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_tracking_value__old_value_char
@@ -8343,6 +8364,7 @@ msgid ""
 "One or more attachments do not exist, or you do not have the rights to "
 "access them."
 msgstr ""
+"Unul sau mai multe atașamente nu există sau nu ai drepturi de acces la ele."
 
 #. module: mail
 #. odoo-javascript
@@ -8369,7 +8391,7 @@ msgstr "Online - %(online_count)s"
 #. odoo-python
 #: code:addons/mail/controllers/attachment.py:0
 msgid "Only PDF files can have thumbnail."
-msgstr ""
+msgstr "Doar fișierele PDF pot avea miniatură."
 
 #. module: mail
 #. odoo-python
@@ -8380,8 +8402,9 @@ msgstr "Numai administratorii sunt autorizați să exporte mesaje de poștă"
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_message.py:0
-msgid "Only administrators can modify 'model' and 'res_id' fields."
-msgstr "Doar administratorii pot modifica câmpurile 'model' și 'res_id'."
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr ""
 
 #. module: mail
 #. odoo-python
@@ -8398,13 +8421,13 @@ msgstr "Numai utilizatorii interni pot primi notificări în Odoo"
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "Only internal users can configure a personal mail server."
-msgstr ""
+msgstr "Numai utilizatorii interni pot configura un server de email personal."
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "Only internal users can configure personal mail servers."
-msgstr ""
+msgstr "Numai utilizatorii interni pot configura servere de email personale."
 
 #. module: mail
 #. odoo-python
@@ -8442,6 +8465,11 @@ msgid ""
 "\n"
 "Correct it and try again."
 msgstr ""
+"Hopa! Nu am putut salva șablonul din cauza unei probleme.\n"
+"\n"
+"Eroare: %(error_details)s\n"
+"\n"
+"Corecteaz-o și încearcă din nou."
 
 #. module: mail
 #. odoo-javascript
@@ -8534,9 +8562,9 @@ msgid ""
 "attached, even if they did not reply to it. If set, this will disable the "
 "creation of new records completely."
 msgstr ""
-"Id-ul optional al unei înregistrări la care vor fi atașate toate mesajele "
-"primite, chiar dacă nu i-au răspuns. Dacă este setat, acesta va dezactiva "
-"complet crearea de înregistrări noi."
+"ID-ul opțional al unui fir de discuție (înregistrare) la care vor fi atașate "
+"toate mesajele primite, chiar dacă expeditorii nu au răspuns la acesta. Dacă "
+"este specificat, se dezactivează complet crearea de înregistrări noi."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_notification__mail_mail_id
@@ -8550,8 +8578,8 @@ msgid ""
 "Optional preferred server for outgoing mails. If not set, the highest "
 "priority one will be used."
 msgstr ""
-"Server optional preferat pentru trimiterea e-mail-urilor. Daca nu este "
-"setat, va fi folosit cel cu prioritatea cea mai mare."
+"Server preferat pentru mesajele de e-mail trimise. Dacă nu este specificat, "
+"se va folosi serverul cu prioritatea cea mai mare."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_compose_message__lang
@@ -8615,34 +8643,34 @@ msgstr "În caz contrar, poți gnora acest e-mail."
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_users__out_of_office_from
 msgid "Out Of Office From"
-msgstr ""
+msgstr "În afara biroului din"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_users__out_of_office_to
 msgid "Out Of Office To"
-msgstr ""
+msgstr "În afara biroului până la"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_users__is_out_of_office
 msgid "Out of Office"
-msgstr ""
+msgstr "În afara biroului"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_mail
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_simple_modif_mail
 msgid "Out-of-office"
-msgstr ""
+msgstr "În afara biroului"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_message__message_type__out_of_office
 msgid "Out-of-office Message"
-msgstr ""
+msgstr "Mesaj de absență"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/message.js:0
 msgid "Out-of-office message"
-msgstr ""
+msgstr "Mesaj de absență"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_mail__state__outgoing
@@ -8672,7 +8700,7 @@ msgstr "Outgoing Mail Server"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_users__outgoing_mail_server_type
 msgid "Outgoing Mail Server Type"
-msgstr ""
+msgstr "Tipul serverului de e-mail de ieșire"
 
 #. module: mail
 #: model:ir.model,name:mail.model_mail_mail
@@ -8757,12 +8785,12 @@ msgstr "Proprietar"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__owner_limit_count
 msgid "Owner Limit Count"
-msgstr ""
+msgstr "Limită de număr per proprietar"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_ir_mail_server__owner_limit_time
 msgid "Owner Limit Time"
-msgstr ""
+msgstr "Limită de timp per proprietar"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_email_server_search
@@ -8855,7 +8883,7 @@ msgstr "Avatar participant"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
 msgid "Participant options"
-msgstr ""
+msgstr "Opțiuni participant"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel_member__partner_id
@@ -8870,7 +8898,7 @@ msgstr "Partener"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__partner_ids_all_have_email
 msgid "Partner Ids All Have Email"
-msgstr ""
+msgstr "Toți partenerii au email"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel__channel_partner_ids
@@ -8897,7 +8925,7 @@ msgstr "Lipiți cheia API"
 #: model:ir.model.fields,help:mail.field_ir_actions_server__update_path
 #: model:ir.model.fields,help:mail.field_ir_cron__update_path
 msgid "Path to the field to update, e.g. 'partner_id.name'"
-msgstr "Path to the field to update, e.g. 'partner_id.name'"
+msgstr "Calea către câmpul de actualizat, de exemplu 'partner_id.name'."
 
 #. module: mail
 #. odoo-javascript
@@ -8920,13 +8948,13 @@ msgstr "Avertisment de performanță:"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/delete_thread_dialog.xml:0
 msgid "Permanently delete this thread?"
-msgstr ""
+msgstr "Ștergi definitiv acest fir de discuție?"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/device_select.xml:0
 msgid "Permission Needed"
-msgstr ""
+msgstr "Este necesară permisiunea"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_partner__phone
@@ -8949,7 +8977,7 @@ msgstr "Alege o oră specifică"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_actions.js:0
 msgid "Picture in Picture"
-msgstr ""
+msgstr "Imagine în imagine"
 
 #. module: mail
 #. odoo-javascript
@@ -9008,7 +9036,7 @@ msgstr "Sinteza planului"
 #. odoo-python
 #: code:addons/mail/wizard/mail_activity_schedule.py:0
 msgid "Plan-based scheduling are available only on documents."
-msgstr ""
+msgstr "Programarea pe bază de plan este disponibilă numai pe documente."
 
 #. module: mail
 #. odoo-javascript
@@ -9154,7 +9182,7 @@ msgstr "Deschide atașamentele într-o fereastră separată"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/attachment_view.js:0
 msgid "Pop out is not supported on mobile."
-msgstr ""
+msgstr "Detașarea ferestrei nu este acceptată pe mobil."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_fetchmail_server__port
@@ -9306,10 +9334,10 @@ msgid ""
 "document type. This will create new documents for new conversations, or "
 "attach follow-up emails to the existing conversations (documents)."
 msgstr ""
-"Proceseaza fiecare e-mail primit ca parte a unei conversatii care corespunde "
-"acestui tip de document. Aceasta va crea documente noi pentru conversatiile "
-"noi, sau va atasa e-mail-uri de continuare conversatiilor existente "
-"(documente)."
+"Procesează fiecare e-mail primit ca parte a conversației corespunzătoare "
+"acestui tip de document. Se vor crea documente noi pentru conversațiile noi, "
+"iar e-mailurile ulterioare vor fi atașate conversațiilor (documentelor) "
+"existente."
 
 #. module: mail
 #. odoo-javascript
@@ -9371,7 +9399,7 @@ msgstr "Comandă rapidă Push-To-Talk"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/quick_voice_settings.xml:0
 msgid "Push-to-Talk"
-msgstr ""
+msgstr "Apasă și vorbește"
 
 #. module: mail
 #. odoo-javascript
@@ -9434,7 +9462,7 @@ msgstr "Ridică mâna"
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_users_settings_volumes__volume
 msgid "Ranges between 0.0 and 1.0, scale depends on the browser implementation"
-msgstr "Intre 0.0 și 1.0, scala depinde de implementarea browserului"
+msgstr "Între 0.0 și 1.0, scala depinde de implementarea browserului."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_message_reaction__guest_id
@@ -9985,7 +10013,7 @@ msgstr "SSL/TLS"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_search
 msgid "STUN"
-msgstr ""
+msgstr "STUN"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_partner__user_id
@@ -10165,18 +10193,18 @@ msgstr "Caută grupuri"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_search
 msgid "Search ICE Servers"
-msgstr ""
+msgstr "Caută servere ICE"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_email_server_search
 msgid "Search Incoming Mail Servers"
-msgstr "Cauta Servere Primire E-mail-uri"
+msgstr "Căutați servere de e-mail pentru primire"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/gif_picker/common/gif_picker.xml:0
 msgid "Search Klipy"
-msgstr ""
+msgstr "Caută în Klipy"
 
 #. module: mail
 #. odoo-javascript
@@ -10344,7 +10372,7 @@ msgstr "Văzut de:"
 #. odoo-javascript
 #: code:addons/mail/static/src/views/fields/activity_model_selector/activity_model_selector.js:0
 msgid "Select a Record To Link"
-msgstr ""
+msgstr "Selectează un Record de Legat"
 
 #. module: mail
 #. odoo-javascript
@@ -10369,6 +10397,8 @@ msgstr "Selectează un utilizator..."
 #: code:addons/mail/wizard/mail_activity_schedule.py:0
 msgid "Selected user '%(user)s' cannot upload documents on model '%(model)s'"
 msgstr ""
+"Utilizatorul selectat „%(user)s” nu poate încărca documente pe modelul „%"
+"(model)s”"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel__self_member_id
@@ -10387,7 +10417,7 @@ msgstr "Trimite"
 #. odoo-python
 #: code:addons/mail/models/ir_actions_server.py:0
 msgid "Send %(template_name)s"
-msgstr ""
+msgstr "Trimite %(template_name)s"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_mail_form
@@ -10398,7 +10428,7 @@ msgstr "Trimite și închide"
 #. odoo-javascript
 #: code:addons/mail/static/src/views/web/view_dialog/avatar_user_form_view_dialog.xml:0
 msgid "Send & New Invitation"
-msgstr ""
+msgstr "Trimite și invită din nou"
 
 #. module: mail
 #. odoo-javascript
@@ -10497,7 +10527,7 @@ msgstr "Trimite acest mesaj către marea coș de gunoi din cer?"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
 msgid "Sender & Recipients"
-msgstr ""
+msgstr "Expeditor și destinatari"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_template_preview__email_from
@@ -10510,9 +10540,9 @@ msgid ""
 "Sender address (placeholders may be used here). If not set, the default "
 "value will be the author's email alias if configured, or email address."
 msgstr ""
-"Adresa expeditorului (aici pot fi folosițe rezerve). Dacă nu este setat, "
-"valoarea implicită va fi aliasul de e-mail autor, dacă este configurat, sau "
-"adresa de e-mail."
+"Adresa expeditorului (se pot folosi substituenți). Dacă nu este specificată, "
+"se folosește aliasul de e-mail al autorului, dacă este configurat, sau "
+"adresa sa de e-mail."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
@@ -10552,7 +10582,7 @@ msgstr "Secvență"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_email_server_form
 msgid "Server & Login"
-msgstr "Server si Autentificare"
+msgstr "Server și autentificare"
 
 #. module: mail
 #: model:ir.model,name:mail.model_ir_actions_server
@@ -10633,12 +10663,16 @@ msgstr "Setați activ pe fals pentru a ascunde canalul fără a-l elimina."
 msgid ""
 "Set up your own server for large group calls by routing connections centrally"
 msgstr ""
+"Configurează propriul server pentru apeluri de grup mari, direcționând "
+"conexiunile central"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid ""
 "Set up your own server for small group calls using peer-to-peer connections"
 msgstr ""
+"Configurează propriul server pentru apeluri de grup mici, folosind conexiuni "
+"peer-to-peer"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_compose_message_wizard_form
@@ -10670,12 +10704,12 @@ msgstr "Partajat"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
 msgid "Shared with all users"
-msgstr ""
+msgstr "Partajat cu toți utilizatorii"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_canned_response__source
 msgid "Shortcut"
-msgstr "Shortcut (Comanda rapida)"
+msgstr "Comandă rapidă"
 
 #. module: mail
 #. odoo-javascript
@@ -10768,11 +10802,13 @@ msgid ""
 "Showing the first %(count)s messages found. Narrow your search or scroll to "
 "see more."
 msgstr ""
+"Se afișează primele %(count)s mesaje găsite. Restrânge căutarea sau "
+"derulează pentru a vedea mai multe."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_template__ref_ir_act_window
 msgid "Sidebar action"
-msgstr "Actiune bara laterala"
+msgstr "Acțiune în bara laterală"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_template__ref_ir_act_window
@@ -10780,8 +10816,8 @@ msgid ""
 "Sidebar action to make this template available on records of the related "
 "document model"
 msgstr ""
-"Bara laterala de acțiune pentru a face ca acest șablon sa fie disponibil în "
-"înregistrările modelului documentului asociat"
+"Acțiune în bara laterală pentru a face acest șablon disponibil în "
+"înregistrările modelului de document asociat."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_link_preview__og_site_name
@@ -10821,8 +10857,8 @@ msgid ""
 "Specify a field used to link the newly created record on the record used by "
 "the server action."
 msgstr ""
-"Specify a field used to link the newly created record on the record used by "
-"the server action."
+"Specificați un câmp care va fi utilizat pentru a lega înregistrarea nou "
+"creată de înregistrarea pe care se execută acțiunea de server."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_activity_plan__res_model
@@ -10842,8 +10878,8 @@ msgid ""
 "Specify which kind of record should be created. Set this field only to "
 "specify a different model than the base model."
 msgstr ""
-"Specify which kind of record should be created. Set this field only to "
-"specify a different model than the base model."
+"Specificați tipul de înregistrare care trebuie creată. Setați acest câmp "
+"numai dacă doriți să specificați un model diferit de modelul de bază."
 
 #. module: mail
 #. odoo-javascript
@@ -10903,7 +10939,7 @@ msgstr "Începeți o conversație"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/thread.js:0
 msgid "Started by %(authorName)s"
-msgstr ""
+msgstr "Început de %(authorName)s"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity__state
@@ -10934,8 +10970,8 @@ msgid ""
 "Planned: Future activities."
 msgstr ""
 "Stare bazată pe activități\n"
-"Întârziată: data scadentă este deja trecută\n"
-"Astăzi: activității pentru astăzi\n"
+"Întârziată: termenul scadent a trecut deja\n"
+"Astăzi: data activității este astăzi\n"
 "Planificate: activități viitoare."
 
 #. module: mail
@@ -11047,7 +11083,7 @@ msgstr "Subiect"
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_template__subject
 msgid "Subject (placeholders may be used here)"
-msgstr "Subiect (aici puteti folosi inlocuitori)"
+msgstr "Subiect (puteți folosi substituenți aici)"
 
 #. module: mail
 #. odoo-javascript
@@ -11225,7 +11261,7 @@ msgstr "Denumire Șablon"
 #. module: mail
 #: model:ir.actions.act_window,name:mail.mail_template_preview_action
 msgid "Template Preview"
-msgstr "Previzualizare Sablon"
+msgstr "Previzualizare șablon"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_template_preview__lang
@@ -11253,7 +11289,7 @@ msgstr "Crearea unui șablon din compozitor necesită un model valid."
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Template name not identified"
-msgstr ""
+msgstr "Numele șablonului nu a fost identificat"
 
 #. module: mail
 #. odoo-python
@@ -11294,7 +11330,7 @@ msgstr "Test"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_email_server_form
 msgid "Test & Confirm"
-msgstr "Testeaza & Confirma"
+msgstr "Testează și confirmă"
 
 #. module: mail
 #. odoo-javascript
@@ -11545,8 +11581,8 @@ msgid ""
 "The priority of the job, as an integer: 0 means higher priority, 10 means "
 "lower priority."
 msgstr ""
-"Prioritatea sarcinii, ca întreg: 0 înseamna o prioritate mai mare, 10 "
-"înseamnă o prioritate mai mică."
+"Prioritatea sarcinii este un număr întreg: 0 înseamnă prioritatea cea mai "
+"mare, iar 10, prioritatea cea mai mică."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_template_preview__scheduled_date
@@ -11639,12 +11675,12 @@ msgstr ""
 msgid ""
 "There was an error when trying to deliver your Email, please check your "
 "configuration."
-msgstr ""
+msgstr "A apărut o eroare la livrarea e-mailului tău, verifică configurarea."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.message_origin_link
 msgid "This"
-msgstr "Acestă"
+msgstr "Acest"
 
 #. module: mail
 #. odoo-javascript
@@ -11711,7 +11747,7 @@ msgstr "Această conversație nu are niciun mesaj fixat."
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/store_service.js:0
 msgid "This conversation isn’t available."
-msgstr ""
+msgstr "Această conversație nu este disponibilă."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_partner_view_form_inherit_mail
@@ -11746,19 +11782,19 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/thread.js:0
 msgid "This is the start of %(conversationName)s group"
-msgstr ""
+msgstr "Acesta este începutul grupului %(conversationName)s"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/thread.js:0
 msgid "This is the start of the #%(channelName)s channel"
-msgstr ""
+msgstr "Acesta este începutul canalului #%(channelName)s"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/thread.js:0
 msgid "This is the start of your direct chat with %(userName)s"
-msgstr ""
+msgstr "Acesta este începutul conversației tale directe cu %(userName)s"
 
 #. module: mail
 #. odoo-python
@@ -11771,6 +11807,7 @@ msgstr "Acest aspect pare să nu mai existe."
 #: code:addons/mail/static/src/js/rotting_mixin/rotting_widget.js:0
 msgid "This lead has been stuck in this stage for %(numberOfDays)s days."
 msgstr ""
+"Această oportunitate este blocată în această etapă de %(numberOfDays)s zile."
 
 #. module: mail
 #. odoo-javascript
@@ -11784,7 +11821,7 @@ msgstr "Acest mesaj a fost deja trimis."
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 #: code:addons/mail/static/src/core/common/message_model.js:0
 msgid "This message has been removed"
-msgstr ""
+msgstr "Acest mesaj a fost eliminat"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_compose_message__auto_delete
@@ -11795,9 +11832,9 @@ msgid ""
 "including from the Technical menu in the Settings, in order to preserve "
 "storage space of your Odoo database."
 msgstr ""
-"Această opțiune elimină definitiv orice urmă de e-mail după ce a fost "
-"trimisă, inclusiv din meniul Tehnic din Setări, pentru a păstra spațiul de "
-"stocare al bazei de date Odoo"
+"Această opțiune șterge definitiv toate urmele e-mailului după trimitere, "
+"inclusiv din meniul Tehnic din Setări, pentru a economisi spațiu în baza de "
+"date Odoo."
 
 #. module: mail
 #. odoo-javascript
@@ -11810,6 +11847,7 @@ msgstr "Această înregistrare are o activitate de excepție."
 #: code:addons/mail/static/src/js/rotting_mixin/rotting_widget.js:0
 msgid "This record has been stuck in this stage for %(numberOfDays)s days."
 msgstr ""
+"Această înregistrare este blocată în această etapă de %(numberOfDays)s zile."
 
 #. module: mail
 #. odoo-javascript
@@ -11835,12 +11873,13 @@ msgstr ""
 #: code:addons/mail/static/src/js/rotting_mixin/rotting_widget.js:0
 msgid "This task has been stuck in this stage for %(numberOfDays)s days."
 msgstr ""
+"Această sarcină este blocată în această etapă de %(numberOfDays)s zile."
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/store_service.js:0
 msgid "This thread is no longer available."
-msgstr ""
+msgstr "Acest fir de discuție nu mai este disponibil."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_search
@@ -11871,13 +11910,13 @@ msgstr "Fir"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/delete_thread_dialog.js:0
 msgid "Thread \"%(thread_name)s\" has been deleted"
-msgstr ""
+msgstr "Firul de discuție „%(thread_name)s” a fost șters"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/discuss_sidebar_categories.js:0
 msgid "Thread Actions"
-msgstr ""
+msgstr "Acțiuni pentru firul de discuție"
 
 #. module: mail
 #. odoo-javascript
@@ -11927,7 +11966,7 @@ msgstr "Fus orar"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
 msgid "Tip: Write /field to insert dynamic content!"
-msgstr ""
+msgstr "Sfat: scrie /câmp pentru a insera conținut dinamic!"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_ir_actions_server__activity_summary
@@ -11961,6 +12000,8 @@ msgid ""
 "To avoid the infinite mirror effect, please share a specific window or tab "
 "or another monitor."
 msgstr ""
+"Pentru a evita efectul de oglindire infinită, partajează o anumită fereastră "
+"sau filă ori un alt monitor."
 
 #. module: mail
 #. odoo-javascript
@@ -12068,7 +12109,7 @@ msgstr "De efectuat"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/quick_reaction_menu.xml:0
 msgid "Toggle Emoji Picker"
-msgstr ""
+msgstr "Comută selectorul de emoji"
 
 #. module: mail
 #. odoo-javascript
@@ -12111,7 +12152,7 @@ msgstr "Urmăriți destinatarii"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/search_message_input.js:0
 msgid "Tracked Changes"
-msgstr ""
+msgstr "Modificări urmărite"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_mail__tracking_value_ids
@@ -12164,10 +12205,16 @@ msgid "Translation Failure"
 msgstr "Eroare traducere"
 
 #. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/google_translate.py:0
+msgid "Translation service unavailable"
+msgstr "Serviciul de traducere nu este disponibil"
+
+#. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_from
 #: model:ir.model.fields,field_description:mail.field_mail_activity_type__triggered_next_type_id
 msgid "Trigger"
-msgstr "Declansati"
+msgstr "Declanșați"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity_type__chaining_type__trigger
@@ -12177,7 +12224,7 @@ msgstr "Declanșare activitate următoare"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_type_view_tree
 msgid "Triggered Next"
-msgstr ""
+msgstr "Următorul declanșat"
 
 #. module: mail
 #. odoo-javascript
@@ -12305,13 +12352,13 @@ msgstr "Neatribuit"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_view_search
 msgid "Unassigned Activities"
-msgstr ""
+msgstr "Activități neatribuite"
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_mail.py:0
 msgid "Unauthorized server for some of the sending mails."
-msgstr ""
+msgstr "Server neautorizat pentru unele dintre e-mailurile trimise."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_blacklist_view_form
@@ -12334,7 +12381,7 @@ msgstr "Nu audeți"
 #. odoo-python
 #: code:addons/mail/controllers/im_status.py:0
 msgid "Unexpected IM status %(status)s"
-msgstr ""
+msgstr "Stare IM neașteptată %(status)s"
 
 #. module: mail
 #. odoo-javascript
@@ -12368,7 +12415,7 @@ msgstr "Necunoscut"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/im_status_dropdown.js:0
 msgid "Unknown Status"
-msgstr ""
+msgstr "Stare necunoscută"
 
 #. module: mail
 #. odoo-python
@@ -12411,19 +12458,19 @@ msgstr "Fără nume"
 #. odoo-python
 #: code:addons/mail/models/mail_tracking_value.py:0
 msgid "Unnamed %(record_model_name)s (%(record_id)s)"
-msgstr ""
+msgstr "%(record_model_name)s fără nume (%(record_id)s)"
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Unnamed Mail Template"
-msgstr ""
+msgstr "Șablon de e-mail fără nume"
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_render_mixin.py:0
 msgid "Unnamed Mailing"
-msgstr ""
+msgstr "Mailing fără nume"
 
 #. module: mail
 #. odoo-javascript
@@ -12503,7 +12550,7 @@ msgstr "Fără titlu"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_followers_edit_form
 msgid "Update Followers"
-msgstr ""
+msgstr "Actualizează urmăritorii"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
@@ -12567,7 +12614,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.js:0
 msgid "Use Camera"
-msgstr ""
+msgstr "Folosește camera"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_config_settings__external_email_server_default
@@ -12583,18 +12630,18 @@ msgstr "Folosește implicit"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__use_exclusion_list
 msgid "Use Exclusion List"
-msgstr ""
+msgstr "Folosește lista de excludere"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.js:0
 msgid "Use Microphone"
-msgstr ""
+msgstr "Folosește microfonul"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_config_settings__use_sfu_server
 msgid "Use SFU server"
-msgstr ""
+msgstr "Folosește serverul SFU"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_config_settings__use_twilio_rtc_servers
@@ -12625,6 +12672,8 @@ msgid ""
 "Use canned responses to quickly insert prewritten messages with "
 "<i>::shortcut</i>. You can edit the text before sending."
 msgstr ""
+"Folosiți răspunsuri predefinite pentru a insera rapid mesaje scrise în "
+"prealabil cu <i>::scurtătură</i>. Puteți edita textul înainte de trimitere."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_discuss_channel_member__custom_notifications
@@ -12656,7 +12705,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.xml:0
 msgid "Use microphone and camera"
-msgstr ""
+msgstr "Folosește microfonul și camera"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_compose_message__template_id
@@ -12674,6 +12723,8 @@ msgid ""
 "Use your own servers for calls to manage heavy traffic and ensure "
 "reliability if Twilio is unavailable"
 msgstr ""
+"Folosiți propriile servere pentru apeluri, pentru a gestiona traficul intens "
+"și a asigura fiabilitatea dacă Twilio nu este disponibil"
 
 #. module: mail
 #: model_terms:ir.actions.act_window,help:mail.action_ice_servers
@@ -12681,6 +12732,8 @@ msgid ""
 "Use your own servers for calls to manage heavy traffic and ensure "
 "reliability if Twilio is unavailable."
 msgstr ""
+"Folosiți propriile servere pentru apeluri, pentru a gestiona traficul intens "
+"și a asigura fiabilitatea dacă Twilio nu este disponibil."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_alias_domain_view_form
@@ -12743,7 +12796,7 @@ msgstr "Câmp utilizator"
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_users__role_ids
 msgid "User Roles"
-msgstr ""
+msgstr "Roluri utilizator"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_users_settings_volumes__user_setting_id
@@ -12778,7 +12831,7 @@ msgstr "Tip de utilizator"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.ir_mail_server_view_form
 msgid "User email"
-msgstr ""
+msgstr "E-mail utilizator"
 
 #. module: mail
 #. odoo-javascript
@@ -12790,7 +12843,7 @@ msgstr "Utilizatorul este un bot"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/im_status.xml:0
 msgid "User is busy"
-msgstr ""
+msgstr "Utilizatorul este ocupat"
 
 #. module: mail
 #. odoo-javascript
@@ -12818,7 +12871,7 @@ msgstr "Utilizatorul nu trebuie să aibă GIF-uri favorite duplicate"
 #. module: mail
 #: model:ir.model,name:mail.model_mail_presence
 msgid "User/Guest Presence"
-msgstr ""
+msgstr "Prezență utilizator/invitat"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_fetchmail_server__user
@@ -12839,6 +12892,8 @@ msgid ""
 "Users are notified whenever one of their roles is @-mentioned in a "
 "conversation."
 msgstr ""
+"Utilizatorii sunt notificați ori de câte ori unul dintre rolurile lor este "
+"menționat cu @ într-o conversație."
 
 #. module: mail
 #. odoo-python
@@ -12863,6 +12918,7 @@ msgstr ""
 msgid ""
 "Using picture-in-picture lets you stay in the call while you do other things."
 msgstr ""
+"Cu imagine în imagine puteți rămâne în apel în timp ce faceți alte lucruri."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
@@ -12879,7 +12935,7 @@ msgstr ""
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_res_users__out_of_office_message
 msgid "Vacation Responder"
-msgstr ""
+msgstr "Răspuns automat de concediu"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_alias__alias_status__valid
@@ -12934,7 +12990,7 @@ msgstr "Video player:"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
 msgid "Video visible in the call tab"
-msgstr ""
+msgstr "Video vizibil în fila apelului"
 
 #. module: mail
 #. odoo-javascript
@@ -12986,7 +13042,7 @@ msgstr "Vezi toate activitățile"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_invitation.js:0
 msgid "View chat with %(channel_name)s"
-msgstr ""
+msgstr "Vezi chatul cu %(channel_name)s"
 
 #. module: mail
 #. odoo-javascript
@@ -12998,7 +13054,7 @@ msgstr "Vizualizați sau alăturați-vă canalelor"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_invitation.js:0
 msgid "View the %(channel_name)s channel"
-msgstr ""
+msgstr "Vezi canalul %(channel_name)s"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_activity_plan_view_form
@@ -13054,7 +13110,7 @@ msgstr "Setări voce"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
 msgid "Voice detection sensitivity"
-msgstr ""
+msgstr "Sensibilitatea detectării vocii"
 
 #. module: mail
 #. odoo-javascript
@@ -13145,7 +13201,7 @@ msgstr "Săptămâni"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/thread.js:0
 msgid "Welcome to #%(channelName)s!"
-msgstr ""
+msgstr "Bun venit pe #%(channelName)s!"
 
 #. module: mail
 #. odoo-javascript
@@ -13160,7 +13216,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/recipients_input_tags_list_popover.xml:0
 msgid "What's the email address of"
-msgstr ""
+msgstr "Care este adresa de e-mail a lui"
 
 #. module: mail
 #. odoo-javascript
@@ -13177,11 +13233,12 @@ msgid ""
 "Anywhere else, time values are computed according to the time offset of your "
 "web client."
 msgstr ""
-"When printing documents and exporting/importing data, time values are "
-"computed according to this timezone.\n"
-"If the timezone is not set, UTC (Coordinated Universal Time) is used.\n"
-"Anywhere else, time values are computed according to the time offset of your "
-"web client."
+"La imprimarea documentelor și la exportul sau importul datelor, valorile de "
+"timp sunt calculate în funcție de acest fus orar.\n"
+"Dacă fusul orar nu este setat, se utilizează UTC (Timpul universal coordonat)"
+".\n"
+"În celelalte cazuri, valorile de timp sunt calculate în funcție de diferența "
+"de fus orar a clientului web."
 
 #. module: mail
 #. odoo-python
@@ -13199,9 +13256,9 @@ msgid ""
 "attached to each processed message. This will usually double the size of "
 "your message database."
 msgstr ""
-"Daca o copie originala a fiecarui e-mail ar trebui sa fie pastrata pentru "
-"referinta si atasata fiecarui mesaj procesat. Acest lucru va dubla de obicei "
-"dimensiunea bazei de date a mesajelor."
+"Indică dacă trebuie păstrată o copie originală completă a fiecărui e-mail și "
+"atașată fiecărui mesaj procesat. Astfel, dimensiunea bazei de date a "
+"mesajelor se va dubla de obicei."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_fetchmail_server__attach
@@ -13209,13 +13266,13 @@ msgid ""
 "Whether attachments should be downloaded. If not enabled, incoming emails "
 "will be stripped of any attachments before being processed"
 msgstr ""
-"Daca ar trebui descarcate atasamentele. Daca nu este activat, e-mail-urilor "
-"primite li se vor indeparta orice atasamente inainte de a fi procesate."
+"Indică dacă atașamentele trebuie descărcate. Dacă opțiunea este dezactivată, "
+"atașamentele mesajelor primite vor fi eliminate înainte de procesare"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_mail_message_subtype__track_recipients
 msgid "Whether to display all the recipients or only the important ones."
-msgstr "Daca sa afiseze toti destinatarii sau doar pe cei importanti."
+msgstr "Indică dacă se afișează toți destinatarii sau doar cei importanți."
 
 #. module: mail
 #. odoo-javascript
@@ -13234,7 +13291,7 @@ msgstr "Scrie mesajul aici..."
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "Wrong email address %s."
-msgstr ""
+msgstr "Adresă de e-mail greșită %s."
 
 #. module: mail
 #. odoo-python
@@ -13336,7 +13393,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "You are not allowed to create a personal mail server."
-msgstr ""
+msgstr "Nu aveți dreptul să creați un server de e-mail personal."
 
 #. module: mail
 #. odoo-python
@@ -13348,7 +13405,7 @@ msgstr "Nu aveți permisiunea să trimiteți acest mesaj programat"
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "You are not allowed to test personal mail servers."
-msgstr ""
+msgstr "Nu aveți dreptul să testați servere de e-mail personale."
 
 #. module: mail
 #. odoo-python
@@ -13361,7 +13418,8 @@ msgstr "Nu aveți permisiunea de a încărca un atașament aici."
 #: code:addons/mail/static/src/core/common/thread_model.js:0
 msgid ""
 "You are the administrator of this channel. Are you sure you want to leave?"
-msgstr "Sunteți administratorul acestui canal. Esti sigur ca vrei sa pleci?"
+msgstr ""
+"Sunteți administratorul acestui canal. Sunteți sigur(ă) că doriți să plecați?"
 
 #. module: mail
 #. odoo-javascript
@@ -13393,19 +13451,19 @@ msgstr "Puteți discuta numai cu parteneri care au un utilizator dedicat."
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.js:0
 msgid "You can still turn off your %s anytime."
-msgstr ""
+msgstr "Poți dezactiva oricând opțiunea %s."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_partner__vat
 #: model:ir.model.fields,help:mail.field_res_users__vat
 msgid "You can use '/' to indicate that the customer has no Tax ID."
-msgstr ""
+msgstr "Puteți folosi „/” pentru a indica faptul că clientul nu are CIF."
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_alias_domain.py:0
 msgid "You cannot assign an empty domain name."
-msgstr ""
+msgstr "Nu puteți atribui un nume de domeniu gol."
 
 #. module: mail
 #. odoo-python
@@ -13474,18 +13532,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "You don't have access to invite users to this channel."
-msgstr ""
+msgstr "Nu aveți acces să invitați utilizatori pe acest canal."
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_thread.py:0
 msgid "You have been assigned to %s"
-msgstr "Ați fost asignat la %s"
+msgstr "Vi s-a atribuit %s"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.message_user_assigned
 msgid "You have been assigned to the"
-msgstr "Ați fost asignat la"
+msgstr "Vi s-a atribuit"
 
 #. module: mail
 #. odoo-javascript
@@ -13498,6 +13556,7 @@ msgstr "Ați fost invitat la #%s"
 #: code:addons/mail/models/mail_mail.py:0
 msgid "You may not create a message using another user's mail server."
 msgstr ""
+"Nu puteți crea un mesaj folosind serverul de e-mail al altui utilizator."
 
 #. module: mail
 #. odoo-python
@@ -13517,7 +13576,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/core/common/im_status_dropdown.xml:0
 msgid "You will not receive any notifications"
-msgstr ""
+msgstr "Nu veți primi nicio notificare"
 
 #. module: mail
 #. odoo-javascript
@@ -13580,7 +13639,7 @@ msgstr "Browserul dvs. nu suportă webRTC."
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/call/common/pip_banner.xml:0
 msgid "Your call is in another window."
-msgstr ""
+msgstr "Apelul dvs. este într-o altă fereastră."
 
 #. module: mail
 #. odoo-python
@@ -13589,6 +13648,8 @@ msgid ""
 "Your email address is used by an alias domain, and so you can not create a "
 "mail server for it."
 msgstr ""
+"Adresa dvs. de e-mail este folosită de un domeniu alias, deci nu puteți crea "
+"un server de e-mail pentru ea."
 
 #. module: mail
 #. odoo-javascript
@@ -13600,7 +13661,7 @@ msgstr "Numele dvs."
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_mail
 #: model_terms:ir.ui.view,arch_db:mail.view_users_form_simple_modif_mail
 msgid "Your out-of-office message..."
-msgstr ""
+msgstr "Mesajul dvs. de absență din birou..."
 
 #. module: mail
 #. odoo-python
@@ -13611,7 +13672,7 @@ msgstr "adresele asociate partenerilor înregistrați"
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity_type__delay_from__current_date
 msgid "after previous activity completion date"
-msgstr ""
+msgstr "după data finalizării activității anterioare"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity_type__delay_from__previous_activity
@@ -13698,7 +13759,7 @@ msgstr "codec:"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/discuss_command_palette.js:0
 msgid "conversations"
-msgstr ""
+msgstr "conversații"
 
 #. module: mail
 #. odoo-python
@@ -13867,25 +13928,25 @@ msgstr "de exemplu, Programează o întâlnire"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_compose_message_wizard_form
 msgid "e.g. Welcome to MyCompany!"
-msgstr ""
+msgstr "ex. Bun venit la CompaniaMea!"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/views/web/fields/shortcut_char_field/shortcut_char_field.js:0
 #: model_terms:ir.ui.view,arch_db:mail.mail_canned_response_view_tree
 msgid "e.g. hello"
-msgstr ""
+msgstr "ex. salut"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_compose_message_wizard_form
 msgid "e.g. info@company.com"
-msgstr ""
+msgstr "ex. info@company.com"
 
 #. module: mail
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/recipients_input_tags_list_popover.xml:0
 msgid "e.g. mail@example.com"
-msgstr ""
+msgstr "ex. mail@example.com"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_alias_view_form
@@ -13912,7 +13973,7 @@ msgstr "de exemplu: Trimite confirmarea comenzii"
 #: model:ir.model.fields,field_description:mail.field_mail_mail__outgoing_email_to
 #: model:ir.model.fields,field_description:mail.field_mail_message__outgoing_email_to
 msgid "emails To"
-msgstr ""
+msgstr "e-mailuri către"
 
 #. module: mail
 #. odoo-javascript
@@ -13992,7 +14053,7 @@ msgstr "element de listă"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_multi_invite
 msgid "listed below:"
-msgstr ""
+msgstr "enumerate mai jos:"
 
 #. module: mail
 #. odoo-javascript
@@ -14104,7 +14165,7 @@ msgstr "alți membri."
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_ir_mail_server_unique_owner_user_id
 msgid "owner_user_id must be unique"
-msgstr ""
+msgstr "owner_user_id trebuie să fie unic"
 
 #. module: mail
 #. odoo-javascript
@@ -14164,7 +14225,7 @@ msgstr "stun:"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.view_ice_server_form
 msgid "stun:stun.google.com:19302 or turn:turn.example.com:3478"
-msgstr ""
+msgstr "stun:stun.google.com:19302 or turn:turn.example.com:3478"
 
 #. module: mail
 #. odoo-python
@@ -14233,7 +14294,7 @@ msgstr "săptămâni"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/message_patch.xml:0
 msgid "wrote"
-msgstr ""
+msgstr "a scris"
 
 #. module: mail
 #. odoo-python
@@ -14257,7 +14318,10 @@ msgstr "“%(member_name)s” in “%(channel_name)s”"
 #. odoo-javascript
 #: code:addons/mail/static/src/core/web/activity.js:0
 msgid "“%s”"
-msgstr ""
+msgstr "„%s”"
+
+#~ msgid "Only administrators can modify 'model' and 'res_id' fields."
+#~ msgstr "Doar administratorii pot modifica câmpurile 'model' și 'res_id'."
 
 #~ msgid ""
 #~ "Shortened language code used as the target for the translation request."

@@ -1038,10 +1038,14 @@ class PosSession(models.Model):
                     pos_order = move.picking_id.pos_order_id
                     if pos_order and pos_order.fiscal_position_id:
                         exp_key = pos_order.fiscal_position_id.map_account(exp_key)
-                    signed_product_qty = move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id, round=False)
-                    if move._is_in():
-                        signed_product_qty *= -1
-                    amount = signed_product_qty * move._get_price_unit()
+                    if move.state not in ('draft', 'done', 'cancel') and move.location_dest_id.usage == 'customer':
+                        product_qty = move.product_uom._compute_quantity(move.product_uom_qty, move.product_id.uom_id, round=False)
+                        amount = product_qty * move.product_id.standard_price
+                    else:
+                        signed_product_qty = move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id, round=False)
+                        if move._is_in():
+                            signed_product_qty *= -1
+                        amount = signed_product_qty * move._get_price_unit()
                     stock_expense[exp_key] = self._update_amounts(stock_expense[exp_key], {'amount': amount}, move.picking_id.date_done, force_company_currency=True)
                     if move._is_in():
                         stock_return[stock_key] = self._update_amounts(stock_return[stock_key], {'amount': amount}, move.picking_id.date_done, force_company_currency=True)
@@ -1890,7 +1894,7 @@ class PosSession(models.Model):
             raise UserError(_("There is no cash payment method for this PoS Session"))
 
         vals_list = [
-            self._prepare_account_bank_statement_line_vals(session, sign, amount, reason, partner_id, extras)
+            self._prepare_account_bank_statement_line_vals(session._get_cash_move_session(), sign, amount, reason, partner_id, extras)
             for session in sessions
         ]
 
@@ -1907,6 +1911,16 @@ class PosSession(models.Model):
         action = (cashier_name + ': ' if cashier_name else '') + str(amount)
         absl.unlink()
         self.log_partner_message(partner_id, action, "CASH_IN_OUT_UNLINK")
+
+    def _get_cash_move_session(self):
+        self.ensure_one()
+        if self.state not in ('closing_control', 'closed'):
+            return self
+        open_session = self.search([
+            ('state', '=', 'opened'),
+            ('config_id', '=', self.config_id.id),
+        ], limit=1)
+        return open_session or self
 
     def _get_attributes_by_ptal_id(self):
         # performance trick: prefetch fields with search_fetch() and fetch()

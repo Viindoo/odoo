@@ -1,5 +1,6 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 
+import logging
 import pytz
 
 from calendar import monthrange
@@ -19,6 +20,9 @@ from odoo.http import request
 from odoo.tools import convert, float_is_zero, format_duration, format_time, format_datetime
 from odoo.tools.date_utils import sum_intervals
 from odoo.tools.intervals import Intervals
+
+_logger = logging.getLogger(__name__)
+
 
 def get_google_maps_url(latitude, longitude):
     return "https://maps.google.com?q=%s,%s" % (latitude, longitude)
@@ -332,6 +336,10 @@ class HrAttendance(models.Model):
         all_attendances = (self | self.env['hr.attendance'].search(attendance_domain)).filtered_domain([('check_out', '!=', False)])
         if not all_attendances:
             return
+        # An attendance crossing midnight shares a day with attendances outside
+        # the domain, they are needed to compute that day but keep their overtimes
+        recomputed_attendances = {(att.employee_id.id, att.check_in) for att in all_attendances}
+        all_attendances |= self.env['hr.attendance'].search(all_attendances._get_overtimes_to_update_domain())
 
         start_check_in = min(all_attendances.mapped('check_in')).date() - relativedelta(days=1)  # for timezone
         min_check_in = utc.localize(datetime.combine(start_check_in, datetime.min.time()))
@@ -359,6 +367,7 @@ class HrAttendance(models.Model):
                     'status': 'to_approve'
                 } if (val['employee_id'], val['date']) in manual_overtimes else val
                 for val in ruleset_sudo.rule_ids._generate_overtime_vals_v2(min(attendances_dates), max(attendances_dates), ruleset_attendances, schedules_intervals_by_employee)
+                if (val['employee_id'], val['time_start']) in recomputed_attendances
             ])
         self.env['hr.attendance.overtime.line'].create(overtime_vals_list)
         all_attendances.invalidate_recordset(['linked_overtime_ids'])
@@ -624,8 +633,10 @@ class HrAttendance(models.Model):
         ])
 
         mapped_previous_duration = defaultdict(lambda: defaultdict(float))
+        mapped_check_ins = defaultdict(list)
         for previous in previous_attendances:
             mapped_previous_duration[previous.employee_id][check_in_tz(previous).date()] += previous.worked_hours
+            mapped_check_ins[previous.employee_id].append(previous.check_in)
 
         all_companies = to_verify.employee_id.company_id
 
@@ -634,31 +645,47 @@ class HrAttendance(models.Model):
             to_verify_company = to_verify.filtered(lambda a: a.employee_id.company_id.id == company.id)
 
             for att in to_verify_company:
+                try:
+                    with self.env.cr.savepoint():
+                        employee_timezone = pytz.timezone(att.employee_id._get_version(att.date)._get_tz())
+                        check_in_datetime = check_in_tz(att)
+                        now_datetime = fields.Datetime.now().astimezone(employee_timezone)
+                        current_attendance_duration = (now_datetime - check_in_datetime).total_seconds() / 3600
+                        previous_attendances_duration = mapped_previous_duration[att.employee_id][check_in_datetime.date()]
 
-                employee_timezone = pytz.timezone(att.employee_id._get_version(att.date)._get_tz())
-                check_in_datetime = check_in_tz(att)
-                now_datetime = fields.Datetime.now().astimezone(employee_timezone)
-                current_attendance_duration = (now_datetime - check_in_datetime).total_seconds() / 3600
-                previous_attendances_duration = mapped_previous_duration[att.employee_id][check_in_datetime.date()]
+                        check_in_day_start = check_in_datetime.replace(hour=0, minute=0, second=0, microsecond=0)
+                        expected_worked_hours = sum_intervals(
+                            att.employee_id._get_expected_attendances(
+                                check_in_day_start,
+                                check_in_day_start + timedelta(days=1),
+                            )
+                        )
 
-                check_in_day_start = check_in_datetime.replace(hour=0, minute=0, second=0, microsecond=0)
-                expected_worked_hours = sum_intervals(
-                    att.employee_id._get_expected_attendances(
-                        check_in_day_start,
-                        check_in_day_start + timedelta(days=1),
-                    )
-                )
-
-                # Attendances where Last open attendance time + previously worked time on that day + tolerance greater than the attendances hours (including lunch) in his calendar
-                if (current_attendance_duration + previous_attendances_duration - max_tol) > expected_worked_hours:
-                    att.check_out = check_in_datetime.replace(hour=23, minute=59, second=59).astimezone(utc).replace(tzinfo=None)
-                    excess_hours = att.worked_hours - (expected_worked_hours + max_tol - previous_attendances_duration)
-                    att.write({
-                        "check_out": max(att.check_out - relativedelta(hours=excess_hours), att.check_in + relativedelta(seconds=1)),
-                        "out_mode": "auto_check_out"
-                    })
-                    att.message_post(
-                        body=_('This attendance was automatically checked out because the employee exceeded the allowed time for their scheduled work hours.')
+                        # Attendances where Last open attendance time + previously worked time on that day + tolerance greater than the attendances hours (including lunch) in his calendar
+                        if (current_attendance_duration + previous_attendances_duration - max_tol) > expected_worked_hours:
+                            day_end = check_in_datetime.replace(hour=23, minute=59, second=59).astimezone(utc).replace(tzinfo=None)
+                            # The employee may have a later attendance (e.g. encoded manually): never check out
+                            # after it starts, otherwise both attendances would overlap.
+                            next_check_in = min(
+                                (check_in for check_in in mapped_check_ins[att.employee_id] if check_in > att.check_in),
+                                default=None,
+                            )
+                            att.check_out = min(day_end, next_check_in) if next_check_in else day_end
+                            excess_hours = att.worked_hours - (expected_worked_hours + max_tol - previous_attendances_duration)
+                            check_out = max(att.check_out - relativedelta(hours=excess_hours), att.check_in + relativedelta(seconds=1))
+                            if next_check_in:
+                                check_out = min(check_out, next_check_in)
+                            att.write({
+                                "check_out": check_out,
+                                "out_mode": "auto_check_out"
+                            })
+                            att.message_post(
+                                body=self.env._('This attendance was automatically checked out because the employee exceeded the allowed time for their scheduled work hours.')
+                            )
+                except exceptions.UserError as e:
+                    _logger.warning(
+                        "Automatic check-out skipped for attendance %s of employee %s: %s",
+                        att.id, att.employee_id.name, e,
                     )
 
     def _cron_absence_detection(self):
@@ -670,12 +697,21 @@ class HrAttendance(models.Model):
         if not companies:
             return
 
-        today = yesterday + relativedelta(days=1)
-        checked_in_employees = self.env['hr.attendance'].search([
-            '|',
-                '&', ('check_in', '>=', yesterday), ('check_in', '<=', today),
-                '&', ('check_out', '>=', yesterday), ('check_out', '<=', today),
-        ]).employee_id
+        # An attendance is on the employee's yesterday when it starts on that day, or starts
+        # before and ends after the start of that day, in the employee's timezone.
+        attendances = self.env['hr.attendance'].search([
+            ('employee_id.company_id', 'in', companies.ids),
+            ('date', '<=', yesterday),
+            '|', ('date', '=', yesterday), ('check_out', '>=', yesterday - relativedelta(days=1)),
+        ])
+        tz_by_employee = attendances.employee_id._get_tz_batch()
+        day_start_by_tz = {
+            tz: pytz.timezone(tz).localize(yesterday).astimezone(utc).replace(tzinfo=None)
+            for tz in set(tz_by_employee.values())
+        }
+        checked_in_employees = attendances.filtered(
+            lambda a: a.date == yesterday.date() or a.check_out > day_start_by_tz[tz_by_employee[a.employee_id.id]]
+        ).employee_id
 
         technical_attendances_vals = []
         absent_employees = self.env['hr.employee'].search([
