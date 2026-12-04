@@ -139,7 +139,8 @@ class DisplayDriver(Driver):
 
 class DisplayController(http.Controller):
     @route.iot_route('/hw_proxy/customer_facing_display', type='jsonrpc', cors='*')
-    def customer_facing_display(self):
+    def customer_facing_display(self, action=None):
+        # The customer display page sends the action it asks for ("get"); only reading is served.
         display = self.ensure_display()
         return display.data.get('customer_display_data', {})
 
