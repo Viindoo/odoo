@@ -775,3 +775,24 @@ class TestGroupsOdoo(common.TransactionCase):
             group_system.write({'user_ids': [Command.clear()]})
         with self.assertRaises(ValidationError):
             group_system.write({'user_ids': [Command.unlink(user.id) for user in group_system.user_ids]})
+
+    def test_privilege_placeholder_follows_the_language(self):
+        """ The label shown for 'no group of this privilege' is a translatable
+        field, so the user form displays it in the language of the user. """
+        self.env['res.lang']._activate_lang('fr_FR')
+        placeholder = self.env['res.groups.privilege']._fields['placeholder']
+        self.assertTrue(placeholder.translate)
+
+        privilege = self.env['res.groups.privilege'].create({'name': 'Foo'})
+        privilege.update_field_translations('placeholder', {
+            'en_US': 'Placeholder EN',
+            'fr_FR': 'Placeholder FR',
+        })
+        self.assertEqual(privilege.with_context(lang='en_US').placeholder, 'Placeholder EN')
+        self.assertEqual(privilege.with_context(lang='fr_FR').placeholder, 'Placeholder FR')
+
+        # the user form reads the label of the privilege in the language of the user
+        self.env.registry.clear_cache('groups')
+        for lang, expected in (('en_US', 'Placeholder EN'), ('fr_FR', 'Placeholder FR')):
+            hierarchy = self.env['res.groups'].with_context(lang=lang)._get_view_group_hierarchy()
+            self.assertEqual(hierarchy['privileges'][privilege.id]['placeholder'], expected)
