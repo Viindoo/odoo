@@ -1490,15 +1490,11 @@ class AccountEdiUBL(models.AbstractModel):
                     'schemeID': '0208',
                 },
             })
-        elif (
-            commercial_partner.country_code == 'DK'
-            and commercial_partner.peppol_eas == '0184'
-            and commercial_partner.peppol_endpoint
-        ):
+        elif commercial_partner.country_code == 'DK' and commercial_partner.company_registry:
             nodes.append({
                 'cbc:RegistrationName': {'_text': commercial_partner.name},
                 'cbc:CompanyID': {
-                    '_text': commercial_partner.peppol_endpoint,
+                    '_text': commercial_partner.company_registry,
                     'schemeID': '0184',
                 },
             })
@@ -2010,6 +2006,13 @@ class AccountEdiUBL(models.AbstractModel):
                 self._ubl_add_allowance_charge_nodes_early_payment_discount(vals)
             if not self._ubl_should_export_global_discount_as_line(vals):
                 self._ubl_add_allowance_charge_nodes_global_discount(vals)
+
+        # A zero allowance/charge carries no information and breaks BR-CO-11/12
+        # because the matching total is omitted when it is 0.
+        vals['document_node']['cac:AllowanceCharge'] = [
+            node for node in vals['document_node']['cac:AllowanceCharge']
+            if not node['_currency'].is_zero(node['cbc:Amount']['_text'])
+        ]
 
     def _ubl_get_tax_category_node(self, vals, tax_category):
         """ Generate the node 'cac:TaxCategory' in 'cac:SubTotal'.
@@ -2881,6 +2884,7 @@ class AccountEdiUBL(models.AbstractModel):
                 'percentage': percentage,
             })
             allowance_charge_values['attempt_tax_values'] = tax_values = {
+                'name': reason,
                 'amount_type': 'percent',
                 'type_tax_use': odoo_document_type,
                 'ubl_cii_tax_category_code': category_code,

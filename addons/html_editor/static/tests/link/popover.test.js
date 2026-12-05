@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@odoo/hoot";
+import { before, describe, expect, test } from "@odoo/hoot";
 import {
     click,
     fill,
@@ -26,6 +26,13 @@ import {
 } from "../_helpers/user_actions";
 import { execCommand } from "../_helpers/userCommands";
 import { expectElementCount } from "../_helpers/ui_expectations";
+
+before(async () => {
+    const font = new FontFace("Roboto", "url(/web/static/fonts/google/Roboto/Roboto-Regular.ttf)");
+    await font.load();
+    document.fonts.add(font);
+    await document.fonts.ready;
+});
 
 const base64Img =
     "data:image/png;base64, iVBORw0KGgoAAAANSUhEUgAAAAUA\n        AAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO\n            9TXL0Y4OHwAAAABJRU5ErkJggg==";
@@ -877,6 +884,20 @@ describe("link preview", () => {
         });
         await waitFor(".o-we-linkpopover");
         expect.verifySteps([]);
+    });
+    test("should open same-page links with anchor in current tab", async () => {
+        onRpc("/html_editor/link_preview_internal", () => ({}));
+        onRpc("/", () => ({}));
+        await setupEditor(`<p>This is a <a href="${window.origin}/#section">li[]nk</a></p>`);
+        await waitFor(".o-we-linkpopover");
+        expect(".o-we-linkpopover .o_we_url_link").toHaveAttribute("target", "_self");
+    });
+    test("should open same-page links without anchor in new tab", async () => {
+        onRpc("/html_editor/link_preview_internal", () => ({}));
+        onRpc("/section", () => ({}));
+        await setupEditor(`<p>This is a <a href="${window.origin}/section">li[]nk</a></p>`);
+        await waitFor(".o-we-linkpopover");
+        expect(".o-we-linkpopover .o_we_url_link").toHaveAttribute("target", "_blank");
     });
 });
 
