@@ -8,7 +8,8 @@ class ResGroupsPrivilege(models.Model):
 
     name = fields.Char(string='Name', required=True, translate=True)
     description = fields.Text(string='Description')
-    placeholder = fields.Char(string='Placeholder', default="No", help="Text that is displayed as placeholder in the selection field of the user form.")
+    placeholder = fields.Char(string='Placeholder', default=lambda self: self.env._('No'), translate=True,
+        help="Text that is displayed as placeholder in the selection field of the user form.")
     sequence = fields.Integer(string='Sequence', default=100)
     category_id = fields.Many2one('ir.module.category', string='Category', index=True)
     group_ids = fields.One2many('res.groups', 'privilege_id', string='Groups')
