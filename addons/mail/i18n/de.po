@@ -20,8 +20,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 17:39+0000\n"
-"PO-Revision-Date: 2026-11-12 10:38+0000\n"
+"POT-Creation-Date: 2026-11-27 18:23+0000\n"
+"PO-Revision-Date: 2026-11-25 10:33+0000\n"
 "Last-Translator: \"Larissa Manderfeld (lman)\" <lman@odoo.com>\n"
 "Language-Team: German <https://translate.odoo.com/projects/odoo-20/mail/de/"
 ">\n"
@@ -30,7 +30,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mail
 #: model:ir.module.module,description:base.module_mail
@@ -333,7 +333,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_empty_channel.js:0
 msgid "%(count)s followers"
-msgstr ""
+msgstr "%(count)s Follower"
 
 #. module: mail
 #. odoo-python
@@ -780,7 +780,7 @@ msgstr "1 Nachricht"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_empty_channel.js:0
 msgid "1 follower"
-msgstr ""
+msgstr "1 Follower"
 
 #. module: mail
 #. odoo-javascript
@@ -2459,6 +2459,8 @@ msgstr "Zuweisung"
 
 #. module: mail
 #. odoo-javascript
+#. odoo-python
+#: code:addons/mail/models/mail_poll.py:0
 #: code:addons/mail/static/src/core/common/create_poll_dialog.xml:0
 msgid "At least two options are required"
 msgstr "Mindestens zwei Optionen sind erforderlich"
@@ -2737,6 +2739,12 @@ msgstr "Zurück zum vorherigen Fenster"
 #: code:addons/mail/static/src/discuss/call/common/blur_performance_warning.xml:0
 msgid "Background Blur Performance Warning"
 msgstr "Warnung über Leistung der Hintergrundschärfe"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/blur_manager.js:0
+msgid "Background blur could not be loaded"
+msgstr "Die Hintergrundunschärfe konnte nicht geladen werden"
 
 #. module: mail
 #. odoo-javascript
@@ -5917,7 +5925,8 @@ msgstr "Fehlermeldung"
 #: code:addons/mail/models/update.py:0
 msgid "Error during communication with the publisher warranty server."
 msgstr ""
-"Es ist ein Fehler bei der Kommunikation mit dem Wartungsserver aufgetreten."
+"Es ist ein Fehler bei der Kommunikation mit dem Server der Herausgeber-"
+"Garantie aufgetreten."
 
 #. module: mail
 #. odoo-python
@@ -11501,7 +11510,7 @@ msgstr "Öffentlicher Kanal"
 #. module: mail
 #: model:ir.model,name:mail.model_publisher_warranty_contract
 msgid "Publisher Warranty Contract"
-msgstr "Garantievertrag des Veröffentlichers"
+msgstr "Herausgeber-Garantievertrag"
 
 #. module: mail
 #: model:ir.actions.server,name:mail.ir_cron_module_update_notification_ir_actions_server
@@ -13245,6 +13254,16 @@ msgstr ""
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/core/common/search_message_result.js:0
+msgid ""
+"Showing the first %(count)s messages found. Narrow your search or scroll to "
+"see more."
+msgstr ""
+"Die ersten %(count)s gefundenen Nachrichten werden angezeigt. Grenzen Sie "
+"Ihre Suche ein oder scrollen Sie, um mehr anzuzeigen."
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/common/channel_invitation.js:0
 msgid ""
 "Showing the first %(search_limit)s results. Narrow your search to see more "
@@ -14875,6 +14894,12 @@ msgstr "Übersetzungstext"
 #: code:addons/mail/static/src/core/common/message.xml:0
 msgid "Translation Failure"
 msgstr "Übersetzungsfehler"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/google_translate.py:0
+msgid "Translation service unavailable"
+msgstr ""
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_from

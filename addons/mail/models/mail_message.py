@@ -281,6 +281,7 @@ class MailMessage(models.Model):
     # notifications
     notification_ids = fields.One2many(
         'mail.notification', 'mail_message_id', 'Notifications',
+        allow_sudo_search=True,
         bypass_search_access=True, copy=False, depends=['notified_partner_ids'])
     # user interface
     bookmarked_partner_ids = fields.Many2many(
@@ -740,7 +741,8 @@ class MailMessage(models.Model):
                                   FROM mail_message_res_partner_cc_rel
                                  WHERE res_partner_id = %s
                                    AND mail_message_id = ANY (%s)
-                               ) notified ON notified.mail_message_id = m.id """,
+                               ) notified ON notified.mail_message_id = m.id
+                         WHERE m.message_type != 'user_notification' """,
                     pid, list(parent_ids_msg_ids), pid, list(parent_ids_msg_ids),
                 )
                 for parent_id, parent_model, parent_res_id in self.env.execute_query(query):
@@ -781,7 +783,9 @@ class MailMessage(models.Model):
         if self.sudo(False).has_access(mode):
             return self
         if self.model and self.res_id:
-            thread_su = self.env[self.model].browse(self.res_id).sudo()
+            thread_su = self.env[self.model].browse(self.res_id).sudo().exists()
+            if not thread_su:
+                return self.browse()
             for domain, access_mode in thread_su._mail_get_operation_for_mail_message_operation(mode):
                 if thread_su.filtered_domain(domain):
                     if self.env[self.model]._get_thread_with_access(self.res_id, mode=access_mode, **kwargs):
@@ -883,10 +887,10 @@ class MailMessage(models.Model):
         if not (self.env.su or self.env.user.has_group('base.group_user')):
             vals.pop('author_id', None)
             vals.pop('email_from', None)
-        record_changed = 'model' in vals or 'res_id' in vals
+        record_changed = {'message_type', 'model', 'res_id'} & vals.keys()
         if record_changed and not self.env.is_system():
-            raise AccessError(_("Only administrators can modify 'model' and 'res_id' fields."))
-        if record_changed or 'message_type' in vals:
+            raise AccessError(_("Only administrators can modify 'model', 'res_id' and 'message_type' fields."))
+        if record_changed:
             self._invalidate_documents()
         res = super().write(vals)
         if vals.get('attachment_ids'):
@@ -1043,10 +1047,9 @@ class MailMessage(models.Model):
             message_domain = Domain.OR([
                 # any!: access to attachment is allowed if you have access to the parent model
                 Domain("attachment_ids", "any!", attachment_domain),
-                # sudo: res.partner - allow searching by author name
-                [("author_id", "in", self.env["res.partner"].sudo()._search([("name", "ilike", search_term)]))],
-                # sudo: mail.guest - allow searching by guest name
-                [("author_guest_id", "in", self.env["mail.guest"].sudo()._search([("name", "ilike", search_term)]))],
+                # any!: the author is shown on every message the user can read
+                Domain("author_id", "any!", Domain("name", "ilike", search_term)),
+                Domain("author_guest_id", "any!", Domain("name", "ilike", search_term)),
                 [("body", "ilike", escape(search_term, quote=False))],
                 [("subject", "ilike", search_term)],
                 [("subtype_id.description", "ilike", search_term)],
@@ -1562,11 +1565,17 @@ class MailMessage(models.Model):
         """ Invalidate the cache of the documents followed by ``self``. """
         fnames = ['message_ids', 'message_needaction', 'message_needaction_counter']
         self.flush_recordset(['model', 'res_id'])
-        for record in self:
-            model = model or record.model
-            res_id = res_id or record.res_id
-            if model in self.pool and issubclass(self.pool[model], self.pool['mail.thread']):
-                self.env[model].browse(res_id).invalidate_recordset(fnames)
+        # collect documents before invalidating: invalidating 'message_ids' also
+        # drops its inverse 'mail.message.res_id' from cache, for all messages
+        res_ids_by_model = defaultdict(set)
+        if model and res_id:
+            res_ids_by_model[model].add(res_id)
+        for message in self:
+            if message.model and message.res_id:
+                res_ids_by_model[message.model].add(message.res_id)
+        for model_name, res_ids in res_ids_by_model.items():
+            if model_name in self.pool and issubclass(self.pool[model_name], self.pool['mail.thread']):
+                self.env[model_name].browse(res_ids).invalidate_recordset(fnames)
 
     def _records_by_model_name(self):
         ids_by_model = defaultdict(OrderedSet)
