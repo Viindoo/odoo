@@ -70,7 +70,7 @@ msgstr "<i class=\"fa fa-pencil me-1\"/>Chỉnh sửa"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.partner
 msgid "<i class=\"oi oi-chevron-left me-2\"/>Back to resellers"
-msgstr ""
+msgstr "<i class=\"oi oi-chevron-left me-2\"/>Quay lại danh sách đối tác"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
@@ -80,7 +80,7 @@ msgstr "<option>Quốc gia...</option>"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "<option>States...</option>"
-msgstr "<option>Tỉnh/TP...</option>"
+msgstr "<option>Tỉnh/Thành...</option>"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
@@ -97,8 +97,8 @@ msgid ""
 "<span class=\"fa fa-phone\" role=\"img\" aria-label=\"Phone\" "
 "title=\"Phone\"/>"
 msgstr ""
-"<span class=\"fa fa-phone\" role=\"img\" aria-label=\"Phone\" "
-"title=\"Phone\"/>"
+"<span class=\"fa fa-phone\" role=\"img\" aria-label=\"Điện thoại\" "
+"title=\"Điện thoại\"/>"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
@@ -138,9 +138,9 @@ msgid ""
 "                                    <span class=\"opacity-50\" "
 "invisible=\"partner_latitude &gt;= 0\">S </span>"
 msgstr ""
-"<span class=\"opacity-50\" invisible=\"partner_latitude &lt;= 0\">B</span>\n"
+"<span class=\"opacity-50\" invisible=\"partner_latitude &lt;= 0\">B </span>\n"
 "                                    <span class=\"opacity-50\" "
-"invisible=\"partner_latitude &gt;= 0\">N</span>"
+"invisible=\"partner_latitude &gt;= 0\">N </span>"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.view_crm_lead_opportunity_geo_assign_form
@@ -151,9 +151,10 @@ msgid ""
 "invisible=\"partner_longitude &gt;= 0\">W </span>\n"
 "                                    <span class=\"opacity-50 ps-1\">) </span>"
 msgstr ""
-"<span class=\"opacity-50\" invisible=\"partner_longitude &lt;= 0\">Đ</span>\n"
+"<span class=\"opacity-50\" invisible=\"partner_longitude &lt;= 0\">Đ </"
+"span>\n"
 "                                    <span class=\"opacity-50\" "
-"invisible=\"partner_longitude &gt;= 0\">T</span>\n"
+"invisible=\"partner_longitude &gt;= 0\">T </span>\n"
 "                                    <span class=\"opacity-50 ps-1\">) </span>"
 
 #. module: website_crm_partner_assign
@@ -169,8 +170,8 @@ msgid ""
 "customer before accepting the lead</span>"
 msgstr ""
 "<span class=\"text-danger error_partner_assign_desinterested\" "
-"style=\"display:none;\">Bạn cần phải điền vào hành động tiếp theo và liên hệ "
-"với khách hàng trước khi chấp nhận khách hàng tiềm năng</span>"
+"style=\"display:none;\">Bạn cần điền hoạt động tiếp theo và liên hệ với "
+"khách hàng trước khi chấp nhận tiềm năng này</span>"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
@@ -180,8 +181,8 @@ msgid ""
 "customer before accepting the lead</span>"
 msgstr ""
 "<span class=\"text-danger error_partner_assign_interested\" "
-"style=\"display:none;\">Bạn cần phải điền vào hành động tiếp theo và liên hệ "
-"với khách hàng trước khi chấp nhận khách hàng tiềm năng</span>"
+"style=\"display:none;\">Bạn cần điền hoạt động tiếp theo và liên hệ với "
+"khách hàng trước khi chấp nhận tiềm năng này</span>"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
@@ -191,7 +192,7 @@ msgstr "<span class=\"text-muted\"> - </span>"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunities
 msgid "<span> at </span>"
-msgstr "<span> tại </span>"
+msgstr "<span> với xác suất </span>"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
@@ -206,12 +207,12 @@ msgstr "<strong class=\"col-12 col-sm-4\">Ngày chốt dự kiến</strong>"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "<strong class=\"col-12 col-sm-4\">Next Activity</strong>"
-msgstr "<strong class=\"col-12 col-sm-4\">Hoạt đọng tiếp theo</strong>"
+msgstr "<strong class=\"col-12 col-sm-4\">Hoạt động tiếp theo</strong>"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "<strong class=\"col-12 col-sm-4\">Priority</strong>"
-msgstr "<strong class=\"col-12 col-sm-4\">Độ ưu tiên</strong>"
+msgstr "<strong class=\"col-12 col-sm-4\">Mức độ ưu tiên</strong>"
 
 #. module: website_crm_partner_assign
 #: model:mail.template,body_html:website_crm_partner_assign.email_template_lead_forward_mail
@@ -356,6 +357,147 @@ msgid ""
 "</table>\n"
 "            "
 msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"padding-top: "
+"16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; "
+"color: #454748; width: 100%; border-collapse:separate;\"><tr><td "
+"align=\"center\">\n"
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" "
+"style=\"padding: 16px; background-color: white; color: #454748; border-"
+"collapse:separate;\">\n"
+"<tbody>\n"
+"    <!-- HEADER -->\n"
+"    <tr>\n"
+"        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" "
+"width=\"590\" style=\"min-width: 590px; background-color: white; padding: "
+"0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                <tr><td valign=\"middle\">\n"
+"                    <span style=\"font-size: 10px;\">Tiềm năng của bạn</"
+"span><br/>\n"
+"                </td><td valign=\"middle\" align=\"right\" t-if=\"not "
+"user.company_id.uses_default_logo\">\n"
+"                    <img t-attf-src=\"/logo.png?"
+"company={{ user.company_id.id }}\" style=\"padding: 0px; margin: 0px; "
+"height: auto; width: 80px;\" t-att-alt=\"user.company_id.name\"/>\n"
+"                </td></tr>\n"
+"                <tr><td colspan=\"2\" style=\"text-align:center;\">\n"
+"                  <hr width=\"100%\" style=\"background-color:rgb"
+"(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-"
+"height:1px;line-height:0; margin:16px 0px 16px 0px;\"/>\n"
+"                </td></tr>\n"
+"            </table>\n"
+"        </td>\n"
+"    </tr>\n"
+"    <!-- CONTENT -->\n"
+"    <tr>\n"
+"        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" "
+"width=\"590\" style=\"min-width: 590px; background-color: white; padding: "
+"0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                <tr>\n"
+"                    <td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                        <div>\n"
+"                            Xin chào,<br/>\n"
+"                            Chúng tôi đã được các khách hàng tiềm năng trong "
+"khu vực của bạn liên hệ. Do đó, các tiềm năng sau đã được phân công cho <t t-"
+"out=\"ctx['partner_id'].name if ctx.get('partner_id') else ''\"/>:<br/>\n"
+"                            <ol>\n"
+"                                <li t-foreach=\"ctx.get('partner_leads', "
+"[])\" t-as=\"lead\"><a t-att-href=\"lead['lead_link']\" t-"
+"out=\"lead['lead_id'].name or 'Subject Undefined'\">Subject Undefined</a>, "
+"<t t-out=\"lead['lead_id'].partner_name or lead['lead_id'].contact_name or "
+"'Contact Name Undefined'\">Contact Name Undefined</t>, <t t-"
+"out=\"lead['lead_id'].country_id and lead['lead_id'].country_id.name or "
+"'Country Undefined'\">Country Undefined</t>, <t t-"
+"out=\"lead['lead_id'].email_from or 'Email Undefined' or ''\">Email "
+"Undefined</t>, <t t-out=\"lead['lead_id'].phone or ''\">+1 650-123-4567</t> "
+"</li><br/>\n"
+"                            </ol>\n"
+"                            <t t-if=\"ctx.get('partner_in_portal')\">\n"
+"                                Vui lòng đăng nhập vào <a t-att-href=\"'%s?"
+"db=%s' % (object.get_base_url(), object.env.cr.dbname)\">Cổng thông tin đối "
+"tác</a> để xem chi tiết. Ở góc trên bên trái của mỗi tiềm năng có hai nút "
+"bạn cần bấm sau khi đã liên hệ với tiềm năng đó: \"Tôi quan tâm\" &amp; "
+"\"Tôi không quan tâm\".<br/>\n"
+"                            </t>\n"
+"                            <t t-else=\"\">\n"
+"                                Bạn chưa có quyền truy cập cổng thông tin "
+"của chúng tôi. Vui lòng liên hệ\n"
+"                                <t t-out=\"ctx.get('partner_id') and "
+"ctx['partner_id'].user_id and ctx['partner_id'].user_id.email and 'your "
+"account manager %s (%s)' % "
+"(ctx['partner_id'].user_id.name,ctx['partner_id'].user_id.email) or "
+"'us'\">us</t>.<br/>\n"
+"                            </t>\n"
+"                            Tiềm năng sẽ được chuyển cho đối tác khác nếu "
+"bạn không liên hệ trong vòng 20 ngày.<br/><br/>\n"
+"                            Cảm ơn bạn,<br/>\n"
+"                            <t t-out=\"ctx.get('partner_id') and "
+"ctx['partner_id'].user_id and ctx['partner_id'].user_id.signature or ''\"/>\n"
+"                            <br/>\n"
+"                            <t t-if=\"not ctx.get('partner_id') or not "
+"ctx['partner_id'].user_id\">\n"
+"                                Tái bút: Có vẻ bạn chưa được phân công người "
+"quản lý tài khoản, vui lòng liên hệ với chúng tôi.\n"
+"                            </t>\n"
+"                        </div>\n"
+"                    </td>\n"
+"                </tr>\n"
+"                <tr>\n"
+"                    <td style=\"text-align:center;\">\n"
+"                        <hr width=\"100%\" style=\"background-color:rgb"
+"(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-"
+"height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </table>\n"
+"        </td>\n"
+"    </tr>\n"
+"    <!-- FOOTER -->\n"
+"    <tr>\n"
+"        <td align=\"center\" style=\"min-width: 590px;\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" "
+"width=\"590\" style=\"min-width: 590px; background-color: white; font-size: "
+"11px; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                <tr><td valign=\"middle\" align=\"left\">\n"
+"                    <t t-out=\"user.company_id.name or ''\">YourCompany</t>\n"
+"                </td></tr>\n"
+"                <tr><td valign=\"middle\" align=\"left\" style=\"opacity: "
+"0.7;\">\n"
+"                    <t t-out=\"user.company_id.phone or ''\">+1 "
+"650-123-4567</t>\n"
+"                    <t t-if=\"user.company_id.phone and "
+"(user.company_id.email or user.company_id.website)\">|</t>\n"
+"                    <a t-if=\"user.company_id.email\" t-att-"
+"href=\"'mailto:%s' % user.company_id.email\" style=\"text-decoration:none; "
+"color: #454748;\" t-out=\"user.company_id.email or "
+"''\">info@yourcompany.com</a>\n"
+"                    <t t-if=\"user.company_id.email and "
+"user.company_id.website\">|</t>\n"
+"                    <a t-if=\"user.company_id.website\" t-att-href=\"'%s' % "
+"user.company_id.website\" style=\"text-decoration:none; color: #454748;\" t-"
+"out=\"user.company_id.website or ''\">http://www.example.com</a>\n"
+"                </td></tr>\n"
+"            </table>\n"
+"        </td>\n"
+"    </tr>\n"
+"</tbody>\n"
+"</table>\n"
+"</td></tr>\n"
+"<!-- POWERED BY -->\n"
+"<tr><td align=\"center\" style=\"min-width: 590px;\">\n"
+"    <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" "
+"style=\"min-width: 590px; background-color: #F1F1F1; color: #454748; "
+"padding: 8px; border-collapse:separate;\">\n"
+"      <tr><td style=\"text-align: center; font-size: 13px;\">\n"
+"        Được hỗ trợ bởi <a target=\"_blank\" href=\"https://www.odoo.com?"
+"utm_source=db&amp;utm_medium=website\" t-attf-style=\"color: "
+"{{user.company_id.email_secondary_color or '#875A7B'}};\">Odoo</a>\n"
+"      </td></tr>\n"
+"    </table>\n"
+"</td></tr>\n"
+"</table>\n"
+"            "
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_crm_partner_report_assign__activation
@@ -394,7 +536,7 @@ msgstr "Địa chỉ:"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
 msgid "All Categories"
-msgstr "Tất cả Các Nhóm"
+msgstr "Tất cả danh mục"
 
 #. module: website_crm_partner_assign
 #. odoo-python
@@ -431,7 +573,7 @@ msgstr "Đối tác được Phân công"
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.crm_lead_merge_summary_inherit_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
 msgid "Assigned Partner:"
-msgstr "Đối tác được phân công"
+msgstr "Đối tác được phân công:"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.view_crm_lead_opportunity_geo_assign_form
@@ -461,7 +603,7 @@ msgstr "Chiến dịch:"
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_res_partner_grade__can_publish
 msgid "Can Publish"
-msgstr "Có thể đăng"
+msgstr "Có thể xuất bản"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.crm_lead_forward_to_partner_form
@@ -575,7 +717,7 @@ msgstr "Ngày tạo"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunities
 msgid "Current stage of the opportunity"
-msgstr "Trạng thái hiện tại của cơ hội"
+msgstr "Giai đoạn hiện tại của cơ hội"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
@@ -590,7 +732,7 @@ msgstr "Khách hàng:"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.layout
 msgid "DROP BUILDING BLOCKS HERE TO MAKE THEM AVAILABLE ACROSS ALL RESELLERS"
-msgstr "THẢ KHỐI DỰNG TẠI ĐÂY ĐỂ KHIẾN CHÚNG KHẢ DỤNG Ở MỌI ĐỐI TÁC"
+msgstr "THẢ KHỐI VÀO ĐÂY ĐỂ DÙNG CHUNG CHO TẤT CẢ ĐỐI TÁC"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_leads
@@ -606,7 +748,7 @@ msgstr "Ngày hợp tác"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.view_report_crm_partner_assign_filter
 msgid "Date Review"
-msgstr "Ngày nhận xét"
+msgstr "Ngày đánh giá"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunities
@@ -616,7 +758,7 @@ msgstr "Mô tả"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Details Next Activity"
-msgstr "Thông tin hoạt động kế tiếp"
+msgstr "Chi tiết hoạt động tiếp theo"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_crm_lead__display_name
@@ -633,12 +775,12 @@ msgstr "Tên hiển thị"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Edit Contact"
-msgstr "Sửa Hợp đồng"
+msgstr "Sửa liên hệ"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Edit Opportunity"
-msgstr "Sửa Cơ hội"
+msgstr "Sửa cơ hội"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
@@ -687,7 +829,7 @@ msgstr "Lọc theo quốc gia"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index_filter_by_industry
 msgid "Filter by industry"
-msgstr ""
+msgstr "Lọc theo ngành"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
@@ -739,6 +881,7 @@ msgstr "Hoạt động trong tương lai"
 #: model:mail.template,subject:website_crm_partner_assign.email_template_lead_forward_mail
 msgid "Fwd: Lead: {{ ctx['partner_id'].name if ctx.get('partner_id') else ''}}"
 msgstr ""
+"Fwd: Tiềm năng: {{ ctx['partner_id'].name if ctx.get('partner_id') else ''}}"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_crm_lead__partner_latitude
@@ -758,7 +901,7 @@ msgstr "Vị trí Địa lý"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.crm_lead_merge_summary_inherit_partner_assign
 msgid "Geolocation:"
-msgstr "Vị trí địa lý"
+msgstr "Vị trí địa lý:"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,help:website_crm_partner_assign.field_res_partner_grade__partner_weight
@@ -787,13 +930,13 @@ msgstr "Tôi quan tâm đến tiềm năng này."
 #. odoo-python
 #: code:addons/website_crm_partner_assign/models/crm_lead.py:0
 msgid "I am not interested by this lead. I contacted the lead."
-msgstr "Tôi không quan tâm đến điều này. Tôi đã liên lạc với tiềm năng."
+msgstr "Tôi không quan tâm đến tiềm năng này. Tôi đã liên hệ với tiềm năng."
 
 #. module: website_crm_partner_assign
 #. odoo-python
 #: code:addons/website_crm_partner_assign/models/crm_lead.py:0
 msgid "I am not interested by this lead. I have not contacted the lead."
-msgstr "Tôi không quan tâm đến điều này. Tôi đã không liên lạc với tiềm năng."
+msgstr "Tôi không quan tâm đến tiềm năng này. Tôi chưa liên hệ với tiềm năng."
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
@@ -848,7 +991,7 @@ msgstr "Ngày hóa đơn tài khoản"
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_res_partner_grade__is_published
 msgid "Is Published"
-msgstr "Được đăng"
+msgstr "Đã xuất bản"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_crm_lead_assignation__write_uid
@@ -873,7 +1016,7 @@ msgstr "Ngày cuối cùng trường hợp này được chuyển tiếp/chỉ �
 #. odoo-python
 #: code:addons/website_crm_partner_assign/controllers/main.py:0
 msgid "Late Activities"
-msgstr "Hoạt động chậm trễ"
+msgstr "Hoạt động quá hạn"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_crm_partner_report_assign__date_review
@@ -884,7 +1027,7 @@ msgstr "Đánh giá đối tác gần đây"
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_res_partner__date_review
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_res_users__date_review
 msgid "Latest Review"
-msgstr "Nhận xét mới nhất"
+msgstr "Đánh giá mới nhất"
 
 #. module: website_crm_partner_assign
 #: model:ir.model,name:website_crm_partner_assign.model_crm_lead
@@ -985,13 +1128,13 @@ msgstr "Hoạt động tiếp theo"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Next Activity Date"
-msgstr "Ngày thực hiện kết tiếp"
+msgstr "Ngày hoạt động tiếp theo"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_res_partner__date_review_next
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_res_users__date_review_next
 msgid "Next Review"
-msgstr "Nhận xét tiếp theo"
+msgstr "Đánh giá tiếp theo"
 
 #. module: website_crm_partner_assign
 #. odoo-python
@@ -1028,7 +1171,7 @@ msgid ""
 "can edit this lead."
 msgstr ""
 "Chỉ những người dùng có đối tác thương mại là đối tác cấp trên của đối tác "
-"được chỉ định mới có thể chỉnh sửa thông tin khách hàng tiềm năng này."
+"được chỉ định mới có thể chỉnh sửa tiềm năng này."
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index_filter_by_industry
@@ -1095,7 +1238,7 @@ msgstr "Ngày phân công đối tác:"
 #. module: website_crm_partner_assign
 #: model:ir.model,name:website_crm_partner_assign.model_res_partner_grade
 msgid "Partner Grade"
-msgstr "Điểm đối tác"
+msgstr "Cấp đối tác"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,field_description:website_crm_partner_assign.field_crm_lead_assignation__partner_location
@@ -1106,7 +1249,7 @@ msgstr "Vị trí đối tác"
 #. odoo-javascript
 #: code:addons/website_crm_partner_assign/static/src/website_builder/partner_page_option_plugin.js:0
 msgid "Partner Page"
-msgstr ""
+msgstr "Trang đối tác"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.view_crm_partner_assign_form
@@ -1133,7 +1276,7 @@ msgstr "Đối tác"
 #. odoo-javascript
 #: code:addons/website_crm_partner_assign/static/src/website_builder/website_crm_partner_assign_option.js:0
 msgid "Partners Page"
-msgstr "Trang Đối tác"
+msgstr "Trang đối tác"
 
 #. module: website_crm_partner_assign
 #: model:ir.actions.act_window,name:website_crm_partner_assign.action_report_crm_partner_assign
@@ -1162,12 +1305,12 @@ msgstr "Điện thoại"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Planned Revenue"
-msgstr "Kế hoạch doanh thu"
+msgstr "Doanh thu dự kiến"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
 msgid "Please check back soon."
-msgstr ""
+msgstr "Vui lòng quay lại sau."
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
@@ -1190,22 +1333,22 @@ msgstr "Đánh giá"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Rating: 0 on 3"
-msgstr "Đánh giá: 0 đến 3"
+msgstr "Đánh giá: 0 trên 3"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Rating: 1 on 3"
-msgstr "Đánh giá: 1 đến 3"
+msgstr "Đánh giá: 1 trên 3"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Rating: 2 on 3"
-msgstr "Đánh giá: 2 đến 3"
+msgstr "Đánh giá: 2 trên 3"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "Rating: 3 on 3"
-msgstr "Đánh giá: 3 đến 3"
+msgstr "Đánh giá: 3 trên 3"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
@@ -1220,7 +1363,7 @@ msgstr "Đánh giá: {{0}} trên 4"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.references_block
 msgid "References"
-msgstr "Các tham chiếu"
+msgstr "Khách hàng tiêu biểu"
 
 #. module: website_crm_partner_assign
 #. odoo-python
@@ -1228,7 +1371,7 @@ msgstr "Các tham chiếu"
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.layout
 msgid "Resellers"
-msgstr "Đại lý"
+msgstr "Đối tác"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
@@ -1253,7 +1396,7 @@ msgstr "Tìm kiếm"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
 msgid "Search by name or address"
-msgstr ""
+msgstr "Tìm theo tên hoặc địa chỉ"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
@@ -1288,7 +1431,7 @@ msgstr "Gửi email"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.crm_lead_forward_to_partner_form
 msgid "Send Mail"
-msgstr "Gửi mail"
+msgstr "Gửi email"
 
 #. module: website_crm_partner_assign
 #: model:mail.template,description:website_crm_partner_assign.email_template_lead_forward_mail
@@ -1306,13 +1449,13 @@ msgstr "Trình tự"
 #. odoo-python
 #: code:addons/website_crm_partner_assign/wizard/crm_forward_to_partner.py:0
 msgid "Set an email address for the partner %s"
-msgstr "Thiết đặt một địa chỉ Email cho đối tác %s"
+msgstr "Vui lòng đặt địa chỉ email cho đối tác %s"
 
 #. module: website_crm_partner_assign
 #. odoo-python
 #: code:addons/website_crm_partner_assign/wizard/crm_forward_to_partner.py:0
 msgid "Set an email address for the partner(s): %s"
-msgstr "Thiết đặt một địa chỉ Email cho đối tác: %s"
+msgstr "Vui lòng đặt địa chỉ email cho các đối tác: %s"
 
 #. module: website_crm_partner_assign
 #: model:crm.tag,name:website_crm_partner_assign.tag_portal_lead_is_spam
@@ -1350,7 +1493,7 @@ msgstr "Thẻ"
 #. odoo-python
 #: code:addons/website_crm_partner_assign/wizard/crm_forward_to_partner.py:0
 msgid "The Forward Email Template is not in the database"
-msgstr "Mẫu mail chuyển tiếp không có trong Cơ sở dữ liệu"
+msgstr "Không tìm thấy mẫu email chuyển tiếp trong cơ sở dữ liệu"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields,help:website_crm_partner_assign.field_res_partner_grade__website_absolute_url
@@ -1370,7 +1513,7 @@ msgstr "Không có tiềm năng nào."
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunities
 msgid "There are no opportunities."
-msgstr "Không có Cơ hội nào ở đây"
+msgstr "Không có cơ hội nào."
 
 #. module: website_crm_partner_assign
 #. odoo-python
@@ -1431,7 +1574,7 @@ msgstr "Cảnh báo"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
 msgid "We're expanding our partner network."
-msgstr ""
+msgstr "Chúng tôi đang mở rộng mạng lưới đối tác."
 
 #. module: website_crm_partner_assign
 #: model:ir.model,name:website_crm_partner_assign.model_website
@@ -1451,7 +1594,7 @@ msgstr "URL trang web"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
 msgid "What is the next action? When? What is the expected revenue?"
-msgstr "Hành động tiếp theo là gì? Khi nào? Doanh thu mong đợi là bao nhiêu?"
+msgstr "Hoạt động tiếp theo là gì? Khi nào? Doanh thu dự kiến là bao nhiêu?"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_lead
@@ -1496,7 +1639,7 @@ msgstr "activity_ids"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.portal_my_opportunity
 msgid "at"
-msgstr "giá"
+msgstr "với xác suất"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
@@ -1521,19 +1664,20 @@ msgstr "trên"
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
 msgid "reference"
-msgstr "tham chiếu"
+msgstr "khách hàng tiêu biểu"
 
 #. module: website_crm_partner_assign
 #: model_terms:ir.ui.view,arch_db:website_crm_partner_assign.index
 msgid "references"
-msgstr "tham chiếu"
+msgstr "khách hàng tiêu biểu"
 
 #. module: website_crm_partner_assign
 #: model:ir.model.fields.selection,name:website_crm_partner_assign.selection__crm_lead_forward_to_partner__forward_type__assigned
 msgid ""
 "several partners: automatic assignment, using GPS coordinates and partner's "
 "grades"
-msgstr "một vài đối tác: tự động giao, sử dụng tọa độ GPS và mức độ của đối tác"
+msgstr ""
+"nhiều đối tác: tự động phân công, dựa trên tọa độ GPS và cấp của đối tác"
 
 #. module: website_crm_partner_assign
 #. odoo-python

@@ -37,7 +37,7 @@ msgstr "Công cụ thiết lập xác thực hai yếu tố"
 #. odoo-python
 #: code:addons/auth_totp/wizard/auth_totp_wizard.py:0
 msgid "2-Factor authentication is now enabled."
-msgstr "Xác thực 2 yếu tố đang bật."
+msgstr "Đã bật xác thực hai yếu tố."
 
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_field
@@ -48,6 +48,10 @@ msgid ""
 "                            Enabled\n"
 "                        </span>"
 msgstr ""
+"<i class=\"fa fa-check text-success\"/>\n"
+"                        <span class=\"fw-bold ms-1 me-2\">\n"
+"                            Đang bật\n"
+"                        </span>"
 
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_form
@@ -57,6 +61,10 @@ msgid ""
 "                            Disabled\n"
 "                        </span>"
 msgstr ""
+"<i class=\"fa fa-remove text-danger\"/>\n"
+"                        <span class=\"fw-bold ms-1\">\n"
+"                            Đang tắt\n"
+"                        </span>"
 
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_field
@@ -66,16 +74,19 @@ msgid ""
 "                            Recommended for extra security.\n"
 "                        </span>"
 msgstr ""
+"<span class=\"text-muted\">\n"
+"                            Khuyến nghị để tăng cường bảo mật.\n"
+"                        </span>"
 
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
 msgid "Add this key in your Authenticator app"
-msgstr ""
+msgstr "Thêm khóa này vào ứng dụng xác thực của bạn"
 
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.auth_totp_form
 msgid "Authentication Code"
-msgstr "Mã Xác thực"
+msgstr "Mã xác thực"
 
 #. module: auth_totp
 #: model:ir.model,name:auth_totp.model_auth_totp_device
@@ -123,7 +134,7 @@ msgstr "Mô tả"
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_field
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_form
 msgid "Disable"
-msgstr "Vô hiệu hóa"
+msgstr "Tắt"
 
 #. module: auth_totp
 #: model:ir.actions.server,name:auth_totp.action_disable_totp
@@ -218,7 +229,7 @@ msgstr "Qrcode"
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
 msgid "Scan this barcode in your Authenticator app"
-msgstr ""
+msgstr "Quét mã vạch này bằng ứng dụng xác thực của bạn"
 
 #. module: auth_totp
 #: model:ir.model.fields,field_description:auth_totp.field_auth_totp_device__scope
@@ -260,7 +271,7 @@ msgstr ""
 #. module: auth_totp
 #: model:ir.model.fields,field_description:auth_totp.field_res_users__totp_last_counter
 msgid "Totp Last Counter"
-msgstr ""
+msgstr "Bộ đếm TOTP gần nhất"
 
 #. module: auth_totp
 #: model:ir.model.fields,field_description:auth_totp.field_res_users__totp_secret
@@ -310,13 +321,13 @@ msgstr "Xác thực hai yếu tố đã bật"
 #. odoo-python
 #: code:addons/auth_totp/models/res_users.py:0
 msgid "Two-factor authentication can only be enabled for yourself"
-msgstr "Xác thực hai yếu tố chỉ được bật cho bạn"
+msgstr "Xác thực hai yếu tố chỉ có thể bật cho chính bạn"
 
 #. module: auth_totp
 #. odoo-python
 #: code:addons/auth_totp/models/res_users.py:0
 msgid "Two-factor authentication disabled for the following user(s): %s"
-msgstr "Xác thực hai yếu tố đang tắt đối với (những) người dùng sau: %s"
+msgstr "Đã tắt xác thực hai yếu tố cho người dùng sau: %s"
 
 #. module: auth_totp
 #: model:ir.model.fields,field_description:auth_totp.field_auth_totp_wizard__url
@@ -339,7 +350,7 @@ msgstr "Mã xác minh"
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
 msgid "Verification code"
-msgstr ""
+msgstr "Mã xác minh"
 
 #. module: auth_totp
 #. odoo-python
@@ -352,12 +363,12 @@ msgstr "Xác minh không thành công, vui lòng kiểm tra lại mã gồm 6 ch
 #. odoo-python
 #: code:addons/auth_totp/models/res_users.py:0
 msgid "Verification failed, please use the latest 6-digit code"
-msgstr ""
+msgstr "Xác minh không thành công, vui lòng dùng mã 6 chữ số mới nhất"
 
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.view_totp_wizard
 msgid "Write the code given by your app"
-msgstr ""
+msgstr "Nhập mã do ứng dụng của bạn cung cấp"
 
 #. module: auth_totp
 #. odoo-python
@@ -366,6 +377,8 @@ msgid ""
 "You reached the limit of authentication mails sent for your account, please "
 "try again later."
 msgstr ""
+"Bạn đã đạt giới hạn số email xác thực gửi cho tài khoản, vui lòng thử lại "
+"sau."
 
 #. module: auth_totp
 #. odoo-python
@@ -374,6 +387,7 @@ msgid ""
 "You reached the limit of code verifications for your account, please try "
 "again later."
 msgstr ""
+"Bạn đã đạt giới hạn số lần xác minh mã của tài khoản, vui lòng thử lại sau."
 
 #. module: auth_totp
 #: model_terms:ir.ui.view,arch_db:auth_totp.auth_totp_form

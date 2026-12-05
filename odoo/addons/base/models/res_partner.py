@@ -207,7 +207,7 @@ class ResPartner(models.Model):
         # protection for `default_type` values leaking from menu action context (e.g. for crm's email)
         if 'type' in fields and values.get('type'):
             if values['type'] not in self._fields['type'].get_values(self.env):
-                values['type'] = None
+                values['type'] = 'contact'
         return values
 
     name = fields.Char(index=True, default_export_compatible=True)
@@ -663,6 +663,10 @@ class ResPartner(models.Model):
         if has_duplicate:
             raise ValidationError(_('Another partner already has this barcode'))
 
+    @api.constrains('email')
+    def _check_users_email(self):
+        self.user_ids.filtered('active')._check_email()
+
     def _convert_fields_to_values(self, field_names):
         """ Returns dict of write() values for synchronizing ``field_names`` """
         if any(self._fields[fname].type == 'one2many' for fname in field_names):
@@ -893,6 +897,9 @@ class ResPartner(models.Model):
             vals['website'] = self._clean_website(vals['website'])
         if vals.get('parent_id'):
             vals['company_name'] = False
+        if 'type' in vals and not vals['type']:
+            # prevent to lose the contact type as we need one in most functional addons, but do not force reset to contact.
+            vals.pop('type')
         if vals.get('name'):
             for partner in self:
                 for bank in partner.bank_ids:
@@ -953,6 +960,9 @@ class ResPartner(models.Model):
                 vals['website'] = self._clean_website(vals['website'])
             if vals.get('parent_id'):
                 vals['company_name'] = False
+            if 'type' in vals and not vals['type']:
+                # prevent to lose the contact type as we need one in most functional addons, but do not force reset to contact.
+                vals.pop('type')
         create_self = self
         if 'default_user_ids' in self.env.context:
             # default_user_ids targets other models (e.g. task assignees); as
