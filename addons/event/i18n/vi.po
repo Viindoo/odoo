@@ -125,13 +125,13 @@ msgid ""
 "'Badge - %s - %s' % ((object.event_id.name or 'Event').replace('/',''), "
 "(object.name or '').replace('/',''))"
 msgstr ""
-"'Thẻ - %s - %s' % ((object.event_id.name or 'Sự kiện').replace('/',''), "
-"(object.name or '').replace('/',''))"
+"'Thẻ tham dự - %s - %s' % ((object.event_id.name or 'Sự "
+"kiện').replace('/',''), (object.name or '').replace('/',''))"
 
 #. module: event
 #: model:ir.actions.report,print_report_name:event.action_report_event_event_badge
 msgid "'Badge - %s' % (object.name or 'Event').replace('/','')"
-msgstr "'Thẻ - %s' % (object.name or 'Sự kiện').replace('/','')"
+msgstr "'Thẻ tham dự - %s' % (object.name or 'Sự kiện').replace('/','')"
 
 #. module: event
 #: model:ir.actions.report,print_report_name:event.action_report_event_registration_full_page_ticket
@@ -145,7 +145,7 @@ msgstr ""
 #. module: event
 #: model:ir.actions.report,print_report_name:event.action_report_event_event_full_page_ticket
 msgid "'Full Page Ticket - %s' % (object.name or 'Event').replace('/','')"
-msgstr "'Vé toàn trang - %s' % (object.name or 'Event').replace('/','')"
+msgstr "'Vé toàn trang - %s' % (object.name or 'Sự kiện').replace('/','')"
 
 #. module: event
 #: model_terms:ir.ui.view,arch_db:event.event_report_template_formatted_event_address
@@ -278,7 +278,7 @@ msgstr "<span class=\"me-1\">đến</span>"
 #. module: event
 #: model_terms:ir.ui.view,arch_db:event.event_report_template_badge_card
 msgid "<span class=\"o_event_badge_font_faded\">My Placeholder Company</span>"
-msgstr "<span class=\"o_event_badge_font_faded\">My Company</span>"
+msgstr "<span class=\"o_event_badge_font_faded\">Công ty của bạn</span>"
 
 #. module: event
 #: model_terms:ir.ui.view,arch_db:event.event_question_view_form
@@ -2215,7 +2215,7 @@ msgstr "Số chỗ còn trống"
 #. module: event
 #: model:ir.actions.report,name:event.action_report_event_registration_badge
 msgid "Badge"
-msgstr "Thẻ"
+msgstr "Thẻ tham dự"
 
 #. module: event
 #: model:ir.model.fields,field_description:event.field_event_event__badge_image
@@ -2230,13 +2230,13 @@ msgstr "Kích thước thẻ"
 #. module: event
 #: model:ir.actions.report,name:event.action_report_event_event_badge
 msgid "Badge Example"
-msgstr "Ví dụ thẻ"
+msgstr "Ví dụ thẻ tham dự"
 
 #. module: event
 #. odoo-python
 #: code:addons/event/controllers/main.py:0
 msgid "Badges"
-msgstr "Thẻ"
+msgstr "Thẻ tham dự"
 
 #. module: event
 #: model:ir.model.fields,field_description:event.field_event_registration__barcode
@@ -2639,7 +2639,7 @@ msgstr "Trình tự hiển thị"
 #. module: event
 #: model_terms:ir.ui.view,arch_db:event.event_report_template_full_page_ticket
 msgid "Download Tickets"
-msgstr "Tải xuống phiếu hỗ trợ"
+msgstr "Tải vé"
 
 #. module: event
 #: model_terms:ir.ui.view,arch_db:event.event_report_template_full_page_ticket
@@ -2841,7 +2841,7 @@ msgstr "Trả lời đăng ký sự kiện"
 #. odoo-python
 #: code:addons/event/controllers/main.py:0
 msgid "Event Registrations"
-msgstr "Đăng ký Sự kiện"
+msgstr "Đăng ký sự kiện"
 
 #. module: event
 #: model:ir.model.fields,field_description:event.field_event_registration__event_user_id
@@ -2972,7 +2972,7 @@ msgstr "Sự kiện: Trình lên lịch gửi thư"
 #. module: event
 #: model:mail.template,name:event.event_registration_mail_template_badge
 msgid "Event: Registration Badge"
-msgstr "Sự kiện: Thẻ đăng ký"
+msgstr "Sự kiện: Thẻ tham dự"
 
 #. module: event
 #: model:mail.template,name:event.event_subscription
@@ -4891,7 +4891,7 @@ msgstr "Vé này không phải vé sự kiện đang diễn ra"
 #: model_terms:ir.ui.view,arch_db:event.event_event_ticket_view_form_from_event
 #: model_terms:ir.ui.view,arch_db:event.view_registration_search
 msgid "Ticket"
-msgstr "Phiếu hỗ trợ"
+msgstr "Vé"
 
 #. module: event
 #: model:ir.model.fields,field_description:event.field_event_event__ticket_instructions
@@ -4909,7 +4909,7 @@ msgstr "Hướng dẫn vé"
 #: model_terms:ir.ui.view,arch_db:event.portal_my_events
 #: model_terms:ir.ui.view,arch_db:event.view_registration_search
 msgid "Ticket Type"
-msgstr "Loại phiếu hỗ trợ"
+msgstr "Loại vé"
 
 #. module: event
 #: model_terms:ir.ui.view,arch_db:event.attendee_list
@@ -4947,7 +4947,7 @@ msgstr "Vé được quét lần đầu vào"
 #: model_terms:ir.ui.view,arch_db:event.view_event_form
 #: model_terms:ir.ui.view,arch_db:event.view_event_type_form
 msgid "Tickets"
-msgstr "Phiếu hỗ trợ"
+msgstr "Vé"
 
 #. module: event
 #: model_terms:event.event,ticket_instructions:event.event_0
@@ -5267,7 +5267,7 @@ msgstr "Bạn không thể xóa câu trả lời đã được người tham d�
 #. module: event
 #: model:mail.template,subject:event.event_registration_mail_template_badge
 msgid "Your badge for {{ object.event_id.name }}"
-msgstr "Thẻ của bạn cho {{ object.event_id.name }}"
+msgstr "Thẻ tham dự của bạn cho {{ object.event_id.name }}"
 
 #. module: event
 #: model:mail.template,subject:event.event_subscription

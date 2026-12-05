@@ -219,7 +219,7 @@ msgstr ""
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.messages_short
 msgid "<span class=\"bg-warning\">Pending</span>"
-msgstr "<span class=\"bg-warning\">Đang chờ</span>"
+msgstr "<span class=\"bg-warning\">Đang chờ xử lý</span>"
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_message_view_form
@@ -246,7 +246,7 @@ msgid ""
 "<span>No Mail Group yet.</span>\n"
 "                    <br/>"
 msgstr ""
-"<span>Chưa có nhóm liên hệ.</span>\n"
+"<span>Chưa có nhóm thư nào.</span>\n"
 "                    <br/>"
 
 #. module: mail_group
@@ -360,7 +360,7 @@ msgstr "Luôn luôn cho phép"
 #. odoo-javascript
 #: code:addons/mail_group/static/src/interactions/mail_group.js:0
 msgid "An email with instructions has been sent."
-msgstr "Email hướng dẫn đã được gửi"
+msgstr "Email hướng dẫn đã được gửi."
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_view_search
@@ -486,7 +486,7 @@ msgstr "Xác nhận đăng ký {{ object.name }}"
 #. module: mail_group
 #: model:mail.template,subject:mail_group.mail_template_list_unsubscribe
 msgid "Confirm unsubscription to {{ object.name }}"
-msgstr "Xác nhận ngừng đăng ký {{ object.name }}"
+msgstr "Xác nhận hủy đăng ký {{ object.name }}"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group_message__body
@@ -606,7 +606,7 @@ msgstr "Mọi người"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.group_message
 msgid "Follow-Ups"
-msgstr "Theo dõi"
+msgstr "Phản hồi"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group_message__email_from
@@ -673,10 +673,10 @@ msgid ""
 "    Kind Regards,"
 msgstr ""
 "Xin chào,\n"
-"<br/><br/>\n"
-"Danh sách gửi thư mà bạn đang cố gắng liên hệ đã bị đóng và sẽ không nhận thêm tin nhắn mới.\n"
-"<br/><br/>\n"
-"Trân trọng,"
+"    <br/><br/>\n"
+"    Danh sách gửi thư bạn đang liên hệ đã đóng và không nhận thêm tin nhắn mới.\n"
+"    <br/><br/>\n"
+"    Trân trọng,"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group__id
@@ -724,7 +724,7 @@ msgstr "Địa chỉ email “%s” không hợp lệ"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.invalid_token_subscription
 msgid "Invalid or expired confirmation link."
-msgstr "Liên kết xác nhận không hợp lệ hoặc hết hạn."
+msgstr "Liên kết xác nhận không hợp lệ hoặc đã hết hạn."
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_moderation_view_search
@@ -797,7 +797,7 @@ msgstr "Phát hiện gửi đến dựa trên phần cục bộ"
 #: model:ir.module.module,shortdesc:base.module_mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_view_form
 msgid "Mail Group"
-msgstr "Nhóm liên hệ"
+msgstr "Nhóm thư"
 
 #. module: mail_group
 #: model:res.groups,name:mail_group.group_mail_group_manager
@@ -824,7 +824,7 @@ msgstr "Nhóm liên hệ: Gửi hướng dẫn"
 #: model:ir.ui.menu,name:mail_group.mail_group_menu
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_view_kanban
 msgid "Mail Groups"
-msgstr "Nhóm liên hệ"
+msgstr "Nhóm thư"
 
 #. module: mail_group
 #: model:ir.actions.server,name:mail_group.ir_cron_mail_notify_group_moderators_ir_actions_server
@@ -867,7 +867,7 @@ msgstr ""
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_footer
 msgid "Mailing-List:"
-msgstr "Danh sách liên hệ:"
+msgstr "Danh sách gửi thư:"
 
 #. module: mail_group
 #: model:ir.module.module,summary:base.module_mail_group
@@ -1086,14 +1086,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail_group/models/mail_group.py:0
 msgid "Only members can send email to the mailing list."
-msgstr "Chỉ thành viên mới có thể gửi email tới danh sách liên hệ."
+msgstr "Chỉ thành viên mới có thể gửi email tới danh sách gửi thư."
 
 #. module: mail_group
 #. odoo-python
 #: code:addons/mail_group/models/mail_group.py:0
 msgid "Only selected groups of users can send email to the mailing list."
 msgstr ""
-"Chỉ nhóm người dùng được chọn mới có thể gửi email tới danh sách liên hệ."
+"Chỉ nhóm người dùng được chọn mới có thể gửi email tới danh sách gửi thư."
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.messages_short
@@ -1335,7 +1335,7 @@ msgstr ""
 #. module: mail_group
 #: model:mail.template,description:mail_group.mail_template_list_unsubscribe
 msgid "Sent to people who unsubscribed from a mailing group"
-msgstr "Gửi tới những người đã hủy đăng ký khỏi nhóm liên hệ"
+msgstr "Gửi cho những người đã hủy đăng ký khỏi nhóm thư"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group_message__moderation_status
@@ -1363,7 +1363,7 @@ msgstr "Đăng ký nhận tin"
 #. module: mail_group
 #: model:mail.template,description:mail_group.mail_template_list_subscribe
 msgid "Subscription confirmation to a mailing group"
-msgstr "Xác nhận đăng ký vào một nhóm liên hệ"
+msgstr "Xác nhận đăng ký vào một nhóm thư"
 
 #. module: mail_group
 #. odoo-python
@@ -1389,7 +1389,7 @@ msgstr "\"Nhóm được cấp quyền\" bị thiếu."
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.confirmation_subscription
 msgid "The email"
-msgstr "Email"
+msgstr "Địa chỉ email"
 
 #. module: mail_group
 #. odoo-python
@@ -1463,7 +1463,7 @@ msgstr "Email này đã được đăng ký."
 #. odoo-javascript
 #: code:addons/mail_group/static/src/interactions/mail_group.js:0
 msgid "This email is not subscribed."
-msgstr "Email này không được đăng ký."
+msgstr "Email này chưa đăng ký."
 
 #. module: mail_group
 #. odoo-python
@@ -1495,7 +1495,7 @@ msgstr "Hủy đăng ký"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_footer
 msgid "Unsubscribe:"
-msgstr "Ngừng đăng ký:"
+msgstr "Hủy đăng ký:"
 
 #. module: mail_group
 #: model_terms:ir.actions.act_window,help:mail_group.mail_group_message_action
@@ -1632,7 +1632,7 @@ msgstr "danh sách"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.confirmation_subscription
 msgid "unsubscribed from"
-msgstr "ngừng đăng ký khỏi"
+msgstr "hủy đăng ký khỏi"
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_groups

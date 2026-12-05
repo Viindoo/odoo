@@ -86,12 +86,12 @@ msgstr "<i class=\"oi oi-fw\" data-icon=\"check_circle\"/> Đang xử lý thanh 
 #. module: account_payment
 #: model_terms:ir.ui.view,arch_db:account_payment.portal_my_invoices_payment
 msgid "<span class=\"d-none d-md-inline\"> Pending</span>"
-msgstr "<span class=\"d-none d-md-inline\">Đang treo</span>"
+msgstr "<span class=\"d-none d-md-inline\"> Đang chờ xử lý</span>"
 
 #. module: account_payment
 #: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
 msgid "<strong>Full Amount</strong><br/>"
-msgstr "<strong>Tổng số tiền</strong><br/>"
+msgstr "<strong>Toàn bộ số tiền</strong><br/>"
 
 #. module: account_payment
 #: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
@@ -117,7 +117,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_payment/wizards/payment_link_wizard.py:0
 msgid "A discount will be applied if the customer pays before %s included."
-msgstr "Chiết khấu sẽ được áp dụng nếu khách hàng thanh toán vào và trước %s."
+msgstr "Khách hàng được chiết khấu nếu thanh toán trước hoặc trong ngày %s."
 
 #. module: account_payment
 #: model_terms:ir.ui.view,arch_db:account_payment.portal_invoice_payment
@@ -182,14 +182,14 @@ msgid ""
 "Are you sure you want to void the authorized transaction? This action can't "
 "be undone."
 msgstr ""
-"Bạn có chắc chắn muốn hủy giao dịch đã cấp phép không? Bạn không thể hoàn "
-"tác tác vụ này."
+"Bạn có chắc chắn muốn hủy giao dịch đã ủy quyền không? Bạn không thể hoàn "
+"tác thao tác này."
 
 #. module: account_payment
 #: model:ir.model.fields,field_description:account_payment.field_account_bank_statement_line__authorized_transaction_ids
 #: model:ir.model.fields,field_description:account_payment.field_account_move__authorized_transaction_ids
 msgid "Authorized Transactions"
-msgstr "Giao dịch đã cấp phép"
+msgstr "Giao dịch đã ủy quyền"
 
 #. module: account_payment
 #: model_terms:ir.ui.view,arch_db:account_payment.account_invoice_view_form_inherit_payment
@@ -441,7 +441,7 @@ msgstr "Hóa đơn quá hạn cần có cùng một loại tiền tệ."
 #. odoo-python
 #: code:addons/account_payment/controllers/portal.py:0
 msgid "Overdue invoices should share the same partner."
-msgstr "Hóa đơn quá hạn cần có cùng một đối tác."
+msgstr "Hóa đơn quá hạn cần thuộc cùng một khách hàng."
 
 #. module: account_payment
 #: model:ir.model.fields.selection,name:account_payment.selection__payment_refund_wizard__support_refund__partial
@@ -685,7 +685,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_payment/models/account_move.py:0
 msgid "This invoice cannot be paid online."
-msgstr "Không thể thanh toán online hóa đơn này."
+msgstr "Hóa đơn này không thể thanh toán trực tuyến."
 
 #. module: account_payment
 #. odoo-python
@@ -697,7 +697,7 @@ msgstr "Hóa đơn này đã được thanh toán."
 #. odoo-python
 #: code:addons/account_payment/models/account_move.py:0
 msgid "This invoice isn't posted."
-msgstr "Hóa đơn này không được ghi sổ."
+msgstr "Hóa đơn này chưa được ghi sổ."
 
 #. module: account_payment
 #. odoo-python

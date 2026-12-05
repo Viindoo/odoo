@@ -63,19 +63,19 @@ msgstr "%(participant)s vừa tham gia \"%(survey_title)s\"."
 #. odoo-python
 #: code:addons/survey/models/survey_question.py:0
 msgid "%s Votes"
-msgstr "%s phiếu bầu"
+msgstr "%s lượt bình chọn"
 
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/survey_survey.py:0
 msgid "%s certification passed"
-msgstr "%s chứng nhận đã đạt được"
+msgstr "Đã đạt chứng nhận %s"
 
 #. module: survey
 #. odoo-python
 #: code:addons/survey/models/survey_survey.py:0
 msgid "%s challenge certification"
-msgstr "%s chứng nhận thử thách"
+msgstr "Thử thách chứng nhận %s"
 
 #. module: survey
 #: model:ir.actions.report,print_report_name:survey.certification_report
@@ -614,7 +614,7 @@ msgstr "<span>Đã đăng ký</span>"
 #. odoo-python
 #: code:addons/survey/models/survey_question.py:0
 msgid "A label must be attached to only one question."
-msgstr "Một nhãn dán chỉ được gắn tới một câu hỏi"
+msgstr "Một nhãn chỉ được gắn với một câu hỏi."
 
 #. module: survey
 #: model:ir.model.constraint,message:survey.constraint_survey_question_positive_len_max
@@ -660,7 +660,8 @@ msgstr "Đã xảy ra sự cố"
 #. odoo-python
 #: code:addons/survey/models/survey_user_input.py:0
 msgid "A question can either be skipped or answered, not both."
-msgstr "Có thể bỏ qua hoặc trả lời câu hỏi, không được thao tác cả hai."
+msgstr ""
+"Một câu hỏi chỉ có thể được bỏ qua hoặc được trả lời, không thể cả hai."
 
 #. module: survey
 #. odoo-python
@@ -836,14 +837,14 @@ msgstr "Điểm trả lời cho câu hỏi không có nhiều lựa chọn khôn
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.user_input_session_leaderboard
 msgid "Anonymous"
-msgstr "Nặc danh"
+msgstr "Ẩn danh"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.question_result_choice
 #: model_terms:ir.ui.view,arch_db:survey.survey_question_answer_view_tree
 #: model_terms:ir.ui.view,arch_db:survey.survey_user_input_view_form
 msgid "Answer"
-msgstr "Trả lời"
+msgstr "Câu trả lời"
 
 #. module: survey
 #: model:ir.model.fields,field_description:survey.field_survey_user_input_line__answer_type
@@ -1152,7 +1153,7 @@ msgstr "Huy hiệu chứng nhận "
 #. odoo-python
 #: code:addons/survey/models/survey_survey.py:0
 msgid "Certification Badge is not configured for the survey %(survey_name)s"
-msgstr "Huy hiệu chứng nhận không được cấu hình cho khảo sát %(survey_name)s"
+msgstr "Chưa cấu hình huy hiệu chứng nhận cho khảo sát %(survey_name)s"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.certification_report_view_general
@@ -2225,7 +2226,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:survey.question_container
 #: model_terms:ir.ui.view,arch_db:survey.survey_question_form
 msgid "If other, please specify:"
-msgstr "Nếu khác, bạn vui lòng mô tả chi tiết:"
+msgstr "Nếu chọn khác, vui lòng ghi rõ:"
 
 #. module: survey
 #: model:ir.model.fields,help:survey.field_survey_question__questions_selection
@@ -2346,7 +2347,7 @@ msgstr "Đang theo dõi"
 #: model:ir.model.fields,field_description:survey.field_survey_survey__certification
 #: model_terms:ir.ui.view,arch_db:survey.survey_survey_view_search
 msgid "Is a Certification"
-msgstr "Là một Chứng nhận"
+msgstr "Là chứng nhận"
 
 #. module: survey
 #: model:ir.model.fields,field_description:survey.field_survey_question__is_page
@@ -3258,7 +3259,7 @@ msgstr "Phát triển kỹ năng tổ chức cho chuyên viên vận hành"
 #. odoo-python
 #: code:addons/survey/models/survey_question.py:0
 msgid "Other (see comments)"
-msgstr "Khác (xem nhận xét)"
+msgstr "Khác (xem bình luận)"
 
 #. module: survey
 #: model:ir.model.fields,field_description:survey.field_survey_invite__mail_server_id
@@ -3326,7 +3327,7 @@ msgstr "Tham gia %(survey_name)s"
 #. module: survey
 #: model:mail.template,subject:survey.mail_template_user_input_invite
 msgid "Participate to {{ object.survey_id.display_name }} survey"
-msgstr "Tham gia {{ object.survey_id.display_name }} survey"
+msgstr "Tham gia khảo sát {{ object.survey_id.display_name }}"
 
 #. module: survey
 #: model:mail.message.subtype,name:survey.mt_survey_survey_user_input_completed
@@ -3363,7 +3364,7 @@ msgstr "Chỉ đạt"
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_fill_form_in_progress
 msgid "Pay attention to the host screen until the next question."
-msgstr "Chú ý đến màn hình của người phụ trách cho đến câu hỏi tiếp theo."
+msgstr "Hãy chú ý đến màn hình của người chủ trì cho đến câu hỏi tiếp theo."
 
 #. module: survey
 #: model:ir.model.fields.selection,name:survey.selection__survey_survey__progression_mode__percent
@@ -3935,7 +3936,7 @@ msgstr "Gửi khảo sát hoặc chia sẻ trực tiếp."
 #. module: survey
 #: model:mail.template,description:survey.mail_template_certification
 msgid "Sent to participant if they succeeded the certification"
-msgstr "Gửi cho người tham gia nếu họ đã đạt được chứng nhận"
+msgstr "Gửi cho người tham gia nếu họ đạt chứng nhận"
 
 #. module: survey
 #: model:mail.template,description:survey.mail_template_user_input_invite
@@ -3999,7 +4000,7 @@ msgstr "Văn bản ngắn"
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.question_table_pagination
 msgid "Show All"
-msgstr "Hiện thị tất cả"
+msgstr "Hiển thị tất cả"
 
 #. module: survey
 #: model:ir.model.fields,field_description:survey.field_survey_question__comments_allowed
@@ -4115,7 +4116,7 @@ msgstr "Bắt đầu"
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_fill_form_start
 msgid "Start Certification"
-msgstr "Bắt đầu chứng nhận"
+msgstr "Bắt đầu bài thi chứng nhận"
 
 #. module: survey
 #: model_terms:ir.ui.view,arch_db:survey.survey_survey_view_kanban
@@ -4615,14 +4616,14 @@ msgstr "Công cụ so sánh sản phẩm rất hữu ích cho việc đưa ra l�
 #. odoo-python
 #: code:addons/survey/controllers/main.py:0
 msgid "The user has not succeeded the certification"
-msgstr "Người dùng làm chứng nhận không thành công"
+msgstr "Người dùng chưa đạt chứng nhận"
 
 #. module: survey
 #. odoo-javascript
 #: code:addons/survey/static/src/interactions/survey_form.js:0
 #: model_terms:ir.ui.view,arch_db:survey.survey_fill_form
 msgid "There was an error during the validation of the survey."
-msgstr "Có một lỗi khi xác nhận khảo sát này."
+msgstr "Đã xảy ra lỗi khi xác nhận khảo sát này."
 
 #. module: survey
 #. odoo-python
@@ -4684,7 +4685,7 @@ msgstr "Đây là Mục nhập khảo sát thử."
 #: code:addons/survey/static/src/interactions/survey_form.js:0
 #: code:addons/survey/tests/test_survey.py:0
 msgid "This is not a date"
-msgstr "Đây không phải ngày đúng"
+msgstr "Đây không phải là ngày hợp lệ"
 
 #. module: survey
 #. odoo-python
@@ -4878,7 +4879,7 @@ msgstr "Chưa trả lời"
 #. odoo-python
 #: code:addons/survey/models/survey_user_input.py:0
 msgid "Uncategorized"
-msgstr "Chưa được phân loại"
+msgstr "Chưa phân loại"
 
 #. module: survey
 #: model:survey.question.answer,value:survey.vendor_certification_page_2_question_3_choice_2
@@ -5041,8 +5042,8 @@ msgid ""
 "We have registered your answer! Please wait for the host to go to the next "
 "question."
 msgstr ""
-"Chúng tôi đã ghi nhận câu trả lời của bạn! Vui lòng đợi người phụ trách "
-"chuyển sang câu hỏi tiếp theo."
+"Chúng tôi đã ghi nhận câu trả lời của bạn! Vui lòng đợi người chủ trì chuyển"
+" sang câu hỏi tiếp theo."
 
 #. module: survey
 #. odoo-python
