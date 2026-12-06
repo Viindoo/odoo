@@ -2302,6 +2302,8 @@ msgstr "Phân công"
 
 #. module: mail
 #. odoo-javascript
+#. odoo-python
+#: code:addons/mail/models/mail_poll.py:0
 #: code:addons/mail/static/src/core/common/create_poll_dialog.xml:0
 msgid "At least two options are required"
 msgstr "Cần ít nhất hai lựa chọn"
@@ -9974,8 +9976,11 @@ msgstr "Chỉ quản trị viên mới được phép xuất nội dung thư"
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_message.py:0
-msgid "Only administrators can modify 'model' and 'res_id' fields."
-msgstr "Chỉ quản trị viên mới có thể sửa đổi các trường 'model' và 'res_id'."
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr ""
+"Chỉ quản trị viên mới có thể sửa các trường 'model', 'res_id' và "
+"'message_type'."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_discuss_channel__is_readonly
@@ -12711,6 +12716,12 @@ msgstr "Phím tắt"
 
 #. module: mail
 #. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Show %(count)s more"
+msgstr "Hiện thêm %(count)s"
+
+#. module: mail
+#. odoo-javascript
 #: code:addons/mail/static/src/core/web/command_palette.js:0
 msgid "Show All Activities"
 msgstr "Hiện tất cả hoạt động"
@@ -13505,6 +13516,12 @@ msgstr ""
 "\"%(activity_type_model)s\"."
 
 #. module: mail
+#. odoo-python
+#: code:addons/mail/models/discuss/discuss_channel_member.py:0
+msgid "The call invitation must belong to the member's channel."
+msgstr "Lời mời gọi phải thuộc kênh của thành viên."
+
+#. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_category_name_unique
 msgid "The category name must be unique"
 msgstr "Tên danh mục phải là duy nhất"
@@ -13922,7 +13939,7 @@ msgstr "Đây là phần đầu của kênh #%(channelName)s"
 
 #. module: mail
 #. odoo-javascript
-#: code:addons/mail/static/src/core/common/chat_bubble.js:0
+#: code:addons/mail/static/src/core/common/thread_preview.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "This is the start of your conversation"
 msgstr "Đây là phần đầu cuộc trò chuyện của bạn"
@@ -14331,6 +14348,12 @@ msgstr "Nội dung bản dịch"
 #: code:addons/mail/static/src/core/common/message.xml:0
 msgid "Translation Failure"
 msgstr "Lỗi dịch"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/google_translate.py:0
+msgid "Translation service unavailable"
+msgstr "Dịch vụ dịch thuật không khả dụng"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_from
@@ -15907,6 +15930,12 @@ msgstr ""
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "You cannot pin messages in a read-only channel."
 msgstr "Bạn không thể ghim tin nhắn trong kênh chỉ đọc."
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/models/mail_thread.py:0
+msgid "You cannot post on this record."
+msgstr "Bạn không thể đăng tin trên bản ghi này."
 
 #. module: mail
 #. odoo-python

@@ -463,37 +463,29 @@ class HrExpense(models.Model):
         for expense in self:
             expense.name = expense.name or expense.product_id.display_name
 
+    def _get_default_currency_rate(self, date_today):
+        self.ensure_one()
+        company_currency = self.company_currency_id or self.env.company.currency_id
+        return self.env['res.currency']._get_conversion_rate(
+            from_currency=self.currency_id or company_currency,
+            to_currency=company_currency,
+            company=self.company_id,
+            date=self.date or date_today,
+        )
+
     def _set_expense_currency_rate(self, date_today):
         for expense in self:
-            company_currency = expense.company_currency_id or self.env.company.currency_id
-            expense.currency_rate = expense.env['res.currency']._get_conversion_rate(
-                from_currency=expense.currency_id or company_currency,
-                to_currency=company_currency,
-                company=expense.company_id,
-                date=expense.date or date_today,
-            )
+            expense.currency_rate = expense._get_default_currency_rate(date_today)
 
-    @api.depends('currency_id', 'total_amount_currency', 'date')
+    @api.depends('currency_id', 'company_currency_id', 'date', 'total_amount', 'total_amount_currency')
     def _compute_currency_rate(self):
-        """
-            We want the default odoo rate when the following change:
-            - the currency of the expense
-            - the total amount in foreign currency
-            - the date of the expense
-            this will cause the rate to be recomputed twice with possible changes but we don't have the required fields
-            to store the override state in stable
-        """
         date_today = fields.Date.context_today(self)
         for expense in self:
             if expense.is_multiple_currency:
-                if (
-                        expense.currency_id != expense._origin.currency_id
-                        or expense.total_amount_currency != expense._origin.total_amount_currency
-                        or expense.date != expense._origin.date
-                ):
-                    expense._set_expense_currency_rate(date_today=date_today)
+                if expense.total_amount_currency:
+                    expense.currency_rate = expense.total_amount / expense.total_amount_currency
                 else:
-                    expense.currency_rate = expense.total_amount / expense.total_amount_currency if expense.total_amount_currency else 1.0
+                    expense._set_expense_currency_rate(date_today=date_today)
             else:  # Mono-currency case computation shortcut, no need for the label if there is no conversion
                 expense.currency_rate = 1.0
                 expense.label_currency_rate = False
@@ -589,7 +581,7 @@ class HrExpense(models.Model):
                     "Uh-oh! You can’t edit this expense.\n\n"
                     "Reach out to the administrators, flash your best smile, and see if they'll grant you the magical access you seek."
                 ))
-            expense.price_unit = (expense.total_amount / expense.quantity) if expense.quantity != 0 else 0.
+            expense.price_unit = expense.total_amount / (expense.quantity or 1)
 
     @api.depends(
         'date',
@@ -613,8 +605,21 @@ class HrExpense(models.Model):
                 continue
 
             if expense.is_multiple_currency:
+                # We want the default odoo rate when the following change:
+                # - the currency of the expense
+                # - the total amount in foreign currency
+                # - the date of the expense
+                # - the company of the expense
+                # otherwise total_amount is kept
+                if (
+                        expense.currency_id == expense._origin.currency_id
+                        and expense.total_amount_currency == expense._origin.total_amount_currency
+                        and expense.date == expense._origin.date
+                        and expense.company_id == expense._origin.company_id
+                ):
+                    continue
                 base_line = expense._prepare_base_line_for_taxes_computation(
-                    price_unit=expense.total_amount_currency * expense.currency_rate,
+                    price_unit=expense.total_amount_currency * expense._get_default_currency_rate(fields.Date.context_today(expense)),
                     quantity=1.0,
                     currency_id=expense.company_currency_id,
                     rate=1.0,
@@ -815,7 +820,7 @@ class HrExpense(models.Model):
                     company=expense.company_id,
                 )[product_id.id]
             else:
-                expense.price_unit = expense.company_currency_id.round(expense.total_amount / expense.quantity) if expense.quantity else 0.
+                expense.price_unit = expense.company_currency_id.round(expense.total_amount / (expense.quantity or 1))
 
     @api.depends('selectable_payment_method_line_ids')
     def _compute_payment_method_line_id(self):
@@ -1449,11 +1454,13 @@ class HrExpense(models.Model):
         moves_sudo = self.sudo().account_move_id
         draft_moves_sudo = moves_sudo.filtered(lambda m: m.state == 'draft')
         non_draft_moves_sudo = moves_sudo - draft_moves_sudo
+        debt_transfer_moves_sudo = self._get_debt_transfer_moves().sudo()
         non_draft_moves_sudo._reverse_moves(
             default_values_list=[{'invoice_date': fields.Date.context_today(move_sudo)} for move_sudo in non_draft_moves_sudo],
             cancel=True
         )
-        draft_moves_sudo.unlink()
+        draft_moves_sudo._unlink_or_reverse()
+        debt_transfer_moves_sudo._reverse_moves(cancel=True)
         self._do_reset_approval()
 
     def action_cap_reimbursement_to_policy(self):
@@ -1821,7 +1828,9 @@ class HrExpense(models.Model):
             raise UserError(_("You cannot cancel an expense linked to a journal entry"))
 
         if draft_moves_sudo:
-            draft_moves_sudo.unlink()  # Else we have lingering moves
+            debt_transfer_moves_sudo = self._get_debt_transfer_moves().sudo()
+            draft_moves_sudo._unlink_or_reverse()  # Else we have lingering moves
+            debt_transfer_moves_sudo._reverse_moves(cancel=True)
 
         self.approval_state = 'refused'
         subtype_id = self.env['ir.model.data']._xmlid_to_res_id('mail.mt_comment')
@@ -1832,6 +1841,14 @@ class HrExpense(models.Model):
                 render_values={'reason': reason, 'name': expense.name},
             )
         self.update_activities_and_mails()
+
+    def _get_debt_transfer_moves(self):
+        """ Return the debt transfer entries of the expenses paid by the employee whose bill is sent separately.
+        They are posted when the expense is approved and only linked to its payment entry by their reconciliation.
+        """
+        return self.sudo().filtered(
+            lambda expense: expense.payment_mode == 'own_account' and expense.has_existing_bill,
+        ).account_move_id._get_reconciled_amls().move_id.with_env(self.env)
 
     def _get_split_values(self):
         self.ensure_one()
@@ -2175,8 +2192,7 @@ class HrExpense(models.Model):
             'ref': self.name,
             'move_type': 'entry',
             'partner_id': employee_partner.id,
-            'journal_id': self.env['account.journal'].search(
-                [('type', '=', 'bank'), ('company_id', '=', self.env.company.id)], limit=1).id,
+            'journal_id': self.payment_method_line_id.journal_id.id,
             'commercial_partner_id': employee_partner.id,
             'currency_id': self.currency_id.id,
             'company_id': self.company_id.id,

@@ -39,8 +39,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 17:38+0000\n"
-"PO-Revision-Date: 2026-11-12 13:39+0000\n"
+"POT-Creation-Date: 2026-11-27 18:23+0000\n"
+"PO-Revision-Date: 2026-12-04 02:33+0000\n"
 "Last-Translator: Burkay Yıldızhan <seyil@odoo.com>\n"
 "Language-Team: Turkish <https://translate.odoo.com/projects/odoo-20/"
 "point_of_sale/tr/>\n"
@@ -49,7 +49,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -1430,6 +1430,18 @@ msgstr "Müşterinin ödemek istediği tutar"
 
 #. module: point_of_sale
 #. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/screens/payment_screen/payment_screen.js:0
+msgid "Are you sure you want to cancel the ongoing payment?"
+msgstr ""
+
+#. module: point_of_sale
+#. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/screens/payment_screen/payment_screen.js:0
+msgid "Are you sure you want to force the ongoing payment?"
+msgstr ""
+
+#. module: point_of_sale
+#. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/screens/tip_screen/tip_screen.js:0
 msgid "Are you sure?"
 msgstr "Emin misiniz?"
@@ -2552,7 +2564,7 @@ msgstr "Ürüne göre Kapanış Kaydı"
 #: model:ir.model.fields,field_description:point_of_sale.field_pos_config__closing_journal_id
 #: model:ir.model.fields,field_description:point_of_sale.field_res_config_settings__pos_closing_journal_id
 msgid "Closing Journal"
-msgstr ""
+msgstr "Kapanış yevmiyesi"
 
 #. module: point_of_sale
 #: model:ir.model.fields,field_description:point_of_sale.field_pos_config__session_closing_mode
@@ -3650,6 +3662,7 @@ msgstr "İnd:"
 #: code:addons/point_of_sale/static/src/app/components/popups/text_input_popup/text_input_popup.xml:0
 #: code:addons/point_of_sale/static/src/app/customer_display/customer_display_qr_code_popup.xml:0
 #: code:addons/point_of_sale/static/src/app/screens/partner_list/partner_list.xml:0
+#: code:addons/point_of_sale/static/src/app/screens/payment_screen/payment_screen.js:0
 #: model_terms:ir.ui.view,arch_db:point_of_sale.view_pos_price_inclusion_wizard_form
 msgid "Discard"
 msgstr "Sil"
@@ -4073,6 +4086,7 @@ msgstr "Satış Noktası verilerini dışa aktarma"
 
 #. module: point_of_sale
 #. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/services/pos_store.js:0
 #: code:addons/point_of_sale/static/src/app/utils/debug/debug_widget.xml:0
 msgid "Export data"
 msgstr "Verileri dışa aktar"
@@ -5073,6 +5087,8 @@ msgid ""
 "Journal used for the customer invoices, and for the session closing entries "
 "when no Closing Journal is set."
 msgstr ""
+"Müşteri faturaları için ve bir Kapanış Yevmiyesi belirlenmediğinde oturum "
+"kapanış kayıtları için kullanılan yevmiye."
 
 #. module: point_of_sale
 #: model:ir.model.fields,help:point_of_sale.field_pos_config__closing_journal_id
@@ -6636,7 +6652,7 @@ msgstr "Açık Müşteri Ekranı"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/components/navbar/navbar.xml:0
 msgid "Open Menu"
-msgstr ""
+msgstr "Menüyü aç"
 
 #. module: point_of_sale
 #: model:ir.model.fields,help:point_of_sale.field_pos_payment_method__open_session_ids
@@ -6758,6 +6774,8 @@ msgid ""
 "Optional journal for the session closing entries, to keep their sequence and "
 "their options apart from the customer invoices."
 msgstr ""
+"Oturum kapanış kayıtlarının sıralarını ve seçeneklerini müşteri "
+"faturalarından ayrı tutmak için isteğe bağlı yevmiye."
 
 #. module: point_of_sale
 #: model:ir.model.fields,help:point_of_sale.field_product_product__pos_optional_product_ids
@@ -6943,7 +6961,7 @@ msgstr "Sipariş Analizi"
 #. module: point_of_sale
 #: model_terms:ir.ui.view,arch_db:point_of_sale.res_config_settings_view_form
 msgid "Orders journal"
-msgstr ""
+msgstr "Siparişler yevmiyesi"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -10416,7 +10434,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:point_of_sale.res_config_settings_view_form
 msgid ""
 "The invoice will be downloaded on your device whenever you invoice an order"
-msgstr ""
+msgstr "Bir siparişi her faturalandırdığınızda fatura cihazınıza indirilecektir"
 
 #. module: point_of_sale
 #. odoo-python
@@ -10477,6 +10495,9 @@ msgid ""
 "to %(total)s because they were changed on another device. The order stays "
 "open until the difference is settled."
 msgstr ""
+"Sipariş toplam %(paid)s ile onaylandı, ancak başka bir cihazda "
+"değiştirildikleri için satırlarının toplamı şu anda %(total)s tutarında. "
+"Fark giderilene kadar sipariş açık kalacaktır."
 
 #. module: point_of_sale
 #. odoo-python
@@ -10509,6 +10530,9 @@ msgid ""
 "payments cannot be posted.\n"
 "Set an outstanding account on it."
 msgstr ""
+"%(payment_method)s ödeme yönteminin bekleyen bir hesabı yok, ödemeleri "
+"işlenemez.\n"
+"Üzerinde bir bekleyen hesap tanımlayın."
 
 #. module: point_of_sale
 #. odoo-python
@@ -10683,6 +10707,11 @@ msgstr ""
 #: code:addons/point_of_sale/models/pos_preset.py:0
 msgid "The start time must be before the end time."
 msgstr "Başlangıç zamanı bitiş zamanından önce olmalıdır."
+
+#. module: point_of_sale
+#: model_terms:ir.ui.view,arch_db:point_of_sale.res_config_settings_view_form
+msgid "The time at which the POS will post its accounting entries."
+msgstr ""
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -11017,6 +11046,19 @@ msgstr ""
 #. module: point_of_sale
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/services/pos_store.js:0
+msgid "This order is being cancelled, please wait a moment."
+msgstr ""
+
+#. module: point_of_sale
+#. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/services/pos_store.js:0
+msgid ""
+"This order is currently syncing, please wait a moment before cancelling it."
+msgstr ""
+
+#. module: point_of_sale
+#. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/services/pos_store.js:0
 msgid ""
 "This order is currently syncing, please wait a moment before loading it."
 msgstr ""
@@ -11040,6 +11082,12 @@ msgstr ""
 msgid ""
 "This orderline has already been sent to the kitchen and cannot be edited."
 msgstr "Bu sipariş hattı zaten mutfağa gönderilmiştir ve düzenlenemez."
+
+#. module: point_of_sale
+#. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/models/pos_payment_method.js:0
+msgid "This payment method is currently in use."
+msgstr ""
 
 #. module: point_of_sale
 #. odoo-python
@@ -11626,6 +11674,7 @@ msgstr "VKN/TCKN :"
 
 #. module: point_of_sale
 #. odoo-javascript
+#: code:addons/point_of_sale/static/src/app/screens/payment_screen/payment_screen.js:0
 #: code:addons/point_of_sale/static/src/app/screens/payment_screen/payment_screen.xml:0
 msgid "Validate"
 msgstr "Doğrula"
@@ -11710,6 +11759,7 @@ msgstr "Duvar Raf Ünitesi"
 #. module: point_of_sale
 #. odoo-javascript
 #. odoo-python
+#: code:addons/point_of_sale/static/src/app/screens/payment_screen/payment_screen.js:0
 #: code:addons/point_of_sale/static/src/app/services/pos_store.js:0
 #: code:addons/point_of_sale/wizard/pos_make_invoice.py:0
 #: model_terms:ir.ui.view,arch_db:point_of_sale.view_confirm_action_wizard
@@ -11871,6 +11921,8 @@ msgid ""
 "You can either use it on this device or scan the QR code to display it on "
 "another device"
 msgstr ""
+"Bunu bu cihazda kullanabilir veya başka bir cihazda görüntülemek için QR "
+"kodunu tarayabilirsiniz"
 
 #. module: point_of_sale
 #. odoo-python

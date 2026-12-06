@@ -1,7 +1,7 @@
 from unittest import mock
 
-from odoo import api
-from odoo.exceptions import UserError
+from odoo import api, Command, fields
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.addons.mail.tests.common import MailCase
 
@@ -65,6 +65,28 @@ class TestL10nFrPdpPartner(TestL10nFrPdpCommon, MailCase):
 
         partner.invoice_sending_method = 'email'
         partner.invoice_edi_format = 'ubl_bis3'
+
+    def test_create_partner_with_pdp_einvoicing_info(self):
+        """Check that a new contact without a country can be saved with French e-invoicing information filled in."""
+        partner = self.env['res.partner'].create({
+            'name': 'New French e-invoicing partner',
+            'invoice_sending_method': 'peppol',
+            'invoice_edi_format': 'ubl_21_fr',
+            'routing_scheme': '0225',
+        })
+        self.assertRecordValues(partner, [{
+            'invoice_sending_method': 'peppol',
+            'invoice_edi_format': 'ubl_21_fr',
+            'routing_scheme': '0225',
+        }])
+
+        with self.assertRaisesRegex(ValidationError, r'only France E-Invoicing \(UBL 2.1\) is supported'):
+            self.env['res.partner'].create({
+                'name': 'New French e-invoicing partner',
+                'invoice_sending_method': 'peppol',
+                'invoice_edi_format': 'ubl_bis3',
+                'routing_scheme': '0225',
+            })
 
     def test_einvoicing_terminology_by_company(self):
         self.assertEqual(self.env.company._get_einvoicing_network_name(), "the Approved Platform")
@@ -316,6 +338,64 @@ class TestL10nFrPdpPartner(TestL10nFrPdpCommon, MailCase):
             self.assertNotIn('l10n_fr_pdp_ambiguous_annuaire', wizard.alerts or {})
             self.assertTrue(peppol_box.get('checked'))
 
+    def test_validate_partner_fr_without_contact_rights_test_mode(self):
+        """ Verifying a partner's peppol status (e.g. when sending an invoice) only updates an
+        internal cache field and must not be blocked by a lack of write access on res.partner. """
+        user = self.simple_accountman
+        self.assertFalse(user.has_group('base.group_partner_manager'))
+        partner = self.partner_a.with_user(user)
+        self.assertEqual(self.env.company._get_peppol_edi_mode(), 'test')
+
+        with (
+            mock.patch.object(self.env.registry['res.company'], 'search', lambda *args, **kwargs: self.env.company),
+            mock_pdp_annuaire_lookup('968515759_96851575905808'),
+            mock_pdp_peppol_lookup_success(['0225:968515759_96851575905808']),
+        ):
+            partner.button_account_peppol_check_partner_endpoint()
+
+        self.assertRecordValues(partner, [{
+            'peppol_verification_state': 'valid',
+            'pdp_verification_display_state': 'pdp_valid',
+        }])
+
+    def test_validate_partner_fr_without_contact_rights_demo_mode(self):
+        """ Same as above, but going through the l10n_fr_pdp demo-mode verification shortcut
+        (`_mock_get_peppol_verification_state`) instead of querying the PDP annuaire. """
+        self.proxy_user.edi_mode = 'demo'
+        self.assertEqual(self.env.company._get_peppol_edi_mode(), 'demo')
+
+        user = self.simple_accountman
+        self.assertFalse(user.has_group('base.group_partner_manager'))
+        partner = self.partner_a.with_user(user)
+
+        partner.button_account_peppol_check_partner_endpoint()
+
+        self.assertRecordValues(partner, [{
+            'peppol_verification_state': 'valid',
+            'pdp_verification_display_state': 'pdp_valid',
+        }])
+
+    def test_validate_partner_fr_b2g_without_contact_rights_test_mode(self):
+        """ The B2G (Chorus Pro) placeholder on `peppol_supported_documents` is another automatic
+        side effect of verifying a partner and must not require write access on res.partner either. """
+        user = self.simple_accountman
+        self.assertFalse(user.has_group('base.group_partner_manager'))
+        partner = self.partner_a.with_user(user)
+
+        with (
+            mock.patch.object(self.env.registry['res.company'], 'search', lambda *args, **kwargs: self.env.company),
+            mock_pdp_annuaire_lookup('968515759_96851575905808', b2g=True),
+            mock_pdp_peppol_lookup_success(['0225:968515759_96851575905808']),
+        ):
+            partner.button_account_peppol_check_partner_endpoint()
+
+        self.assertRecordValues(partner, [{
+            'peppol_verification_state': 'valid',
+            'pdp_verification_display_state': 'pdp_valid',
+            'peppol_supported_documents': [CPRO_INVOICE_IDENTIFIER],
+        }])
+        self.assertTrue(self.env['account.edi.xml.ubl_21_fr']._pdp_is_b2g(partner))
+
     def test_account_move_send_annuaire_multiple_matches(self):
         self.env.company.write({
             'account_peppol_proxy_state': 'receiver',
@@ -396,3 +476,22 @@ class TestL10nFrPdpPartner(TestL10nFrPdpCommon, MailCase):
                 'pdp_verification_display_state': 'pdp_valid',
             }])
             self.assertTrue(peppol_box.get('checked'))
+
+    def test_enable_pilot_phase_with_branch(self):
+        proxy_client = self.env['account_edi_proxy_client.user'].search([('proxy_type', '=', 'pdp')], limit=1)
+        branch = self.env['res.company'].create([{
+            'name': "Branch",
+            'parent_id': self.company_data['company'].id,
+            'l10n_fr_pdp_pilot_phase': False,
+            'account_fiscal_country_id': self.company_data['company'].account_fiscal_country_id.id,
+            'account_edi_proxy_client_ids': [Command.set(proxy_client.ids)],
+            'currency_id': self.env.ref('base.EUR').id,
+            'l10n_fr_pdp_annuaire_start_date': fields.Date.today(),
+        }])
+
+        # Enabling the pilot phase on an authenticated branch should not raise a traceback
+        branch.write({
+            'l10n_fr_pdp_pilot_phase': True,
+        })
+        branch.env.flush_all()
+        self.assertTrue(branch.l10n_fr_f10_enable_reporting)

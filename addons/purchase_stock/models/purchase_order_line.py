@@ -325,10 +325,14 @@ class PurchaseOrderLine(models.Model):
         origin = f"{self.order_id.name} - {self.order_id.partner_ref}" if self.order_id.partner_ref else self.order_id.name
         if self.order_id.company_id != self.order_id.sudo().picking_type_id.company_id:
             origin += f" ({self.order_id.company_id.name})"
+        date_deadline = date_planned
+        picking_type = picking.picking_type_id if picking else self.order_id.picking_type_id
+        if picking_type.code == 'incoming' and self.date_promised:
+            date_deadline = self.date_promised
         return {
             'product_id': self.product_id.id,
             'date': date_planned,
-            'date_deadline': date_planned,
+            'date_deadline': date_deadline,
             'location_id': picking.location_id.id if picking else self.order_id.partner_id.property_stock_supplier.id,
             'location_dest_id': location_dest.id,
             'forecasted_location_id': location_final.id,
@@ -347,6 +351,7 @@ class PurchaseOrderLine(models.Model):
             'warehouse_id': self.order_id.picking_type_id.warehouse_id.id,
             'product_uom_qty': product_uom_qty,
             'uom_id': product_uom.id,
+            'never_product_template_attribute_value_ids': self.product_no_variant_attribute_value_ids,
             'sequence': self.sequence,
         }
 

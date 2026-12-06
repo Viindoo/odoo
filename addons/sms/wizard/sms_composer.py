@@ -33,11 +33,13 @@ class SmsComposer(models.TransientModel):
             values = {
                 'res_model': result.get('res_model') or self.env.context.get('active_model'),
             }
-            active_ids = self.env.context.get('active_ids') or []
-            if len(active_ids) > 1:
-                values['res_ids'] = repr(active_ids)
-            elif active_id := self.env.context.get('active_id'):
-                values['res_id'] = active_id
+            # use active_id(s) only when no document is given through defaults
+            if not result.get('res_ids') and not result.get('res_id'):
+                active_ids = self.env.context.get('active_ids') or []
+                if len(active_ids) > 1:
+                    values['res_ids'] = repr(active_ids)
+                elif active_id := self.env.context.get('active_id'):
+                    values['res_id'] = active_id
 
         for field, value in values.items():
             if not fields or field in fields:
@@ -389,6 +391,10 @@ class SmsComposer(models.TransientModel):
     def _action_send_sms_comment_prepare_values(self):
         return {
             'number_field': self.number_field_name,
+            # posting in batch (res_ids, e.g. server actions) uses the queue unless
+            # asked to send directly, so that the SMS are only sent once the
+            # transaction is committed
+            'put_in_queue': not self.comment_single_recipient and not self.mass_force_send,
             'sms_numbers': self.sanitized_numbers.split(',') if self.sanitized_numbers else None,
             'sms_type': self.sms_type,
             'subtype_id': self.env['ir.model.data']._xmlid_to_res_id('mail.mt_note'),
