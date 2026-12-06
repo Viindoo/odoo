@@ -332,12 +332,6 @@ class AccountEdiUBL(models.AbstractModel):
 
         new_base_lines = AccountTax._dispatch_taxes_into_new_base_lines(base_lines, company, exclude_function)
 
-        # fixed tax are not affected by discount, so the removed_tax_data_base_lines should get their discount remove
-        # to have the total equal to the fixed tax
-        for new_base_line in new_base_lines:
-            for removed_taxes_data_base_line in new_base_line['removed_taxes_data_base_lines']:
-                removed_taxes_data_base_line['discount'] = 0
-
         def aggregate_function(target_base_line, base_line):
             target_base_line.setdefault('_aggregated_quantity', 0.0)
             target_base_line['_aggregated_quantity'] += base_line['quantity']
@@ -845,10 +839,13 @@ class AccountEdiUBL(models.AbstractModel):
         else:
             tax_scheme_id = 'VAT'
         if identifier_vals.get('scheme'):
-            normalized_value = self.env['res.partner']._validate_identifier_by_scheme(
-                identifier_vals['scheme'],
-                identifier_vals['value']
-            ).get('value')
+            if identifier_vals['scheme'] == '0245' and commercial_partner.vat:
+                normalized_value = commercial_partner.vat
+            else:
+                normalized_value = self.env['res.partner']._validate_identifier_by_scheme(
+                    identifier_vals['scheme'],
+                    identifier_vals['value']
+                ).get('value')
         else:
             normalized_value = normalize_vat_for_ubl(commercial_partner.country_code, identifier_vals['value'])
 
@@ -1465,6 +1462,13 @@ class AccountEdiUBL(models.AbstractModel):
                 self._ubl_add_allowance_charge_nodes_early_payment_discount(vals)
             if not self._ubl_should_export_global_discount_as_line(vals):
                 self._ubl_add_allowance_charge_nodes_global_discount(vals)
+
+        # A zero allowance/charge carries no information and breaks BR-CO-11/12
+        # because the matching total is omitted when it is 0.
+        vals['document_node']['cac:AllowanceCharge'] = [
+            node for node in vals['document_node']['cac:AllowanceCharge']
+            if not node['_currency'].is_zero(node['cbc:Amount']['_text'])
+        ]
 
     def _ubl_get_tax_category_node(self, vals, tax_category):
         """ Generate the node 'cac:TaxCategory' in 'cac:SubTotal'.
@@ -2496,6 +2500,7 @@ class AccountEdiUBL(models.AbstractModel):
                 'percentage': percentage,
             })
             allowance_charge_values['attempt_tax_values'] = tax_values = {
+                'name': reason,
                 'amount_type': 'percent',
                 'type_tax_use': odoo_document_type,
                 'ubl_cii_tax_category_code': category_code,

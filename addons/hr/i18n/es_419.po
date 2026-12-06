@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~18.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 17:38+0000\n"
-"PO-Revision-Date: 2026-11-13 19:37+0000\n"
+"POT-Creation-Date: 2026-11-27 18:23+0000\n"
+"PO-Revision-Date: 2026-11-24 23:33+0000\n"
 "Last-Translator: \"Fernanda Alvarez (mfar)\" <mfar@odoo.com>\n"
 "Language-Team: Spanish (Latin America) <https://translate.odoo.com/projects/"
 "odoo-20/hr/es_419/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr
 #. odoo-python
@@ -309,15 +309,6 @@ msgid ""
 msgstr ""
 "<i class=\"oi oi-fw me-2 text-primary\" data-icon=\"cake\" "
 "title=\"Cumpleaños\"/>"
-
-#. module: hr
-#: model_terms:ir.ui.view,arch_db:hr.hr_kanban_view_employees
-msgid ""
-"<i class=\"oi oi-fw oi-filled me-2 text-primary\" data-icon=\"contract\" "
-"title=\"Contract\"/>"
-msgstr ""
-"<i class=\"oi oi-fw oi-filled me-2 text-primary\" data-icon=\"contract\" "
-"title=\"Contrato\"/>"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.hr_employee_public_view_kanban
@@ -1044,19 +1035,19 @@ msgstr "¿De verdad quieres desactivar a este usuario?"
 
 #. module: hr
 #. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
+#: code:addons/hr/models/hr_employee.py:0 code:addons/hr/models/hr_version.py:0
 msgid "As of"
 msgstr "A partir de"
 
 #. module: hr
 #. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
+#: code:addons/hr/models/hr_employee.py:0 code:addons/hr/models/hr_version.py:0
 msgid "As of %(start)s to %(end)s"
 msgstr "Del %(start)s al %(end)s"
 
 #. module: hr
 #. odoo-python
-#: code:addons/hr/models/hr_employee.py:0
+#: code:addons/hr/models/hr_employee.py:0 code:addons/hr/models/hr_version.py:0
 msgid "As of %s"
 msgstr "A partir del %s"
 
@@ -1616,6 +1607,7 @@ msgstr "Contactos"
 
 #. module: hr
 #. odoo-javascript
+#: code:addons/hr/static/src/components/contract_period/contract_period.xml:0
 #: code:addons/hr/static/src/components/versions_timeline/versions_timeline.js:0
 #: model_terms:ir.ui.view,arch_db:hr.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
@@ -1652,6 +1644,8 @@ msgid "Contract Overview"
 msgstr "Resumen del contrato"
 
 #. module: hr
+#. odoo-javascript
+#: code:addons/hr/static/src/components/contract_period/contract_period.js:0
 #: model_terms:ir.ui.view,arch_db:hr.hr_version_list_view_enhanced
 msgid "Contract Period"
 msgstr "Periodo del contrato"
@@ -1955,6 +1949,10 @@ msgid ""
 "today or earlier, the departure is applied on confirmation; otherwise it is "
 "scheduled for that date."
 msgstr ""
+"Fecha en la que se archiva al empleado (y a su usuario, si no tiene otro "
+"empleado activo). De forma predeterminada, es el día siguiente a su salida. "
+"Si la fecha es hoy o anterior, la salida se aplica al confirmar; de lo "
+"contrario, se programa para esa fecha."
 
 #. module: hr
 #. odoo-javascript
@@ -2681,7 +2679,7 @@ msgstr "Fin de la relación laboral"
 #. odoo-python
 #: code:addons/hr/models/hr_employee_departure.py:0
 msgid "End of Collaboration cancelled"
-msgstr ""
+msgstr "Fin de la colaboración cancelado"
 
 #. module: hr
 #. odoo-python
@@ -2747,7 +2745,7 @@ msgstr "Excelente capacidad de resolución de problemas"
 #: model_terms:hr.job,website_description:hr.job_marketing
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "Expand your knowledge of various business industries"
-msgstr "Amplíe su conocimiento sobre diversos sectores comerciales"
+msgstr "Amplía tu conocimiento sobre diversos sectores comerciales"
 
 #. module: hr
 #: model:ir.model.fields,help:hr.field_hr_job__expected_employees
@@ -3046,8 +3044,8 @@ msgstr "Egresado"
 #: model_terms:hr.job,website_description:hr.job_trainee
 msgid "Great team of smart people, in a friendly and open culture"
 msgstr ""
-"Forme parte de un equipo de personas muy inteligentes dentro de una cultura "
-"amistosa y abierta."
+"Forma parte de un equipo de personas muy inteligentes dentro de una cultura "
+"amistosa y abierta"
 
 #. module: hr
 #: model:ir.model.fields,field_description:hr.field_discuss_channel__subscription_department_ids
@@ -4116,8 +4114,8 @@ msgstr "No hay usuarios vinculados"
 msgid ""
 "No waste of time in enterprise processes, real responsibilities and autonomy"
 msgstr ""
-"No perdemos tiempo en procesos empresariales. Tendrá responsabilidades "
-"reales y autonomía."
+"No perdemos tiempo en procesos empresariales; tendrás responsabilidades "
+"reales y autonomía"
 
 #. module: hr
 #: model_terms:ir.ui.view,arch_db:hr.view_employee_form
@@ -7039,6 +7037,13 @@ msgstr "trabajo"
 #: model:ir.model.fields,field_description:hr.field_hr_employee__work_permit_name
 msgid "work_permit_name"
 msgstr "work_permit_name"
+
+#~ msgid ""
+#~ "<i class=\"oi oi-fw oi-filled me-2 text-primary\" data-icon=\"contract\" "
+#~ "title=\"Contract\"/>"
+#~ msgstr ""
+#~ "<i class=\"oi oi-fw oi-filled me-2 text-primary\" data-icon=\"contract\" "
+#~ "title=\"Contrato\"/>"
 
 #~ msgid ""
 #~ "This working schedule is used by  employee(s), are you sure you want "

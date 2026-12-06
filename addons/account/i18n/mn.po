@@ -29,16 +29,16 @@
 # Baskhuu Lodoikhuu <baskhuujacara@gmail.com>, 2023, 2026.
 # Martin Trigaux, 2023
 # "Tiffany Chang (tic)" <tic@odoo.com>, 2025.
-# Bayarkhuu Bataa <bbayarkhuu@gmail.com>, 2025.
+# Bayarkhuu Bataa <bbayarkhuu@gmail.com>, 2025, 2026.
 # Weblate <noreply-mt-weblate@weblate.org>, 2025, 2026.
 # Odoo Translation Bot <c3p@odoo.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 17:38+0000\n"
-"PO-Revision-Date: 2026-10-14 13:35+0000\n"
-"Last-Translator: Lodoikhuu <baskhuujacara@gmail.com>\n"
+"POT-Creation-Date: 2026-12-04 17:39+0000\n"
+"PO-Revision-Date: 2026-11-22 06:33+0000\n"
+"Last-Translator: Bayarkhuu Bataa <bbayarkhuu@gmail.com>\n"
 "Language-Team: Mongolian <https://translate.odoo.com/projects/odoo-20/"
 "account/mn/>\n"
 "Language: mn\n"
@@ -46,7 +46,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__type
@@ -214,15 +214,6 @@ msgid ""
 msgstr ""
 "%(attachment_name)s ( %(user)s ээс %(date)s-д салбарласан)%"
 "(attachment_extension)s"
-
-#. module: account
-#. odoo-python
-#: code:addons/account/models/account_move.py:0
-msgid ""
-"%(auto_post_name)s auto-posting enabled. Next accounting date: %(move_date)s."
-msgstr ""
-"%(auto_post_name)s автомат батлалт идэвхжсэн. Дараагийн санхүүгийн огноо: %"
-"(move_date)s."
 
 #. module: account
 #. odoo-python
@@ -1234,15 +1225,6 @@ msgid "<span> Bill</span>"
 msgstr "<span> Нэхэмжлэл</span>"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.view_account_accrued_orders_wizard
-msgid ""
-"<span> already exists for this period. Posting this entry will replace it.</"
-"span>"
-msgstr ""
-"<span> энэ хугацаанд аль хэдийн байна. Энэ бичилтийг батлавал түүнийг орлоно."
-"</span>"
-
-#. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
 msgid "<span> due on </span>"
 msgstr "<span> эцсийн огноо </span>"
@@ -1283,11 +1265,6 @@ msgid "<span>Amount</span>"
 msgstr "<span>Дүн</span>"
 
 #. module: account
-#: model_terms:ir.ui.view,arch_db:account.view_account_accrued_orders_wizard
-msgid "<span>An accrual entry of </span>"
-msgstr "<span>Хуримтлалын бичилт </span>"
-
-#. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
 msgid "<span>Balance</span>"
 msgstr "<span>Тэнцэл</span>"
@@ -1322,11 +1299,6 @@ msgstr "<span>Нэхэмжлэлийн дугаар</span>"
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
 msgid "<span>New</span>"
 msgstr "<span>Шинэ</span>"
-
-#. module: account
-#: model_terms:ir.ui.view,arch_db:account.setup_financial_year_opening_form
-msgid "<span>Not Subject to VAT</span>"
-msgstr "<span>НӨАТ-д хамаарахгүй</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
@@ -3869,6 +3841,7 @@ msgstr "Архив"
 #: model_terms:ir.ui.view,arch_db:account.view_account_journal_search
 #: model_terms:ir.ui.view,arch_db:account.view_account_position_filter
 #: model_terms:ir.ui.view,arch_db:account.view_account_position_form
+#: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_form
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_search
 #: model_terms:ir.ui.view,arch_db:account.view_payment_term_form
 #: model_terms:ir.ui.view,arch_db:account.view_payment_term_search
@@ -4071,6 +4044,14 @@ msgid ""
 msgstr ""
 "Бичилт давхардсан байж магадгүй илэрц олдсон тул энэ нэхэмжлэлд автоматаар "
 "бүртгэх үйлдэл идэвхгүй болсон."
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_move.py:0
+msgid ""
+"Auto-posting enabled: %(auto_post_name)s. Next accounting date: %"
+"(move_date)s."
+msgstr ""
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_company__autopost_bills
@@ -7238,10 +7219,24 @@ msgid "Default Purchase Tax"
 msgstr "Байнга хэрэглэгдэх худалдан авалтын татвар"
 
 #. module: account
+#. odoo-python
+#: code:addons/account/models/account_tax.py:0
+#: code:addons/account/models/company.py:0
+msgid "Default Purchase Tax must be a tax with 'Purchases' type."
+msgstr ""
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_res_company__account_sale_tax_id
 #: model:ir.model.fields,field_description:account.field_res_config_settings__sale_tax_id
 msgid "Default Sale Tax"
 msgstr "Борлуулалтын татвар (тогтмол)"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/account_tax.py:0
+#: code:addons/account/models/company.py:0
+msgid "Default Sale Tax must be a tax with 'Sales' type."
+msgstr ""
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__company_price_include
@@ -8230,6 +8225,12 @@ msgstr "EDI формат"
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "EU Intra-community Distance Selling"
 msgstr "ЕХ дотоодын зайн худалдаа"
+
+#. module: account
+#. odoo-python
+#: code:addons/account/models/res_config_settings.py:0
+msgid "EU OSS tax mapping has been successfully activated and updated."
+msgstr ""
 
 #. module: account
 #: model:account.incoterms,name:account.incoterm_EXW
@@ -16662,6 +16663,11 @@ msgid "Sanitized Account Number"
 msgstr "Цэвэрлэсэн дансны дугаар"
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__sanitized_account_number
+msgid "Sanitized Bank Account Number"
+msgstr ""
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_company_form_view_onboarding
 #: model_terms:ir.ui.view,arch_db:account.res_company_view_form_terms
 msgid "Save"
@@ -18233,7 +18239,7 @@ msgstr "Татвар нэхэгдэх"
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
 msgid "Tax Grid"
-msgstr "Татварын тор"
+msgstr "Татварын хүснэгт"
 
 #. module: account
 #. odoo-python
@@ -18259,7 +18265,7 @@ msgstr "Татварын бүлэг"
 #. module: account
 #: model:ir.model.fields,field_description:account.field_base_document_layout__vat
 msgid "Tax ID"
-msgstr "Татварын ID"
+msgstr "Татвар төлөгчийн дугаар"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_fiscal_position__vat_required
@@ -19524,8 +19530,8 @@ msgstr "Тулгалтын загвар нь зөвхөн энэ журналд 
 #. module: account
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
-msgid "The recurrence will end on %s (included)."
-msgstr "Давталт %s-нд дуусна (багтаан)."
+msgid "The recurrence will end on %(date)s (included)."
+msgstr ""
 
 #. module: account
 #. odoo-python
@@ -20241,10 +20247,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid ""
-"This move is configured to be posted automatically at the accounting date: "
-"%s."
+"This move is configured to be posted automatically at the accounting date: %"
+"(date)s."
 msgstr ""
-"Энэ гүйлгээ санхүүгийн огноонд автоматаар батлагдахаар тохируулагдсан: %s."
 
 #. module: account
 #. odoo-python
@@ -23302,6 +23307,35 @@ msgid ""
 msgstr ""
 "{{ object.company_id.name }} {{ object.payment_receipt_title }} (Дугаар "
 "{{ object.name or 'n/a' }})"
+
+#~ msgid "<span>Not Subject to VAT</span>"
+#~ msgstr "<span>НӨАТ-д хамаарахгүй</span>"
+
+#~ msgid ""
+#~ "%(auto_post_name)s auto-posting enabled. Next accounting date: %"
+#~ "(move_date)s."
+#~ msgstr ""
+#~ "%(auto_post_name)s автомат батлалт идэвхжсэн. Дараагийн санхүүгийн огноо: "
+#~ "%(move_date)s."
+
+#~ msgid "The recurrence will end on %s (included)."
+#~ msgstr "Давталт %s-нд дуусна (багтаан)."
+
+#~ msgid ""
+#~ "This move is configured to be posted automatically at the accounting "
+#~ "date: %s."
+#~ msgstr ""
+#~ "Энэ гүйлгээ санхүүгийн огноонд автоматаар батлагдахаар тохируулагдсан: %s."
+
+#~ msgid ""
+#~ "<span> already exists for this period. Posting this entry will replace it."
+#~ "</span>"
+#~ msgstr ""
+#~ "<span> энэ хугацаанд аль хэдийн байна. Энэ бичилтийг батлавал түүнийг "
+#~ "орлоно.</span>"
+
+#~ msgid "<span>An accrual entry of </span>"
+#~ msgstr "<span>Хуримтлалын бичилт </span>"
 
 #~ msgid ""
 #~ "<div style=\"margin: 0px; padding: 0px;\">\n"

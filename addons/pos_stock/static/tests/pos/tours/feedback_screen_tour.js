@@ -12,6 +12,7 @@ import * as Order from "@point_of_sale/../tests/generic_helpers/order_widget_uti
 import * as Numpad from "@point_of_sale/../tests/generic_helpers/numpad_util";
 import * as OfflineUtil from "@point_of_sale/../tests/generic_helpers/offline_util";
 import { inLeftSide } from "@point_of_sale/../tests/pos/tours/utils/common";
+import { refresh } from "@point_of_sale/../tests/generic_helpers/utils";
 
 registry.category("web_tour.tours").add("StockFeedbackScreenTour", {
     steps: () =>
@@ -20,6 +21,8 @@ registry.category("web_tour.tours").add("StockFeedbackScreenTour", {
             Dialog.confirm("Open Register"),
             OfflineUtil.setOfflineMode(),
             Dialog.cancel(), // Offline mode after opening register will trigger the offline popup since the device try to sync
+            // ensure that even after refreshing the page while being offline all data is correctly reloaded
+            refresh(),
             ProductScreen.addOrderline("Letter Tray", "10", "5"),
             ProductScreen.clickPartnerButton(),
             // Offline: no server search, the partner is already loaded locally.
@@ -30,6 +33,8 @@ registry.category("web_tour.tours").add("StockFeedbackScreenTour", {
             StockPaymentScreen.clickShipLaterButton(),
             StockPaymentScreen.shippingLaterHighlighted(),
             PaymentScreen.clickValidate(),
+            // The order can't be synced offline, which shows the connection lost warning.
+            Dialog.confirm("Continue with limited functionality"),
             FeedbackScreen.isShown(),
             StockFeedbackScreen.checkTicketData({
                 total_amount: "55.00", // letter tray has 10% tax (search SRC)
@@ -56,7 +61,6 @@ registry.category("web_tour.tours").add("StockFeedbackScreenTour", {
                 total_amount: "72.00",
             }),
             FeedbackScreen.sendEmail("test@feedbackscreen.com", true),
-            OfflineUtil.setOfflineMode(),
             FeedbackScreen.clickNextOrder(),
 
             // order with tip

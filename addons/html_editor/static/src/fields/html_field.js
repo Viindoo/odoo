@@ -368,9 +368,9 @@ export class HtmlField extends Component {
         if (
             !("allowVideo" in config) &&
             !this.props.embeddedComponents &&
-            (sanitize_tags || (sanitize_tags === undefined && sanitize))
+            (sanitize_tags || sanitize)
         ) {
-            config.allowVideo = false; // Tag-sanitized fields remove videos.
+            config.allowVideo = false;
         }
         if (this.props.codeview) {
             config.resources = {
@@ -533,7 +533,9 @@ const pendingAttachmentsService = {
             if (!pendingAttachmentIds[recordId]) {
                 pendingAttachmentIds[recordId] = [];
             }
-            pendingAttachmentIds[recordId].push(...ids);
+            if (ids) {
+                pendingAttachmentIds[recordId].push(...ids);
+            }
         }
         function clearPendingAttachments(recordId) {
             delete pendingAttachmentIds[recordId];
