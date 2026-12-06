@@ -45,12 +45,12 @@ msgstr "%s ngày trước"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_title
 msgid "%s review"
-msgstr "%s nhận xét"
+msgstr "%s đánh giá"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_title
 msgid "%s reviews"
-msgstr "%s nhận xét"
+msgstr "%s đánh giá"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
@@ -60,6 +60,10 @@ msgid ""
 "baseline\">Company name</span>\n"
 "                 -"
 msgstr ""
+"&amp;copy;\n"
+"                <span class=\"o_footer_copyright_name align-baseline\">Tên "
+"công ty</span>\n"
+"                 -"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
@@ -258,7 +262,7 @@ msgstr "<i class=\"fa fa-globe me-1\" title=\"Trang web\"/>"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "<i class=\"fa fa-long-arrow-right\"/> All Products"
-msgstr ""
+msgstr "<i class=\"fa fa-long-arrow-right\"/> Tất cả sản phẩm"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.address_edit_button
@@ -323,7 +327,7 @@ msgid ""
 "role=\"img\" aria-label=\"Next\" title=\"Next\"/>"
 msgstr ""
 "<i class=\"oi oi-chevron-right oe_unmovable border bg-white text-900\" "
-"role=\"img\" aria-label=\"Tiếp\" title=\"Tiếp\"/>"
+"role=\"img\" aria-label=\"Tiếp theo\" title=\"Tiếp theo\"/>"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.billing_address_list
@@ -523,7 +527,8 @@ msgstr ""
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.extra_info
 msgid "<span class=\"s_website_form_label_content\">Your Reference</span>"
-msgstr "<span class=\"s_website_form_label_content\">Mã của bạn</span>"
+msgstr ""
+"<span class=\"s_website_form_label_content\">Mã tham chiếu của bạn</span>"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_template_only_website_form_view
@@ -542,7 +547,7 @@ msgstr "<span class=\"text-muted\">Kết quả tìm kiếm cho </span>'"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
 msgid "<span class=\"text-muted\">Searching</span>"
-msgstr "<span class=\"text-muted\">Tìm kiếm</span>"
+msgstr "<span class=\"text-muted\">Đang tìm kiếm</span>"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
@@ -595,7 +600,7 @@ msgstr "<span>Đặt hàng</span>"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_document_kanban
 msgid "<span>Publish on website</span>"
-msgstr "<span>Đăng lên trang web</span>"
+msgstr "<span>Xuất bản trên trang web</span>"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.payment_confirmation_status
@@ -606,7 +611,7 @@ msgid ""
 "information.</span>"
 msgstr ""
 "<span>Rất tiếc, không thể xác nhận đơn hàng của bạn vì số tiền thanh toán "
-"không khớp với số tiền sản phẩm có trong giỏ hàng.\n"
+"không khớp với số tiền của giỏ hàng.\n"
 "                        Vui lòng liên hệ với người phụ trách cửa hàng để "
 "biết thêm thông tin.</span>"
 
@@ -618,12 +623,12 @@ msgstr "<span>Video xem trước</span>"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_ribbon_form_view
 msgid "<span>days after publication.</span>"
-msgstr ""
+msgstr "<span>ngày sau khi xuất bản.</span>"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_ribbon_form_view
 msgid "<span>for</span>"
-msgstr ""
+msgstr "<span>trong</span>"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product
@@ -735,17 +740,18 @@ msgstr ""
 "                            <hr/>\n"
 "                            <table width=\"100%\">\n"
 "                                <tr>\n"
-"                                    <td style=\"padding: 10px; "
-"width:150px;\">\n"
-"                                        <img t-attf-src=\"/web/image/"
-"product.product/{{ line.product_id.id }}/image_128\" style=\"width: 100px; "
-"height: 100px; object-fit: contain;\" alt=\"Product image\"/>\n"
+"                                    <td style=\"padding: 10px; width:150px;"
+"\">\n"
+"                                        <img t-attf-"
+"src=\"/web/image/product.product/{{ line.product_id.id }}/image_128\" "
+"style=\"width: 100px; height: 100px; object-fit: contain;\" alt=\"Hình ảnh "
+"sản phẩm\"/>\n"
 "                                    </td>\n"
 "                                    <td>\n"
 "                                        <strong t-"
-"out=\"line.product_id.display_name or ''\">[FURN_7800] Bàn kết hợp</strong>"
-"<br/><t t-out=\"line.name or ''\">[FURN_7800] Bàn kết hợp Bàn kết hợp, màu "
-"nâu đen: ghế + bàn + ngăn kéo.</t>\n"
+"out=\"line.product_id.display_name or ''\">[FURN_7800] Bàn kết hợp</"
+"strong><br/><t t-out=\"line.name or ''\">[FURN_7800] Bàn kết hợp Bàn kết "
+"hợp, màu nâu đen: ghế + bàn + ngăn kéo.</t>\n"
 "                                    </td>\n"
 "                                    <td width=\"100px\" align=\"right\">\n"
 "                                        <t t-out=\"int(line.product_uom_qty) "
@@ -758,12 +764,12 @@ msgstr ""
 "                    </t>\n"
 "                    <div style=\"text-align: center; padding: 16px 0px 16px "
 "0px; font-size: 14px;\">\n"
-"                        <a t-attf-href=\"{{ object.get_base_url() }}/shop/"
-"cart?id={{ object.id }}&amp;access_token={{ object.access_token }}\" "
-"target=\"_blank\" t-attf-style=\"background-color: {"
-"{object.user_id.company_id.email_secondary_color or '#875A7B'}}; padding: "
-"8px 16px 8px 16px; text-decoration: none; color: {"
-"{object.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-"
+"                        <a t-attf-href=\"{{ object.get_base_url() "
+"}}/shop/cart?id={{ object.id }}&amp;access_token={{ object.access_token }}\" "
+"target=\"_blank\" t-attf-style=\"background-color: "
+"{{object.user_id.company_id.email_secondary_color or '#875A7B'}}; padding: "
+"8px 16px 8px 16px; text-decoration: none; color: "
+"{{object.user_id.company_id.email_primary_color or '#FFFFFF'}}; border-"
 "radius: 5px; font-size:13px;\">\n"
 "                            Tiếp tục đặt hàng\n"
 "                        </a>\n"
@@ -771,8 +777,8 @@ msgstr ""
 "                    <t t-set=\"company\" t-value=\"object.company_id or "
 "object.user_id.company_id or user.company_id\"/>\n"
 "                    <div style=\"text-align: center;\"><strong>Cảm ơn bạn đã "
-"mua hàng tại <t t-out=\"company.name or ''\">My Company (San Francisco)</t>"
-"!</strong></div>\n"
+"mua hàng tại <t t-out=\"company.name or ''\">My Company (San Francisco)</"
+"t>!</strong></div>\n"
 "                </td></tr>\n"
 "            </table>\n"
 "        </td>\n"
@@ -828,6 +834,8 @@ msgid ""
 "A single feed cannot contain more than %(limit)s products. Please separate "
 "products with Categories."
 msgstr ""
+"Một nguồn cấp dữ liệu không thể chứa quá %(limit)s sản phẩm. Vui lòng chia "
+"sản phẩm theo Danh mục."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.view_sales_order_filter_ecommerce
@@ -852,12 +860,12 @@ msgstr "Giỏ hàng bỏ dở"
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__cart_abandoned_delay
 #: model:ir.model.fields,field_description:website_sale.field_website__cart_abandoned_delay
 msgid "Abandoned Delay"
-msgstr "Độ trễ bỏ dở giỏ hàng"
+msgstr "Thời gian chờ giỏ hàng bỏ dở"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__send_abandoned_cart_email
 msgid "Abandoned Email"
-msgstr "Email thông báo bỏ dở"
+msgstr "Email giỏ hàng bỏ dở"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website_snippet_filter__product_cross_selling
@@ -935,7 +943,7 @@ msgstr "Thêm phương tiện"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Add More"
-msgstr ""
+msgstr "Thêm nữa"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__add_to_cart_action
@@ -948,7 +956,7 @@ msgstr "Tác vụ Thêm vào giỏ hàng"
 msgid ""
 "Add a reference price per UoM on products (i.e $/kg), in addition to "
 "the                           sale price"
-msgstr ""
+msgstr "Thêm giá tham chiếu theo đơn vị đo (ví dụ $/kg) bên cạnh giá bán"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_product__compare_list_price
@@ -958,8 +966,8 @@ msgid ""
 "Add a strikethrough price to your /shop and product pages for comparison "
 "purposes.It will not be displayed if pricelists apply."
 msgstr ""
-"Thêm giá gạch ngang vào trang /cửa hàng và sản phẩm của bạn để so sánh giá "
-"cả. Nó sẽ không được hiển thị nếu sử dụng bảng giá."
+"Thêm giá gạch ngang vào trang /shop và trang sản phẩm để so sánh. Giá này sẽ "
+"không hiển thị nếu áp dụng bảng giá."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
@@ -976,7 +984,7 @@ msgstr "Thêm địa chỉ"
 #: model_terms:ir.ui.view,arch_db:website_sale.cart_lines_quantity
 #: model_terms:ir.ui.view,arch_db:website_sale.product_quantity
 msgid "Add one"
-msgstr "Thêm"
+msgstr "Thêm một"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1014,7 +1022,7 @@ msgstr "Tự động điền địa chỉ"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__align_category_content
 msgid "Align Category Content"
-msgstr ""
+msgstr "Căn nội dung danh mục"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_public_category__align_category_content
@@ -1022,6 +1030,8 @@ msgid ""
 "Align the category content on the shop page. Corresponds to the 'Center "
 "Content' editor option."
 msgstr ""
+"Căn nội dung danh mục trên trang cửa hàng. Tương ứng với tùy chọn 'Căn giữa "
+"nội dung' của trình chỉnh sửa."
 
 #. module: website_sale
 #. odoo-javascript
@@ -1078,7 +1088,7 @@ msgstr ""
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_pricelist__selectable
 msgid "Allow the end user to choose this price list"
-msgstr "Cho phép người tiêu dùng cuối cùng chọn bảng giá này"
+msgstr "Cho phép người dùng cuối chọn bảng giá này"
 
 #. module: website_sale
 #: model:ir.actions.server,name:website_sale.dynamic_snippet_alternative_products
@@ -1098,7 +1108,7 @@ msgstr "Số tiền giỏ hàng bỏ dở"
 #. odoo-python
 #: code:addons/website_sale/controllers/delivery.py:0
 msgid "Anonymous express checkout partner for order %s"
-msgstr "Đối tác thanh toán nhanh ẩn danh cho đơn hàng %s"
+msgstr "Khách hàng thanh toán nhanh ẩn danh cho đơn hàng %s"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
@@ -1114,6 +1124,7 @@ msgstr "Áp dụng"
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Apply specific prices or currency per country, customer, products, etc."
 msgstr ""
+"Áp dụng giá hoặc tiền tệ riêng theo quốc gia, khách hàng, sản phẩm, v.v."
 
 #. module: website_sale
 #. odoo-javascript
@@ -1125,7 +1136,7 @@ msgstr "Bạn có chắc chắn muốn xóa ruy-băng này không?"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_category_options.xml:0
 msgid "Arrows"
-msgstr "Arrows"
+msgstr "Mũi tên"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_ribbon__assign
@@ -1165,12 +1176,12 @@ msgstr "Tự động"
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Auto-crop"
-msgstr ""
+msgstr "Tự động cắt"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Automate abandoned checkout emails"
-msgstr ""
+msgstr "Tự động gửi email giỏ hàng bỏ dở"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_template__rating_avg
@@ -1180,7 +1191,7 @@ msgstr "Đánh giá trung bình"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website_checkout_step__back_button_label
 msgid "Back Button Label"
-msgstr ""
+msgstr "Nhãn nút Quay lại"
 
 #. module: website_sale
 #: model:website.checkout.step,back_button_label:website_sale.checkout_step_delivery
@@ -1213,7 +1224,7 @@ msgstr "Màu nền"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Background Zoom"
-msgstr ""
+msgstr "Phóng to nền"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1257,7 +1268,7 @@ msgstr "BeNeLux"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "Beauty"
-msgstr ""
+msgstr "Làm đẹp"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_furnitures_beds
@@ -1280,12 +1291,12 @@ msgstr "Lớn"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.address_on_checkout
 msgid "Billing"
-msgstr "Thanh toán"
+msgstr "Xuất hóa đơn"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.billing_address_list
 msgid "Billing address"
-msgstr "Địa chỉ thanh toán"
+msgstr "Địa chỉ xuất hóa đơn"
 
 #. module: website_sale
 #. odoo-python
@@ -1303,7 +1314,7 @@ msgstr "Thùng"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_category_options.xml:0
 msgid "Blocks Design"
-msgstr ""
+msgstr "Thiết kế khối"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1321,7 +1332,7 @@ msgid ""
 "amount)                            or free products."
 msgstr ""
 "Tăng doanh số của bạn với nhiều loại chương trình: Phiếu giảm giá, Khuyến "
-"mại, Thẻ quà tặng, Chương trình khách hàng thân thiết. Các điều kiện cụ thể "
+"mãi, Thẻ quà tặng, Chương trình khách hàng thân thiết. Các điều kiện cụ thể "
 "có thể được thiết lập (sản phẩm, khách hàng, số tiền mua tối thiểu, thời "
 "gian). Phần thưởng có thể là giảm giá (% hoặc số tiền) hoặc sản phẩm miễn "
 "phí."
@@ -1330,7 +1341,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Border-Primary"
-msgstr ""
+msgstr "Viền màu chính"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1354,7 +1365,7 @@ msgstr "Hộp"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Boxed"
-msgstr "Đóng hộp"
+msgstr "Dạng hộp"
 
 #. module: website_sale
 #. odoo-python
@@ -1396,7 +1407,7 @@ msgstr "Mua ngay"
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_website__shop_opt_products_design_classes
 msgid "CSS class for shop products design"
-msgstr ""
+msgstr "Lớp CSS cho thiết kế sản phẩm trong cửa hàng"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_products_preview_data
@@ -1412,7 +1423,7 @@ msgstr "Tủ chứa"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_feed__cache_expiry
 msgid "Cache Expiry"
-msgstr ""
+msgstr "Thời hạn bộ nhớ đệm"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_image__can_image_1024_be_zoomed
@@ -1424,7 +1435,7 @@ msgstr "Ảnh 1024 có thể thu phóng"
 #: model:ir.model.fields,field_description:website_sale.field_product_template__can_publish
 #: model:ir.model.fields,field_description:website_sale.field_website_checkout_step__can_publish
 msgid "Can Publish"
-msgstr "Có thể đăng"
+msgstr "Có thể xuất bản"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1461,7 +1472,7 @@ msgstr "Email khôi phục giỏ hàng"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_sale_order__cart_recovery_email_sent
 msgid "Cart recovery email already sent"
-msgstr "Email khôi phục giỏ hàng sẵn sàng được gửi đi"
+msgstr "Đã gửi email khôi phục giỏ hàng"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1479,8 +1490,8 @@ msgid ""
 "Categories are used to browse your products through the\n"
 "                touchscreen interface."
 msgstr ""
-"Các danh mục được sử dụng để lướt các sản phẩm thông quan giao\n"
-"                diện màn hình cảm ứng."
+"Danh mục được dùng để duyệt sản phẩm trên\n"
+"                giao diện màn hình cảm ứng."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_category_extra_link
@@ -1499,7 +1510,7 @@ msgstr "Danh mục"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__website_footer
 msgid "Category Footer"
-msgstr "Footer danh mục"
+msgstr "Chân trang danh mục"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.dynamic_filter_template_product_public_category_default
@@ -1511,7 +1522,7 @@ msgstr "Ảnh danh mục"
 #: model:website.snippet.filter,name:website_sale.dynamic_filter_category_list
 #: model_terms:ir.ui.view,arch_db:website_sale.snippets
 msgid "Category List"
-msgstr ""
+msgstr "Danh sách danh mục"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.filmstrip_categories
@@ -1539,7 +1550,7 @@ msgstr "Giữa"
 #: code:addons/website_sale/static/src/website_builder/product_header_category_options.xml:0
 #: code:addons/website_sale/static/src/website_builder/product_header_shop_options.xml:0
 msgid "Center Content"
-msgstr ""
+msgstr "Căn giữa nội dung"
 
 #. module: website_sale
 #. odoo-python
@@ -1576,19 +1587,19 @@ msgstr "Trang thanh toán"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__child_id
 msgid "Children Categories"
-msgstr "Danh mục phụ"
+msgstr "Danh mục con"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Chips"
-msgstr ""
+msgstr "Chip"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/const.py:0
 msgid "Chips Contained"
-msgstr ""
+msgstr "Chip nền đặc"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1600,7 +1611,7 @@ msgstr "Chọn điểm nhận hàng"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Choose one pre-made preset and customise it as you wish"
-msgstr ""
+msgstr "Chọn một mẫu dựng sẵn và tùy chỉnh theo ý bạn"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1647,14 +1658,14 @@ msgstr "Xóa tìm kiếm cho danh mục này"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__module_website_sale_collect
 msgid "Click & Collect"
-msgstr "Đặt & Nhận hàng"
+msgstr "Nhận tại cửa hàng"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
 msgid ""
 "Click <i>'New'</i> in the top-right corner to create your first product."
 msgstr ""
-"Nhấp vào <i>'Mới'</i> ở góc trên cùng bên phải để tạo sản phẩm đầu tiên của "
+"Bấm vào <i>'Mới'</i> ở góc trên cùng bên phải để tạo sản phẩm đầu tiên của "
 "bạn."
 
 #. module: website_sale
@@ -1678,20 +1689,20 @@ msgstr "Bấm vào <em>Lưu</em> để tạo sản phẩm."
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/tours/website_sale_shop.js:0
 msgid "Click on this button so your customers can see it."
-msgstr "Nhấp vào nút này để hiển thị cho khách hàng của bạn."
+msgstr "Bấm vào nút này để khách hàng của bạn có thể thấy sản phẩm."
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/client_actions/configurator/productPageSelectionScreen.xml:0
 #: code:addons/website_sale/static/src/js/client_actions/configurator/shopPageSelectionScreen.xml:0
 msgid "Click to select"
-msgstr "Click để chọn"
+msgstr "Bấm để chọn"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_category_options.xml:0
 msgid "Clickable items"
-msgstr ""
+msgstr "Mục có thể bấm"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1712,13 +1723,13 @@ msgstr "Đóng cửa"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Collapse Category Recursive"
-msgstr "Thu gọn danh mục đệ quy"
+msgstr "Thu gọn danh mục lồng nhau"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Collapse sidebar sections"
-msgstr ""
+msgstr "Thu gọn các mục trong thanh bên"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_boxes_collapsible
@@ -1735,7 +1746,7 @@ msgstr "Màu"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Color combinations are defined in the Theme Tab"
-msgstr ""
+msgstr "Các tổ hợp màu được xác định trong tab Chủ đề"
 
 #. module: website_sale
 #. odoo-javascript
@@ -1803,7 +1814,7 @@ msgstr "Tính sau khi giao hàng"
 #. odoo-python
 #: code:addons/website_sale/const.py:0
 msgid "Condensed List"
-msgstr ""
+msgstr "Danh sách thu gọn"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_products_preview_data
@@ -1824,12 +1835,12 @@ msgstr "Cấu hình"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Configure Delivery Methods"
-msgstr ""
+msgstr "Cấu hình phương thức giao hàng"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Configure Methods"
-msgstr ""
+msgstr "Cấu hình phương thức"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
@@ -1837,6 +1848,8 @@ msgid ""
 "Configure delivery methods or work with delivery providers using existing "
 "integrations."
 msgstr ""
+"Cấu hình phương thức giao hàng hoặc làm việc với nhà cung cấp giao hàng bằng "
+"các tích hợp có sẵn."
 
 #. module: website_sale
 #: model:website.checkout.step,main_button_label:website_sale.checkout_step_extra
@@ -1858,7 +1871,7 @@ msgstr "Xác nhận đơn hàng"
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__confirmation_email_template_id
 #: model:ir.model.fields,field_description:website_sale.field_website__confirmation_email_template_id
 msgid "Confirmation Email Template"
-msgstr ""
+msgstr "Mẫu email xác nhận"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.view_sales_order_filter_ecommerce
@@ -1873,7 +1886,7 @@ msgstr "Đơn hàng đã xác nhận"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Connect your eCommerce via a product file."
-msgstr ""
+msgstr "Kết nối cửa hàng thương mại điện tử của bạn thông qua tệp sản phẩm."
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_res_partner
@@ -1905,7 +1918,7 @@ msgstr "Chiều rộng nội dung"
 #: model_terms:ir.ui.view,arch_db:website_sale.product_feed_form
 #: model_terms:ir.ui.view,arch_db:website_sale.product_feed_list
 msgid "Copy URL"
-msgstr ""
+msgstr "Sao chép URL"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_furnitures_couches
@@ -1926,7 +1939,7 @@ msgstr "Ảnh bìa"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_category_template
 msgid "Crafting Beautiful Spaces"
-msgstr ""
+msgstr "Kiến tạo không gian đẹp"
 
 #. module: website_sale
 #. odoo-javascript
@@ -2022,7 +2035,7 @@ msgstr "Quốc gia của khách hàng"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_comment
 msgid "Customer Reviews"
-msgstr "Nhận xét của khách hàng"
+msgstr "Đánh giá của khách hàng"
 
 #. module: website_sale
 #: model:ir.ui.menu,name:website_sale.menu_orders_customers
@@ -2037,7 +2050,7 @@ msgstr "Bàn điều chỉnh được"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Customize Abandoned Email Template"
-msgstr "Tùy chỉnh mẫu email thông báo bỏ dở"
+msgstr "Tùy chỉnh mẫu email giỏ hàng bỏ dở"
 
 #. module: website_sale
 #. odoo-python
@@ -2048,13 +2061,13 @@ msgstr "Tùy chỉnh mẫu email"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product
 msgid "DROP BUILDING BLOCKS HERE TO MAKE THEM AVAILABLE ACROSS ALL PRODUCTS"
-msgstr "THẢ KHỐI DỰNG TẠI ĐÂY ĐỂ CHÚNG KHẢ DỤNG TRÊN TẤT CẢ SẢN PHẨM"
+msgstr "THẢ KHỐI VÀO ĐÂY ĐỂ DÙNG CHO TẤT CẢ SẢN PHẨM"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_category_options.xml:0
 msgid "Darken overlay"
-msgstr ""
+msgstr "Làm tối lớp phủ"
 
 #. module: website_sale
 #. odoo-javascript
@@ -2077,7 +2090,7 @@ msgstr "Mặc định (1/1)"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Default Color"
-msgstr ""
+msgstr "Màu mặc định"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__currency_id
@@ -2116,9 +2129,9 @@ msgid ""
 "- New: Applied based on the New period you will define.\n"
 "- Out Of Stock: Applied when the product is out of stock."
 msgstr ""
-"Xác định cách ruy băng này được gán cho sản phẩm:\n"
-"- Thủ công: Bạn gán ruy băng cho sản phẩm một cách thủ công.\n"
-"- Khuyến mại: Được áp dụng khi sản phẩm đang được khuyến mại.\n"
+"Xác định cách ruy-băng này được gán cho sản phẩm:\n"
+"- Thủ công: Bạn gán ruy-băng cho sản phẩm một cách thủ công.\n"
+"- Khuyến mãi: Được áp dụng khi sản phẩm đang được khuyến mại.\n"
 "- Mới: Được áp dụng dựa trên khoảng thời gian \"Mới\" mà bạn sẽ xác định.\n"
 "- Hết hàng: Được áp dụng khi sản phẩm hết hàng."
 
@@ -2131,7 +2144,7 @@ msgid ""
 msgstr ""
 "Xác định kiểu hiển thị:\n"
 "- Ruy-băng: Hiển thị ruy-băng trên hình ảnh sản phẩm.\n"
-"- Nhãn: Hiển thị nhãn nhỏ trên hình ảnh sản phẩm."
+"- Huy hiệu: Hiển thị huy hiệu nhỏ trên hình ảnh sản phẩm."
 
 #. module: website_sale
 #. odoo-javascript
@@ -2154,7 +2167,7 @@ msgstr "Giao hàng"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.address_on_checkout
 msgid "Delivery &amp; Billing"
-msgstr "Giao hàng &amp; Thanh toán"
+msgstr "Giao hàng &amp; xuất hóa đơn"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_sale_order__amount_delivery
@@ -2194,7 +2207,8 @@ msgstr "Mô tả"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.view_delivery_carrier_form_website_delivery
 msgid "Description displayed on the eCommerce and on online quotations."
-msgstr "Mô tả được hiển thị trên Thương mại điện tử và các báo giá trực tuyến."
+msgstr ""
+"Mô tả hiển thị trên trang thương mại điện tử và trong báo giá trực tuyến."
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_delivery_carrier__website_description
@@ -2210,12 +2224,14 @@ msgstr "Mô tả cho trang web"
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_services_design_and_planning
 msgid "Design and Planning"
-msgstr "Thiết kế và Lập kế hoạch"
+msgstr "Thiết kế và lập kế hoạch"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_category_template
 msgid "Designing elegant, inviting environments that inspire and delight."
 msgstr ""
+"Thiết kế những không gian thanh lịch, ấm cúng, truyền cảm hứng và mang lại "
+"niềm vui."
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_lamps_desk
@@ -2234,13 +2250,13 @@ msgstr "Bàn"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Desktop Ratio"
-msgstr ""
+msgstr "Tỷ lệ trên máy tính"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Desktop ratio in enforced with this design"
-msgstr ""
+msgstr "Tỷ lệ trên máy tính được áp dụng cố định với thiết kế này"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.address
@@ -2251,12 +2267,12 @@ msgstr "Chi tiết"
 #: model:ir.model.fields,help:website_sale.field_product_product__website_sequence
 #: model:ir.model.fields,help:website_sale.field_product_template__website_sequence
 msgid "Determine the display order in the Website E-commerce"
-msgstr "Xác định thứ tự hiển thị trên trang web Thương mại điện tử"
+msgstr "Xác định thứ tự hiển thị trên trang web thương mại điện tử"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_digest_digest
 msgid "Digest"
-msgstr "Bản tin tóm tắt"
+msgstr "Email tóm tắt"
 
 #. module: website_sale
 #. odoo-javascript
@@ -2351,7 +2367,7 @@ msgid ""
 "Display base unit price on your eCommerce pages. Set to 0 to hide it for "
 "this product."
 msgstr ""
-"Hiển thị giá đơn vị cơ bản trên trang Thương mại điện tử. Đặt là 0 để ẩn cho "
+"Hiển thị giá đơn vị cơ bản trên trang thương mại điện tử. Đặt là 0 để ẩn cho "
 "sản phẩm này."
 
 #. module: website_sale
@@ -2360,6 +2376,8 @@ msgid ""
 "Display the category description on the shop page. Corresponds to the 'Show "
 "Description' editor option."
 msgstr ""
+"Hiển thị mô tả danh mục trên trang cửa hàng. Tương ứng với tùy chọn 'Hiển "
+"thị mô tả' của trình chỉnh sửa."
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_public_category__show_category_title
@@ -2367,6 +2385,8 @@ msgid ""
 "Display the category title on the shop page. Corresponds to the 'Show Title' "
 "editor option."
 msgstr ""
+"Hiển thị tiêu đề danh mục trên trang cửa hàng. Tương ứng với tùy chọn 'Hiển "
+"thị tiêu đề' của trình chỉnh sửa."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_template_form_view
@@ -2376,7 +2396,7 @@ msgstr "Hiển thị ở cuối trang sản phẩm"
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_public_category__cover_image
 msgid "Displayed only in the Category List Snippet."
-msgstr ""
+msgstr "Chỉ hiển thị trong khối Danh sách danh mục."
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_product__base_unit_name
@@ -2408,7 +2428,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/tours/website_sale_shop.js:0
 msgid "Double click here to set an image describing your product."
-msgstr "Nhấp đúp vào đây để đặt hình ảnh mô tả cho sản phẩm của bạn."
+msgstr "Bấm đúp vào đây để đặt hình ảnh mô tả cho sản phẩm của bạn."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
@@ -2416,7 +2436,7 @@ msgid ""
 "Drag building blocks here to customize the footer for\n"
 "                                    \""
 msgstr ""
-"Kéo khối dựng vào đây để tùy chỉnh footer cho\n"
+"Kéo khối vào đây để tùy chỉnh chân trang cho\n"
 "\""
 
 #. module: website_sale
@@ -2425,17 +2445,19 @@ msgid ""
 "Drag building blocks here to customize the header for\n"
 "                                        \""
 msgstr ""
+"Kéo khối vào đây để tùy chỉnh đầu trang cho\n"
+"                                        \""
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
 msgid "Drag building blocks here to customize the header for the shop page."
-msgstr ""
+msgstr "Kéo khối vào đây để tùy chỉnh đầu trang của trang cửa hàng."
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/models/website_snippet_filter.py:0
 msgid "Drawer"
-msgstr "Ngăn khéo"
+msgstr "Ngăn kéo"
 
 #. module: website_sale
 #. odoo-python
@@ -2469,7 +2491,7 @@ msgstr "Thương mại điện tử"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_pricelist__code
 msgid "E-commerce Promotional Code"
-msgstr "Mã khuyến mại cho thương mại điện tử"
+msgstr "Mã khuyến mãi cho thương mại điện tử"
 
 #. module: website_sale
 #: model:product.pricelist,name:website_sale.list_europe
@@ -2485,7 +2507,7 @@ msgstr "Thương mại điện tử"
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__ecommerce_access
 #: model:ir.model.fields,field_description:website_sale.field_website__ecommerce_access
 msgid "Ecommerce Access"
-msgstr "Quyền truy cập Thương mại điện tử"
+msgstr "Quyền truy cập thương mại điện tử"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_template_form_view
@@ -2495,7 +2517,7 @@ msgstr "Mô tả thương mại điện tử"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_template_form_view
 msgid "Ecommerce Shop"
-msgstr "Cửa hàng Thương mại điện tử"
+msgstr "Cửa hàng thương mại điện tử"
 
 #. module: website_sale
 #: model:mail.template,name:website_sale.mail_template_sale_cart_recovery
@@ -2518,7 +2540,7 @@ msgstr "Chỉnh sửa địa chỉ"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/tours/website_sale_shop.js:0
 msgid "Edit the price of this product by clicking on the amount."
-msgstr "Chỉnh sửa giá của sản phẩm bày bằng cách nhấp vào giá."
+msgstr "Sửa giá của sản phẩm này bằng cách bấm vào số tiền."
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_multimedia_education
@@ -2551,18 +2573,18 @@ msgstr "Nhập tên cho sản phẩm mới"
 #. odoo-python
 #: code:addons/website_sale/models/product_public_category.py:0
 msgid "Error! You cannot create recursive categories."
-msgstr "Lỗi! Bạn không thể tạo danh mục lặp lại."
+msgstr "Lỗi! Bạn không thể tạo danh mục đệ quy."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "Essentials"
-msgstr ""
+msgstr "Thiết yếu"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/snippets/s_dynamic_snippet_categories/dynamic_snippet_category.js:0
 msgid "Explore Now"
-msgstr "Explore Now"
+msgstr "Khám phá ngay"
 
 #. module: website_sale
 #: model:website.checkout.step,name:website_sale.checkout_step_extra
@@ -2595,7 +2617,7 @@ msgstr "Hình ảnh bổ sung cho biến thể"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_product_view_form_easy_inherit_website_sale
 msgid "Extra Variant Media"
-msgstr "Phương tiện bổ sung cho biển thể"
+msgstr "Phương tiện bổ sung cho biến thể"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.extra_info
@@ -2613,13 +2635,13 @@ msgstr "Nổi bật"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_feed__feed_cache
 msgid "Feed Cache"
-msgstr ""
+msgstr "Bộ nhớ đệm nguồn cấp dữ liệu"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/models/product_feed.py:0
 msgid "Feed cache successfully reset."
-msgstr ""
+msgstr "Đã đặt lại bộ nhớ đệm nguồn cấp dữ liệu."
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website_sale_extra_field__field_id
@@ -2661,60 +2683,60 @@ msgstr ""
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Find a Delivery Provider"
-msgstr ""
+msgstr "Tìm nhà cung cấp giao hàng"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "Fitness"
-msgstr ""
+msgstr "Thể hình"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Fixed 33%"
-msgstr ""
+msgstr "Cố định 33%"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Fixed 33% width"
-msgstr ""
+msgstr "Cố định 33% chiều rộng"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Fixed 50%"
-msgstr ""
+msgstr "Cố định 50%"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Fixed 50% width"
-msgstr ""
+msgstr "Cố định 50% chiều rộng"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Fixed 66%"
-msgstr ""
+msgstr "Cố định 66%"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Floating"
-msgstr ""
+msgstr "Nổi"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Floating sticky Toolbar"
-msgstr ""
+msgstr "Thanh công cụ nổi cố định"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/const.py:0
 msgid "Focused"
-msgstr ""
+msgstr "Tập trung"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_desks_foldable
@@ -2724,7 +2746,7 @@ msgstr "Bàn gấp"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Follow up abandoned carts"
-msgstr ""
+msgstr "Theo dõi giỏ hàng bỏ dở"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
@@ -2747,7 +2769,7 @@ msgstr "Người theo dõi (đối tác)"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Font Size"
-msgstr "Cỡ Font"
+msgstr "Cỡ phông chữ"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_bins_storage
@@ -2760,6 +2782,8 @@ msgid ""
 "For formula or fixed pricing, the original price isn’t shown in\n"
 "                    sale orders or checkout."
 msgstr ""
+"Với giá theo công thức hoặc giá cố định, giá gốc không được hiển thị trong\n"
+"                    đơn bán hoặc khi thanh toán."
 
 #. module: website_sale
 #. odoo-javascript
@@ -2784,7 +2808,7 @@ msgstr "Đầy đủ"
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_container__fluid
 #: model:ir.model.fields.selection,name:website_sale.selection__website__shop_page_container__fluid
 msgid "Full-width"
-msgstr ""
+msgstr "Toàn chiều rộng"
 
 #. module: website_sale
 #. odoo-python
@@ -2810,12 +2834,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/website_sale/models/product_feed.py:0
 msgid "GMC: Product Limit Exceeded"
-msgstr ""
+msgstr "GMC: Vượt quá giới hạn sản phẩm"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "Gadgets"
-msgstr ""
+msgstr "Đồ công nghệ"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_desks_gaming
@@ -2826,7 +2850,7 @@ msgstr "Bàn chơi game"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Gap"
-msgstr "Chênh lệch"
+msgstr "Khoảng cách"
 
 #. module: website_sale
 #. odoo-javascript
@@ -2843,7 +2867,7 @@ msgstr "Bàn kính"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_category_options.xml:0
 msgid "Global options for all inner blocks."
-msgstr ""
+msgstr "Tùy chọn chung cho tất cả khối bên trong."
 
 #. module: website_sale
 #. odoo-javascript
@@ -2900,12 +2924,12 @@ msgstr "Có tin nhắn"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__has_published_products
 msgid "Has Published Products"
-msgstr ""
+msgstr "Có sản phẩm đã xuất bản"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "Help Center"
-msgstr "Trung tâm Trợ giúp"
+msgstr "Trung tâm trợ giúp"
 
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__product_attribute__preview_variants__hidden
@@ -2930,13 +2954,13 @@ msgstr "Ẩn 'Thêm vào giỏ hàng' khi giá = 0"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Hide Images"
-msgstr ""
+msgstr "Ẩn hình ảnh"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Hide all filters"
-msgstr ""
+msgstr "Ẩn tất cả bộ lọc"
 
 #. module: website_sale
 #. odoo-javascript
@@ -2944,18 +2968,18 @@ msgstr ""
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_image_ratio__6_5
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_image_ratio_mobile__6_5
 msgid "Horizontal (6/5)"
-msgstr ""
+msgstr "Ngang (6/5)"
 
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__product_attribute__preview_variants__hover
 msgid "Hover"
-msgstr ""
+msgstr "Khi rê chuột"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Hover Effect"
-msgstr "Hiệu ứng di chuột"
+msgstr "Hiệu ứng rê chuột"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website_checkout_step__step_href
@@ -3099,13 +3123,13 @@ msgstr "Tên hình ảnh"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Image Ratio"
-msgstr ""
+msgstr "Tỷ lệ hình ảnh"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Image Shadow"
-msgstr ""
+msgstr "Bóng đổ hình ảnh"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3119,13 +3143,13 @@ msgstr "Hình ảnh"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Images Area"
-msgstr ""
+msgstr "Khu vực hình ảnh"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Inherit desktop"
-msgstr ""
+msgstr "Kế thừa từ máy tính"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3142,7 +3166,7 @@ msgstr "Instagram"
 #: model:ir.model.fields,help:website_sale.field_product_attribute__preview_variants
 msgid ""
 "Instantly created variants are available for selection from your /shop page."
-msgstr ""
+msgstr "Các biến thể được tạo ngay sẽ có thể chọn từ trang /shop của bạn."
 
 #. module: website_sale
 #. odoo-python
@@ -3171,12 +3195,12 @@ msgstr "URL video đã cung cấp không hợp lệ."
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_cols_order__inverse
 msgid "Inverse order"
-msgstr ""
+msgstr "Thứ tự đảo ngược"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Invoice automatically on payment."
-msgstr ""
+msgstr "Tự động xuất hóa đơn khi thanh toán."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
@@ -3196,7 +3220,7 @@ msgstr "Đang theo dõi"
 #: model_terms:ir.ui.view,arch_db:website_sale.product_product_website_tree_view
 #: model_terms:ir.ui.view,arch_db:website_sale.product_template_view_tree_website_sale
 msgid "Is Published"
-msgstr "Đã đăng"
+msgstr "Đã xuất bản"
 
 #. module: website_sale
 #. odoo-python
@@ -3216,7 +3240,7 @@ msgid ""
 "change the delivery method anymore."
 msgstr ""
 "Có vẻ như đã có giao dịch cho đơn hàng của bạn, nên bạn không thể thay đổi "
-"phương thức giao hàng"
+"phương thức giao hàng nữa."
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_account_move
@@ -3248,7 +3272,7 @@ msgstr "Đèn bàn"
 #: model:product.public.category,name:website_sale.public_category_lamps
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_category_preview_data
 msgid "Lamps"
-msgstr "Đèn bàn"
+msgstr "Đèn"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3274,13 +3298,13 @@ msgstr "Ngôn ngữ"
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_category_options.xml:0
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Large"
-msgstr "Rộng"
+msgstr "Lớn"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/const.py:0
 msgid "Large Grid"
-msgstr ""
+msgstr "Lưới lớn"
 
 #. module: website_sale
 #. odoo-python
@@ -3304,7 +3328,7 @@ msgstr "Tháng trước"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_feed__last_notification_date
 msgid "Last Notification Date"
-msgstr ""
+msgstr "Ngày thông báo gần nhất"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_feed__write_uid
@@ -3374,8 +3398,8 @@ msgid ""
 "Let's now take a look at your eCommerce dashboard to get your eCommerce "
 "website ready in no time."
 msgstr ""
-"Bây giờ, hãy xem bảng tổng quan Thương mại điện tử của bạn để chuẩn bị sẵn "
-"sàng trang web Thương mại điện tử ngay lập tức."
+"Bây giờ, hãy xem bảng tổng quan thương mại điện tử để trang web thương mại "
+"điện tử của bạn sẵn sàng trong thời gian ngắn."
 
 #. module: website_sale
 #. odoo-python
@@ -3387,13 +3411,13 @@ msgstr "Bóng đèn được bán riêng"
 #: model:ir.model.fields,field_description:website_sale.field_res_config_settings__show_line_subtotals_tax_selection
 #: model:ir.model.fields,field_description:website_sale.field_website__show_line_subtotals_tax_selection
 msgid "Line Subtotals Tax Display"
-msgstr "Hiển thị mục thuế tổng phụ"
+msgstr "Hiển thị thuế trên tổng phụ của dòng"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Link Color"
-msgstr ""
+msgstr "Màu liên kết"
 
 #. module: website_sale
 #. odoo-python
@@ -3405,7 +3429,7 @@ msgstr "Các dòng liên kết phải được thêm vào giỏ hàng cùng dòn
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/location_selector/location_selector_dialog/location_selector_dialog.js:0
 msgid "List view"
-msgstr "Giao diện danh sách"
+msgstr "Danh sách"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3431,7 +3455,7 @@ msgstr "Hộp sang trọng"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website_checkout_step__main_button_label
 msgid "Main Button Label"
-msgstr ""
+msgstr "Nhãn nút chính"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3442,7 +3466,7 @@ msgstr "Hình ảnh chính"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Manage feeds"
-msgstr ""
+msgstr "Quản lý nguồn cấp dữ liệu"
 
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__res_config_settings__account_on_checkout__mandatory
@@ -3463,7 +3487,7 @@ msgstr "Thủ công"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/location_selector/location_selector_dialog/location_selector_dialog.js:0
 msgid "Map view"
-msgstr "Giao diện bản đồ"
+msgstr "Bản đồ"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3484,12 +3508,12 @@ msgstr "Tủ thuốc"
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_image_roundness__medium
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_image_spacing__medium
 msgid "Medium"
-msgstr "Phương tiện"
+msgstr "Trung bình"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_mega_menu_menu_image_menu
 msgid "Mega menu default image"
-msgstr "Hình ảnh mặc định của menu chính"
+msgstr "Ảnh mặc định của mega menu"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_feed__message_has_error
@@ -3514,13 +3538,13 @@ msgstr "Di động"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Mobile Ratio"
-msgstr ""
+msgstr "Tỷ lệ trên di động"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/const.py:0
 msgid "Modern Grid"
-msgstr ""
+msgstr "Lưới hiện đại"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_ir_module_module
@@ -3536,25 +3560,25 @@ msgstr "Thêm thông tin"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_image_option.xml:0
 msgid "Move to first"
-msgstr "Đến trang đầu"
+msgstr "Chuyển lên đầu"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_image_option.xml:0
 msgid "Move to last"
-msgstr "Đến trang cuối"
+msgstr "Chuyển xuống cuối"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_image_option.xml:0
 msgid "Move to next"
-msgstr "Kế tiếp"
+msgstr "Chuyển ra sau"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_image_option.xml:0
 msgid "Move to previous"
-msgstr "Về trước"
+msgstr "Chuyển lên trước"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_multimedia
@@ -3594,13 +3618,13 @@ msgstr "Tên viết tắt"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Needs 'Reviews' to be enabled in the Product Page"
-msgstr ""
+msgstr "Cần bật 'Đánh giá' trong Trang sản phẩm"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Needs at least two images to be defined in the Product Page"
-msgstr ""
+msgstr "Cần xác định ít nhất hai hình ảnh trong Trang sản phẩm"
 
 #. module: website_sale
 #. odoo-python
@@ -3611,12 +3635,12 @@ msgstr "Mới"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_ribbon_form_view
 msgid "New Collection"
-msgstr ""
+msgstr "Bộ sưu tập mới"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_ribbon__new_period
 msgid "New Period"
-msgstr ""
+msgstr "Thời gian 'Mới'"
 
 #. module: website_sale
 #: model:ir.actions.act_window,name:website_sale.product_product_action_add
@@ -3657,7 +3681,7 @@ msgstr "Tiếp theo"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/xml/website_sale_image_viewer.xml:0
 msgid "Next (Right-Arrow)"
-msgstr "Tiếp (mũi tên phải)"
+msgstr "Tiếp theo (mũi tên phải)"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_drawers_nightstand
@@ -3695,7 +3719,7 @@ msgstr "Khách truy cập này chưa xem sản phẩm nào"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/location_selector/location_selector_dialog/location_selector_dialog.js:0
 msgid "No result"
-msgstr "Không kết quả"
+msgstr "Không có kết quả"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
@@ -3741,7 +3765,7 @@ msgstr "Không"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_pages_kanban_view
 msgid "Not Published"
-msgstr "Chưa được đăng"
+msgstr "Chưa xuất bản"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3815,22 +3839,22 @@ msgstr "Bàn văn phòng"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "On Hover"
-msgstr "Khi để chuột lên"
+msgstr "Khi rê chuột"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_attribute__preview_variants
 msgid "On Product Cards"
-msgstr ""
+msgstr "Trên thẻ sản phẩm"
 
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__product_ribbon__assign__sale
 msgid "On Sale"
-msgstr ""
+msgstr "Đang khuyến mãi"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_pricelist_item_form
 msgid "On the website original price is crossed out."
-msgstr ""
+msgstr "Trên trang web, giá gốc bị gạch ngang."
 
 #. module: website_sale
 #. odoo-python
@@ -3848,6 +3872,7 @@ msgstr "Khi bạn bấm vào <b>Lưu</b>, sản phẩm của bạn sẽ được
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "One product might have different attributes (size, color, etc.)"
 msgstr ""
+"Một sản phẩm có thể có nhiều thuộc tính khác nhau (kích thước, màu sắc, v.v.)"
 
 #. module: website_sale
 #: model:ir.ui.menu,name:website_sale.menu_report_sales
@@ -3874,7 +3899,7 @@ msgstr "Chỉ các dịch vụ"
 #. odoo-python
 #: code:addons/website_sale/models/product_ribbon.py:0
 msgid "Only one ribbon with the assign %s is allowed."
-msgstr ""
+msgstr "Chỉ cho phép một ruy-băng với kiểu gán %s."
 
 #. module: website_sale
 #. odoo-python
@@ -3890,18 +3915,18 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Opacity of the overlay"
-msgstr ""
+msgstr "Độ mờ của lớp phủ"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/models/res_partner.py:0
 msgid "Open Sale Orders"
-msgstr "Mở đơn bán"
+msgstr "Đơn bán đang mở"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.brand_promotion
 msgid "Open Source eCommerce"
-msgstr "nền tảng thương mại điện tử mã nguồn mở hàng đầu"
+msgstr "thương mại điện tử mã nguồn mở"
 
 #. module: website_sale
 #. odoo-javascript
@@ -3974,7 +3999,7 @@ msgstr "Đơn hàng"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Orders Assignment"
-msgstr ""
+msgstr "Phân công đơn hàng"
 
 #. module: website_sale
 #: model:ir.actions.act_window,name:website_sale.sale_order_action_to_invoice
@@ -3990,7 +4015,7 @@ msgstr "Giá gốc"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "Our payment methods"
-msgstr ""
+msgstr "Phương thức thanh toán của chúng tôi"
 
 #. module: website_sale
 #: model:product.ribbon,name:website_sale.out_of_stock_ribbon
@@ -4001,7 +4026,7 @@ msgstr "Hết hàng"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Overlay"
-msgstr "Hiệu ứng overlay"
+msgstr "Lớp phủ"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.packaging_title
@@ -4017,28 +4042,28 @@ msgstr "Trang"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Page Width"
-msgstr ""
+msgstr "Chiều rộng trang"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__parent_id
 msgid "Parent"
-msgstr "Cấp trên"
+msgstr "Danh mục cha"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_category_options.xml:0
 msgid "Parent Category"
-msgstr "Danh mục chính"
+msgstr "Danh mục cha"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__parent_path
 msgid "Parent Path"
-msgstr "Tuyến chính"
+msgstr "Đường dẫn cha"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__parents_and_self
 msgid "Parents And Self"
-msgstr "Danh mục chính và bản thân nó"
+msgstr "Danh mục cha và chính nó"
 
 #. module: website_sale
 #. odoo-python
@@ -4105,7 +4130,7 @@ msgstr "Vị trí nhận hàng"
 #: code:addons/website_sale/static/src/website_builder/product_attribute_option.xml:0
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Pills"
-msgstr "Viên"
+msgstr "Nút dạng viên"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.view_product_image_form
@@ -4115,7 +4140,7 @@ msgstr "Vui lòng nhập URL video hợp lệ."
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.cart
 msgid "Please proceed your current cart."
-msgstr "Vui lòng tiếp tục giỏ hàng hiện tại."
+msgstr "Vui lòng tiếp tục với giỏ hàng hiện tại."
 
 #. module: website_sale
 #. odoo-javascript
@@ -4137,13 +4162,13 @@ msgstr "Vị trí"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Preset"
-msgstr "Kiểu định trước"
+msgstr "Mẫu dựng sẵn"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Presets"
-msgstr "Cài đặt sẵn"
+msgstr "Mẫu dựng sẵn"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.quick_reorder_history
@@ -4160,7 +4185,7 @@ msgstr "Không cho phép bán sản phẩm có giá bằng 0"
 #: code:addons/website_sale/static/src/xml/website_sale_image_viewer.xml:0
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_products_preview_data
 msgid "Previous"
-msgstr "Trước đó"
+msgstr "Trước"
 
 #. module: website_sale
 #. odoo-javascript
@@ -4195,7 +4220,7 @@ msgstr "Giá - Thấp tới cao"
 #: model:ir.model.fields,field_description:website_sale.field_product_product__base_unit_price
 #: model:ir.model.fields,field_description:website_sale.field_product_template__base_unit_price
 msgid "Price Per Unit"
-msgstr "Đơn giá"
+msgstr "Giá theo đơn vị đo"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.dynamic_filter_template_product_product_products_item
@@ -4296,7 +4321,7 @@ msgstr "Tài liệu sản phẩm"
 #: model:res.groups,name:website_sale.group_product_feed
 #: model_terms:ir.ui.view,arch_db:website_sale.product_feed_form
 msgid "Product Feed"
-msgstr ""
+msgstr "Nguồn cấp dữ liệu sản phẩm"
 
 #. module: website_sale
 #. odoo-python
@@ -4305,7 +4330,7 @@ msgstr ""
 #: model:ir.ui.menu,name:website_sale.menu_product_feeds
 #: model_terms:ir.ui.view,arch_db:website_sale.product_feed_list
 msgid "Product Feeds"
-msgstr ""
+msgstr "Nguồn cấp dữ liệu sản phẩm"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_product_image
@@ -4339,7 +4364,7 @@ msgstr "Trang sản phẩm"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_container
 msgid "Product Page Container"
-msgstr ""
+msgstr "Vùng chứa trang sản phẩm"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.view_website_sale_website_form
@@ -4349,42 +4374,42 @@ msgstr "Các trường bổ sung trên trang sản phẩm"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_grid_columns
 msgid "Product Page Grid Columns"
-msgstr "Cột lưới Trang sản phẩm"
+msgstr "Cột lưới trang sản phẩm"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_image_layout
 msgid "Product Page Image Layout"
-msgstr "Bố cục hình ảnh Trang sản phẩm"
+msgstr "Bố cục hình ảnh trang sản phẩm"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_image_ratio
 msgid "Product Page Image Ratio"
-msgstr ""
+msgstr "Tỷ lệ hình ảnh trang sản phẩm"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_image_ratio_mobile
 msgid "Product Page Image Ratio Mobile"
-msgstr ""
+msgstr "Tỷ lệ hình ảnh trang sản phẩm trên di động"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_image_roundness
 msgid "Product Page Image Roundness"
-msgstr ""
+msgstr "Độ bo tròn hình ảnh trang sản phẩm"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_image_spacing
 msgid "Product Page Image Spacing"
-msgstr "Khoảng cách hình ảnh Trang sản phẩm"
+msgstr "Khoảng cách hình ảnh trang sản phẩm"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_image_width
 msgid "Product Page Image Width"
-msgstr "Chiều rộng hình ảnh Trang sản phẩm"
+msgstr "Chiều rộng hình ảnh trang sản phẩm"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__product_page_cols_order
 msgid "Product Page main columns order"
-msgstr ""
+msgstr "Thứ tự cột chính trang sản phẩm"
 
 #. module: website_sale
 #: model:ir.actions.act_window,name:website_sale.action_product_pages_list
@@ -4496,7 +4521,7 @@ msgstr "Sản phẩm"
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Products Design"
-msgstr ""
+msgstr "Thiết kế sản phẩm"
 
 #. module: website_sale
 #. odoo-javascript
@@ -4523,18 +4548,20 @@ msgstr "Lượt xem sản phẩm"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/checkout_page_option.xml:0
 msgid "Promo Code"
-msgstr "Mã khuyến mại"
+msgstr "Mã khuyến mãi"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Promote"
-msgstr ""
+msgstr "Quảng bá"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Promotions, coupons, loyalty cards, gift cards & eWallet"
 msgstr ""
+"Khuyến mãi, phiếu giảm giá, thẻ khách hàng thân thiết, thẻ quà tặng và ví "
+"điện tử"
 
 #. module: website_sale
 #. odoo-python
@@ -4548,19 +4575,19 @@ msgstr ""
 #: model:ir.model.fields,field_description:website_sale.field_product_product__publish_date
 #: model:ir.model.fields,field_description:website_sale.field_product_template__publish_date
 msgid "Publish Date"
-msgstr "Ngày đăng"
+msgstr "Ngày xuất bản"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_document__shown_on_product_page
 msgid "Publish on website"
-msgstr "Đăng lên trang web"
+msgstr "Xuất bản trên trang web"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_pages_kanban_view
 #: model_terms:ir.ui.view,arch_db:website_sale.product_template_search_view_website
 #: model_terms:ir.ui.view,arch_db:website_sale.view_delivery_carrier_search
 msgid "Published"
-msgstr "Đã đăng"
+msgstr "Đã xuất bản"
 
 #. module: website_sale
 #. odoo-javascript
@@ -4623,7 +4650,7 @@ msgstr "Nội dung đánh giá trung bình"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_template__rating_last_feedback
 msgid "Rating Last Feedback"
-msgstr "Đánh giá phản hồi cuối cùng"
+msgstr "Phản hồi đánh giá gần nhất"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_template__rating_last_image
@@ -4663,7 +4690,7 @@ msgstr "Đánh giá"
 #: code:addons/website_sale/static/src/website_builder/product_image_option.xml:0
 #: code:addons/website_sale/static/src/website_builder/products_item_option.xml:0
 msgid "Re-order"
-msgstr "Đặt hàng lại"
+msgstr "Sắp xếp lại"
 
 #. module: website_sale
 #: model:ir.actions.server,name:website_sale.dynamic_snippet_latest_sold_products_action
@@ -4675,7 +4702,7 @@ msgstr "Sản phẩm được bán gần đây"
 #: model:ir.actions.server,name:website_sale.dynamic_snippet_latest_viewed_products_action
 #: model:website.snippet.filter,name:website_sale.dynamic_filter_latest_viewed_products
 msgid "Recently Viewed Products (per user)"
-msgstr ""
+msgstr "Sản phẩm đã xem gần đây (theo người dùng)"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_furnitures_recliners
@@ -4705,7 +4732,7 @@ msgstr "Thông thường"
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_cols_order__regular
 msgid "Regular order"
-msgstr ""
+msgstr "Thứ tự thông thường"
 
 #. module: website_sale
 #. odoo-python
@@ -4716,7 +4743,7 @@ msgstr "Được gia cố để tải nặng"
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_services_relocation_and_moving
 msgid "Relocation and Moving"
-msgstr "Di dời và Vận chuyển"
+msgstr "Di dời và vận chuyển"
 
 #. module: website_sale
 #. odoo-javascript
@@ -4729,7 +4756,7 @@ msgstr "Xóa"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Remove All"
-msgstr ""
+msgstr "Xóa tất cả"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.cart_lines
@@ -4751,12 +4778,12 @@ msgstr "Xóa một"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Render a button to show the Off-screen Menu"
-msgstr ""
+msgstr "Hiển thị một nút để mở menu ẩn"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_services_repair_and_maintenance
 msgid "Repair and Maintenance"
-msgstr "Sửa chữa và Bảo dưỡng"
+msgstr "Sửa chữa và bảo dưỡng"
 
 #. module: website_sale
 #. odoo-javascript
@@ -4775,13 +4802,13 @@ msgstr "Thay thế ảnh"
 #. module: website_sale
 #: model:ir.actions.server,name:website_sale.action_invalidate_cache
 msgid "Reset Cache"
-msgstr ""
+msgstr "Đặt lại bộ nhớ đệm"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Responsive"
-msgstr ""
+msgstr "Linh hoạt"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_delivery_carrier__website_id
@@ -4791,7 +4818,7 @@ msgstr ""
 #: model:ir.model.fields,help:website_sale.field_product_template__website_id
 #: model:ir.model.fields,help:website_sale.field_website_checkout_step__website_id
 msgid "Restrict to a specific website."
-msgstr "Giới hạn cho trang web nhất định"
+msgstr "Giới hạn cho một trang web cụ thể."
 
 #. module: website_sale
 #. odoo-python
@@ -4811,12 +4838,14 @@ msgid ""
 "Reverses the horizontal order of items on desktop and larger screens (mobile "
 "layout remains unchanged)"
 msgstr ""
+"Đảo ngược thứ tự ngang của các mục trên máy tính và màn hình lớn (bố cục "
+"trên di động giữ nguyên)"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Reviews"
-msgstr "Nhận xét"
+msgstr "Đánh giá"
 
 #. module: website_sale
 #. odoo-javascript
@@ -4850,7 +4879,7 @@ msgstr "Bo tròn"
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_boxes_rustic
 msgid "Rustic Boxes"
-msgstr "Hộp có nắp"
+msgstr "Hộp phong cách mộc"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__is_seo_optimized
@@ -4867,7 +4896,7 @@ msgstr "Lỗi gửi SMS"
 #. module: website_sale
 #: model:product.ribbon,name:website_sale.sale_ribbon
 msgid "Sale"
-msgstr "Bán hàng"
+msgstr "Giảm giá"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.sale_report_view_graph_website
@@ -4958,7 +4987,7 @@ msgstr "Tìm kiếm sản phẩm"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
 msgid "Search globally"
-msgstr "Tìm kiếm toàn bộ"
+msgstr "Tìm trong mọi danh mục"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.o_wsale_offcanvas
@@ -4982,7 +5011,7 @@ msgstr "Tìm {{0}} trong mọi danh mục"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Secondary Image"
-msgstr ""
+msgstr "Ảnh phụ"
 
 #. module: website_sale
 #. odoo-javascript
@@ -5022,6 +5051,8 @@ msgid ""
 "Select the language to translate product names, descriptions, and other text "
 "in the feed."
 msgstr ""
+"Chọn ngôn ngữ để dịch tên sản phẩm, mô tả và các văn bản khác trong nguồn "
+"cấp dữ liệu."
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_pricelist__selectable
@@ -5079,13 +5110,13 @@ msgstr "Dịch vụ"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Shadow-In"
-msgstr ""
+msgstr "Bóng trong"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Shadow-Out"
-msgstr ""
+msgstr "Bóng ngoài"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
@@ -5124,19 +5155,19 @@ msgstr "Cửa hàng - Chọn phương thức thanh toán"
 #. odoo-python
 #: code:addons/website_sale/controllers/main.py:0
 msgid "Shop Checkout"
-msgstr ""
+msgstr "Thanh toán đơn hàng"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/controllers/main.py:0
 msgid "Shop Checkout - Extra Information"
-msgstr ""
+msgstr "Thanh toán đơn hàng - Thông tin bổ sung"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/controllers/main.py:0
 msgid "Shop Confirmation"
-msgstr ""
+msgstr "Xác nhận đơn hàng"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__shop_default_sort
@@ -5146,24 +5177,24 @@ msgstr "Sắp xếp mặc định cửa hàng"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__shop_opt_products_design_classes
 msgid "Shop Design Class"
-msgstr ""
+msgstr "Lớp thiết kế cửa hàng"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_header_shop_option_plugin.js:0
 msgid "Shop Header"
-msgstr ""
+msgstr "Đầu trang cửa hàng"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__shop_page_container
 msgid "Shop Page Container"
-msgstr ""
+msgstr "Vùng chứa trang cửa hàng"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/controllers/main.py:0
 msgid "Shop Payment"
-msgstr ""
+msgstr "Phương thức thanh toán"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
@@ -5185,54 +5216,54 @@ msgstr "Hiển thị trường B2B"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__show_category_description
 msgid "Show Category Description"
-msgstr ""
+msgstr "Hiển thị mô tả danh mục"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__show_category_title
 msgid "Show Category Title"
-msgstr ""
+msgstr "Hiển thị tiêu đề danh mục"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_header_category_options.xml:0
 msgid "Show Description"
-msgstr ""
+msgstr "Hiển thị mô tả"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/website_sale_show_empty_option.xml:0
 msgid "Show Empty"
-msgstr "Hiển thị trống"
+msgstr "Hiển thị khi trống"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_attribute__is_thumbnail_visible
 msgid "Show Thumbnails"
-msgstr "Hiện hình thu nhỏ"
+msgstr "Hiển thị hình thu nhỏ"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_header_category_options.xml:0
 #: code:addons/website_sale/static/src/website_builder/product_header_shop_options.xml:0
 msgid "Show Title"
-msgstr ""
+msgstr "Hiển thị tiêu đề"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Show a filmstrip navigation at the Top"
-msgstr ""
+msgstr "Hiển thị thanh điều hướng dạng dải ảnh ở trên cùng"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Show filters into Sidebar"
-msgstr ""
+msgstr "Hiển thị bộ lọc trong thanh bên"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Show into Sidebar"
-msgstr ""
+msgstr "Hiển thị trong thanh bên"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_document_search
@@ -5243,13 +5274,13 @@ msgstr "Hiển thị trên thương mại điện tử"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/website_sale_show_empty_option.xml:0
 msgid "Show the button even if the Cart/Wishlist is empty"
-msgstr ""
+msgstr "Hiển thị nút ngay cả khi giỏ hàng/danh sách yêu thích trống"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/dynamic_snippet_products_option.xml:0
 msgid "Show variants"
-msgstr "Hiện biến thể"
+msgstr "Hiển thị biến thể"
 
 #. module: website_sale
 #. odoo-javascript
@@ -5366,8 +5397,9 @@ msgid ""
 "set, the default website pricelist will be used.\n"
 "Note that the pricelist must be selectable on the website."
 msgstr ""
-"Chỉ định một bảng giá để bản địa hóa trang chủ với một loại tiền tệ cụ thể. "
-"Nếu không được thiết lập, bảng giá mặc định của trang web sẽ được sử dụng.\n"
+"Chỉ định một bảng giá để bản địa hóa nguồn cấp dữ liệu với một loại tiền tệ "
+"cụ thể. Nếu không được thiết lập, bảng giá mặc định của trang web sẽ được sử "
+"dụng.\n"
 "Lưu ý rằng bảng giá này phải có thể chọn được trên trang web."
 
 #. module: website_sale
@@ -5425,7 +5457,7 @@ msgstr "Tinh tế"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.total
 msgid "Subtotal"
-msgstr "Thành tiền"
+msgstr "Tạm tính"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_product__alternative_product_ids
@@ -5434,8 +5466,8 @@ msgid ""
 "Suggest alternatives to your customer (upsell strategy). Those products show "
 "up on the product page."
 msgstr ""
-"Gợi ý sản phẩm thay thế cho khách hàng (bán tăng). Những sản phẩm này sẽ "
-"hiển thị trên trang sản phẩm."
+"Gợi ý sản phẩm thay thế cho khách hàng (chiến lược bán nâng cấp). Những sản "
+"phẩm này sẽ hiển thị trên trang sản phẩm."
 
 #. module: website_sale
 #. odoo-javascript
@@ -5486,7 +5518,7 @@ msgstr "Bao gồm thuế"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Tax Indication"
-msgstr "Chỉ dẫn thuế"
+msgstr "Hiển thị thuế"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_sale_order__amount_delivery
@@ -5505,17 +5537,19 @@ msgid ""
 "Technical field to enhance performance when looking up default code of "
 "productvariants (LIKE/ILIKE)"
 msgstr ""
+"Trường kỹ thuật để cải thiện hiệu năng khi tìm mã mặc định của biến thể sản "
+"phẩm (LIKE/ILIKE)"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
 msgid "Terms &amp; Conditions"
-msgstr "Điều khoản và điều kiện chi tiết"
+msgstr "Điều khoản và điều kiện"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Terms and Conditions"
-msgstr "Điều khoản và Điều kiện"
+msgstr "Điều khoản và điều kiện"
 
 #. module: website_sale
 #. odoo-javascript
@@ -5527,7 +5561,7 @@ msgstr "Văn bản"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Text & content"
-msgstr ""
+msgstr "Văn bản và nội dung"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_ribbon__text_color
@@ -5542,19 +5576,19 @@ msgstr "Cảm ơn bạn đã đặt hàng."
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.brand_promotion
 msgid "The #1"
-msgstr "Một"
+msgstr "Nền tảng số 1"
 
 #. module: website_sale
 #. odoo-python
 #: code:addons/website_sale/controllers/payment.py:0
 msgid "The access token is invalid."
-msgstr "Token truy cập không hợp lệ."
+msgstr "Mã truy cập không hợp lệ."
 
 #. module: website_sale
 #: model:website.snippet.filter,help:website_sale.dynamic_filter_latest_viewed_products
 msgid ""
 "The building block will remain empty until the user visits a product page."
-msgstr ""
+msgstr "Khối sẽ để trống cho đến khi người dùng truy cập một trang sản phẩm."
 
 #. module: website_sale
 #. odoo-python
@@ -5575,8 +5609,8 @@ msgid ""
 "The company of the website you are trying to sell from (%(website_company)s) "
 "is different than the one you want to use (%(company)s)"
 msgstr ""
-"Công ty của trang web bạn đang cố gắng bán hàng (%(website_company)s) khác "
-"với công ty bạn muốn sử dụng (%(company)s)"
+"Công ty của trang web mà bạn đang bán hàng (%(website_company)s) khác với "
+"công ty bạn muốn sử dụng (%(company)s)"
 
 #. module: website_sale
 #. odoo-python
@@ -5620,7 +5654,7 @@ msgstr "Đường dẫn URL đầy đủ để truy cập tài liệu thông qua
 #: code:addons/website_sale/models/sale_order.py:0
 msgid ""
 "The given combination does not exist therefore it cannot be added to cart."
-msgstr "Không thể thêm vào giỏ hàng do kết hợp này không tồn tại."
+msgstr "Không thể thêm vào giỏ hàng do tổ hợp này không tồn tại."
 
 #. module: website_sale
 #. odoo-python
@@ -5669,9 +5703,9 @@ msgid ""
 "Shop > Edit Click on the page and enable 'Categories' to view all eCommerce "
 "categories."
 msgstr ""
-"Sản phẩm sẽ có trong từng danh mục Thương mại điện tử được đề cập. Đi đến "
-"Cửa hàng > Nhấp Chỉnh sửa trên trang và bật 'Danh mục' để xem tất cả danh "
-"mục Thương mại điện tử."
+"Sản phẩm sẽ có trong từng danh mục thương mại điện tử được đề cập. Vào Cửa "
+"hàng > bấm Sửa trên trang và bật 'Danh mục' để xem tất cả danh mục thương "
+"mại điện tử."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_mega_menu_images_subtitles
@@ -5699,30 +5733,30 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Theme Preset n°"
-msgstr ""
+msgstr "Mẫu chủ đề số"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Theme Preset n°1 (default)"
-msgstr ""
+msgstr "Mẫu chủ đề số 1 (mặc định)"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_theme_utils
 msgid "Theme Utils"
-msgstr "Giao diện Utils"
+msgstr "Tiện ích chủ đề"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Theme colors"
-msgstr "Mà sắc Theme"
+msgstr "Màu sắc chủ đề"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Theme default"
-msgstr ""
+msgstr "Mặc định của chủ đề"
 
 #. module: website_sale
 #: model_terms:ir.actions.act_window,help:website_sale.action_orders_ecommerce
@@ -5744,7 +5778,7 @@ msgstr "Đã xảy ra lỗi khi tải bản đồ"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.alternative_products
 msgid "These other products might interest you"
-msgstr "Những sản phẩm khác này có thể khiến bạn quan tâm"
+msgstr "Những sản phẩm khác bạn có thể quan tâm"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.accordion_more_information
@@ -5764,9 +5798,9 @@ msgid ""
 "updated on that cart. Also, the cart might not be visible for the customer "
 "until you update the pricelist of that cart."
 msgstr ""
-"Đối tác này có một giỏ hàng đang mở. Xin lưu ý rằng bảng giá sẽ không được "
-"cập nhật cho giỏ hàng đó. Ngoài ra, khách hàng có thể không nhìn thấy giỏ "
-"hàng cho đến khi bạn cập nhật bảng giá của giỏ hàng đó."
+"Khách hàng này có một giỏ hàng đang mở. Xin lưu ý rằng bảng giá sẽ không "
+"được cập nhật cho giỏ hàng đó. Ngoài ra, khách hàng có thể không nhìn thấy "
+"giỏ hàng cho đến khi bạn cập nhật bảng giá của giỏ hàng đó."
 
 #. module: website_sale
 #. odoo-javascript
@@ -5777,12 +5811,12 @@ msgstr "Không thể thêm sản phẩm này vào giỏ hàng do sản phẩm kh
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_title
 msgid "This product has no valid combination."
-msgstr "Sản phẩm này không có kết hợp hợp lệ."
+msgstr "Sản phẩm này không có tổ hợp biến thể hợp lệ."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_title
 msgid "This product is no longer available."
-msgstr "Sản phẩm này không còn tồn tại."
+msgstr "Sản phẩm này không còn được bán."
 
 #. module: website_sale
 #. odoo-python
@@ -5805,12 +5839,12 @@ msgstr "Sản phẩm này là một phần của combo và không thể cập nh
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products_item
 msgid "This product is unpublished."
-msgstr "Sản phẩm này chưa được đăng."
+msgstr "Sản phẩm này chưa được xuất bản."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.coupon_form
 msgid "This promo code is not available."
-msgstr "Mã khuyến mại này không khả dụng."
+msgstr "Mã khuyến mãi này không khả dụng."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.s_dynamic_snippet_products_preview_data
@@ -5832,13 +5866,13 @@ msgstr "TikTok"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_website__send_abandoned_cart_email_activation_time
 msgid "Time when the 'Send abandoned cart email' feature was activated."
-msgstr ""
+msgstr "Thời điểm tính năng 'Gửi email giỏ hàng bỏ dở' được bật."
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Title Style"
-msgstr ""
+msgstr "Kiểu tiêu đề"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
@@ -5848,7 +5882,7 @@ msgid ""
 "Management' option in the                            dropdown menu *Action*."
 msgstr ""
 "Để gửi lời mời ở chế độ B2B, mở một liên hệ hoặc chọn nhiều liên hệ trong "
-"giao diện danh sách và nhấp vào tùy chọn 'Quản lý truy cập cổng thông tin' "
+"giao diện danh sách và bấm vào tùy chọn 'Quản lý truy cập cổng thông tin' "
 "trong menu *Tác vụ* thả xuống."
 
 #. module: website_sale
@@ -5867,7 +5901,7 @@ msgstr "Thanh công cụ"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_list_page_option.xml:0
 msgid "Top"
-msgstr "Đầu trang"
+msgstr "Trên"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_website_visitor__product_count
@@ -5946,12 +5980,12 @@ msgstr "Đơn hàng chưa thanh toán"
 #: model_terms:ir.ui.view,arch_db:website_sale.product_product_view_form_normalized
 #: model_terms:ir.ui.view,arch_db:website_sale.products_item
 msgid "Unpublished"
-msgstr "Đã hủy đăng"
+msgstr "Chưa xuất bản"
 
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__website__product_page_container__unset
 msgid "Unset"
-msgstr ""
+msgstr "Chưa đặt"
 
 #. module: website_sale
 #. odoo-javascript
@@ -5967,18 +6001,19 @@ msgstr "Url"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "Use Google Places API to validate addresses"
-msgstr ""
+msgstr "Dùng Google Places API để xác thực địa chỉ"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Use auto values or force the link-color defined in the Theme Tab"
 msgstr ""
+"Dùng giá trị tự động hoặc ép dùng màu liên kết xác định trong tab Chủ đề"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_product_attribute__is_thumbnail_visible
 msgid "Use product variant images instead of the attribute values displays."
-msgstr ""
+msgstr "Dùng hình ảnh biến thể sản phẩm thay cho hiển thị giá trị thuộc tính."
 
 #. module: website_sale
 #. odoo-javascript
@@ -5995,13 +6030,13 @@ msgstr "Biến thể"
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_product__variant_ribbon_id
 msgid "Variant Ribbon"
-msgstr "Ruy băng biến thể"
+msgstr "Ruy-băng biến thể"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_product__variants_default_code
 #: model:ir.model.fields,field_description:website_sale.field_product_template__variants_default_code
 msgid "Variants Default Code"
-msgstr ""
+msgstr "Mã mặc định của biến thể"
 
 #. module: website_sale
 #. odoo-javascript
@@ -6040,7 +6075,7 @@ msgstr "Xem giỏ hàng"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/xml/website_sale_image_viewer.xml:0
 msgid "Viewer"
-msgstr "Người xem"
+msgstr "Trình xem"
 
 #. module: website_sale
 #: model:product.public.category,name:website_sale.public_category_boxes_vintage
@@ -6083,12 +6118,12 @@ msgstr "Sản phẩm đã xem"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_page_view_graph
 msgid "Visitor Product Views"
-msgstr "Lượt xem sản phẩm của khách"
+msgstr "Lượt xem sản phẩm của khách truy cập"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.website_sale_visitor_page_view_tree
 msgid "Visitor Product Views History"
-msgstr "Lịch sử lượt xem sản phẩm của khách"
+msgstr "Lịch sử lượt xem sản phẩm của khách truy cập"
 
 #. module: website_sale
 #. odoo-javascript
@@ -6175,7 +6210,7 @@ msgstr "Danh mục trang web"
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_website_checkout_step
 msgid "Website Checkout Step"
-msgstr ""
+msgstr "Bước thanh toán của trang web"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_website_menu
@@ -6186,7 +6221,7 @@ msgstr "Menu trang web"
 #: model:ir.model.fields,field_description:website_sale.field_product_feed__website_message_ids
 #: model:ir.model.fields,field_description:website_sale.field_product_template__website_message_ids
 msgid "Website Messages"
-msgstr "Tin nhắn website"
+msgstr "Tin nhắn trang web"
 
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_product_public_category
@@ -6214,7 +6249,7 @@ msgstr "Cửa hàng trang web"
 #. module: website_sale
 #: model:ir.model,name:website_sale.model_website_snippet_filter
 msgid "Website Snippet Filter"
-msgstr "Bộ lọc đoạn mã trang web"
+msgstr "Bộ lọc khối trang web"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_delivery_carrier__website_url
@@ -6233,44 +6268,44 @@ msgstr "Khách truy cập trang web"
 #: model:ir.model.fields,help:website_sale.field_product_feed__website_message_ids
 #: model:ir.model.fields,help:website_sale.field_product_template__website_message_ids
 msgid "Website communication history"
-msgstr "Lịch sử trao đổi trên website"
+msgstr "Lịch sử trao đổi trên trang web"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__website_meta_description
 #: model:ir.model.fields,field_description:website_sale.field_product_template__website_meta_description
 msgid "Website meta description"
-msgstr "Mô tả meta của website"
+msgstr "Mô tả meta của trang web"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__website_meta_keywords
 #: model:ir.model.fields,field_description:website_sale.field_product_template__website_meta_keywords
 msgid "Website meta keywords"
-msgstr "Từ khóa meta của website"
+msgstr "Từ khóa meta của trang web"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__website_meta_title
 #: model:ir.model.fields,field_description:website_sale.field_product_template__website_meta_title
 msgid "Website meta title"
-msgstr "Tiêu đề meta của website"
+msgstr "Tiêu đề meta của trang web"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_product_public_category__website_meta_og_img
 #: model:ir.model.fields,field_description:website_sale.field_product_template__website_meta_og_img
 msgid "Website opengraph image"
-msgstr "Hình ảnh OpenGraph của website"
+msgstr "Hình ảnh OpenGraph của trang web"
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_account_bank_statement_line__website_id
 #: model:ir.model.fields,help:website_sale.field_account_move__website_id
 msgid "Website through which this invoice was created for eCommerce orders."
 msgstr ""
-"Trang web nơi hóa đơn này được tạo cho các đơn hàng Thương mại điện tử."
+"Trang web nơi hóa đơn này được tạo cho các đơn hàng thương mại điện tử."
 
 #. module: website_sale
 #: model:ir.model.fields,help:website_sale.field_sale_order__website_id
 msgid "Website through which this order was placed for eCommerce orders."
 msgstr ""
-"Trang web nơi đơn hàng này được đặt cho các đơn hàng Thương mại điện tử."
+"Trang web nơi đơn hàng này được đặt cho các đơn hàng thương mại điện tử."
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_crm_team__website_ids
@@ -6285,7 +6320,7 @@ msgstr "Nên làm gì khi \"Thêm vào giỏ hàng\"?"
 #. module: website_sale
 #: model:ir.model.fields.selection,name:website_sale.selection__product_ribbon__assign__new
 msgid "When New"
-msgstr ""
+msgstr "Khi mới"
 
 #. module: website_sale
 #. odoo-python
@@ -6319,7 +6354,7 @@ msgstr "Có 3 chân"
 #. odoo-python
 #: code:addons/website_sale/controllers/main.py:0
 msgid "Wrong format: got `pricelist=%s`, expected an integer"
-msgstr ""
+msgstr "Sai định dạng: nhận được `pricelist=%s`, cần một số nguyên"
 
 #. module: website_sale
 #. odoo-python
@@ -6337,11 +6372,10 @@ msgid ""
 "                            <a class=\"o_translate_inline\" href=\"/shop/"
 "address?address_type=billing\">new address</a>."
 msgstr ""
-"Bạn đang chỉnh sửa địa chỉ<b>thanh toán và giao hàng</b>\n"
-"                                            cùng lúc!<br/>\n"
-"                                            Nếu muốn thay đổi địa chỉ giao "
-"hàng, hãy tạo một\n"
-"                                            <a class=\"o_translate_inline\" "
+"Bạn đang chỉnh sửa địa chỉ <b>giao hàng và xuất hóa đơn</b>\n"
+"                            cùng lúc!<br/>\n"
+"                            Nếu muốn thay đổi địa chỉ xuất hóa đơn, hãy tạo\n"
+"                            <a class=\"o_translate_inline\" "
 "href=\"/shop/address?address_type=billing\">địa chỉ mới</a>."
 
 #. module: website_sale
@@ -6370,7 +6404,7 @@ msgstr "Không có đơn hàng cần lập hóa đơn từ trang web"
 #. module: website_sale
 #: model:mail.template,subject:website_sale.mail_template_sale_cart_recovery
 msgid "You left items in your cart!"
-msgstr "Bạn có sản phẩm trong giỏ hàng!"
+msgstr "Bạn để quên sản phẩm trong giỏ hàng!"
 
 #. module: website_sale
 #: model_terms:ir.actions.act_window,help:website_sale.action_view_abandoned_tree
@@ -6379,9 +6413,8 @@ msgid ""
 "                If they completed their address, you should send them a "
 "recovery email!"
 msgstr ""
-"Bạn sẽ tìm thấy tất cả giỏ mà hàng khách truy cập bỏ dở tại đây.\n"
-"                Nếu họ đã điền địa chỉ, bạn nên gửi email khôi phục giỏ hàng "
-"cho họ!"
+"Bạn sẽ tìm thấy tất cả giỏ hàng mà khách truy cập đã bỏ dở tại đây.\n"
+"                Nếu họ đã điền địa chỉ, bạn nên gửi email khôi phục cho họ!"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.template_footer_website_sale
@@ -6410,7 +6443,7 @@ msgstr "Giỏ hàng của bạn đang trống!"
 #. odoo-python
 #: code:addons/website_sale/controllers/delivery.py:0
 msgid "Your cart is empty."
-msgstr "Giỏ hàng của bạn đang trống!"
+msgstr "Giỏ hàng của bạn đang trống."
 
 #. module: website_sale
 #. odoo-python
@@ -6429,7 +6462,7 @@ msgstr "Thanh toán của bạn đã được ủy quyền."
 #. odoo-javascript
 #: code:addons/website_sale/static/src/js/location_selector/location_selector_dialog/location_selector_dialog.js:0
 msgid "Your postal code"
-msgstr "Mã bưu điện của bạn"
+msgstr "Mã bưu chính của bạn"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.cart
@@ -6445,31 +6478,31 @@ msgstr "Tiền tố mã bưu chính"
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/product_page_option.xml:0
 msgid "Zoom on click"
-msgstr ""
+msgstr "Phóng to khi bấm"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Zoom-In"
-msgstr ""
+msgstr "Phóng to"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Zoom-In Light"
-msgstr ""
+msgstr "Phóng to nhẹ"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Zoom-Out"
-msgstr ""
+msgstr "Thu nhỏ"
 
 #. module: website_sale
 #. odoo-javascript
 #: code:addons/website_sale/static/src/website_builder/products_design_panel.xml:0
 msgid "Zoom-Out Light"
-msgstr ""
+msgstr "Thu nhỏ nhẹ"
 
 #. module: website_sale
 #. odoo-javascript
@@ -6501,7 +6534,7 @@ msgstr "Thương mại điện tử"
 #: model:ir.model.fields,field_description:website_sale.field_sale_report__public_categ_ids
 #: model:ir.ui.menu,name:website_sale.menu_catalog_categories
 msgid "eCommerce Categories"
-msgstr "danh mục thương mại điện tử"
+msgstr "Danh mục thương mại điện tử"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_feed_search
@@ -6529,7 +6562,7 @@ msgstr "Chế độ hiển thị bộ lọc thương mại điện tử"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.product_template_form_view
 msgid "eCommerce Media"
-msgstr "Phương tiện Thương mại điện tử"
+msgstr "Phương tiện thương mại điện tử"
 
 #. module: website_sale
 #: model:ir.model.fields,field_description:website_sale.field_digest_digest__kpi_website_sale_total
@@ -6549,7 +6582,7 @@ msgstr "Thương mại điện tử: gửi email về giỏ hàng bỏ dở cho 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.res_config_settings_view_form
 msgid "hours."
-msgstr ""
+msgstr "giờ."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.cart
@@ -6563,7 +6596,7 @@ msgid ""
 "replaced with your previous cart."
 msgstr ""
 "nếu bạn muốn khôi phục giỏ hàng trước đó của mình. Giỏ hàng hiện tại của bạn "
-"sẽ được thay thế bằng giỏ hàng trước đó của bạn."
+"sẽ được thay thế bằng giỏ hàng trước đó."
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.products
@@ -6649,7 +6682,7 @@ msgstr "publish_date giảm dần"
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.accept_terms_and_conditions
 msgid "terms &amp; conditions"
-msgstr "điều khoản &amp; điều kiện"
+msgstr "điều khoản và điều kiện"
 
 #. module: website_sale
 #: model_terms:ir.ui.view,arch_db:website_sale.cart_combo_item_line

@@ -261,6 +261,36 @@ msgid ""
 "                </div>\n"
 "            "
 msgstr ""
+"<div style=\"margin: 0; padding: 0; font-size: 14px;\">\n"
+"                    <t t-set=\"client_name\" t-"
+"value=\"object.partner_id.name\"/>\n"
+"                    <t t-set=\"store_name\" t-"
+"value=\"object.config_id.name\"/>\n"
+"                    <t t-set=\"tz\" t-"
+"value=\"object.company_id.partner_id.tz\"/>\n"
+"                    <t t-set=\"lg\" t-value=\"object.partner_id.lang or "
+"user.lang\"/>\n"
+"                    <div>\n"
+"                        <t t-if=\"client_name\">Xin chào <t t-"
+"out=\"client_name\">Client name</t>,</t>\n"
+"                        <t t-else=\"\">Xin chào,</t>\n"
+"                    </div>\n"
+"                    <br/>\n"
+"                    <div>Cảm ơn bạn đã mua hàng tại <t t-"
+"out=\"store_name\">Store name</t>!</div>\n"
+"                    <div>Đính kèm là phiếu tính tiền cho giao dịch mua hàng "
+"vào <span><t t-out=\"format_datetime(dt=object.date_order, tz=tz, "
+"dt_format=&quot;EEEE d MMMM&quot;,                          lang_code=lg) or "
+"''\">date</t> <t t-out=\"format_time(time=object.date_order, tz=tz, "
+"time_format='short',                          lang_code=lg)\">time</t>.</"
+"span>\n"
+"                    </div>\n"
+"                    <br/>\n"
+"                    <div>Trân trọng,</div>\n"
+"                    <br/>\n"
+"                    <t t-out=\"store_name\">Store name</t>\n"
+"                </div>\n"
+"            "
 
 #. module: point_of_sale
 #: model_terms:ir.ui.view,arch_db:point_of_sale.res_config_settings_view_form
@@ -1427,7 +1457,7 @@ msgstr "Chênh lệch trước khi đóng ca"
 #. module: point_of_sale
 #: model_terms:ir.ui.view,arch_db:point_of_sale.ticket_validation_screen
 msgid "Billing address:"
-msgstr "Địa chỉ lập hóa đơn:"
+msgstr "Địa chỉ xuất hóa đơn:"
 
 #. module: point_of_sale
 #: model_terms:ir.ui.view,arch_db:point_of_sale.view_pos_bill_form
@@ -2790,7 +2820,7 @@ msgstr "URL cổng thông tin khách hàng"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/customer_display/customer_display_qr_code_popup.xml:0
 msgid "Customer QR Code"
-msgstr ""
+msgstr "Mã QR màn hình khách hàng"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -3277,7 +3307,7 @@ msgstr "Tên hiển thị"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/customer_display/customer_display_qr_code_popup.xml:0
 msgid "Display QR"
-msgstr ""
+msgstr "Hiển thị mã QR"
 
 #. module: point_of_sale
 #: model_terms:ir.ui.view,arch_db:point_of_sale.res_config_settings_view_form
@@ -3940,7 +3970,7 @@ msgstr "Mũ trùm đầu xanh lục"
 #: code:addons/point_of_sale/static/src/app/screens/scale_screen/scale_screen.xml:0
 #: code:addons/point_of_sale/static/src/customer_display/customer_display.xml:0
 msgid "Gross Weight:"
-msgstr "Tổng khối lượng:"
+msgstr "Khối lượng cả bì:"
 
 #. module: point_of_sale
 #: model:ir.model.fields,field_description:point_of_sale.field_uom_uom__is_pos_groupable
@@ -4919,7 +4949,7 @@ msgstr "Liên kết giữa sản phẩm và ĐVT của chúng"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/customer_display/customer_display_qr_code_popup.xml:0
 msgid "Link copied to clipboard"
-msgstr ""
+msgstr "Đã sao chép liên kết vào bộ nhớ tạm"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -5390,7 +5420,7 @@ msgstr "Tên"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/screens/receipt_screen/receipt/order_receipt.xml:0
 msgid "Need an invoice?"
-msgstr ""
+msgstr "Bạn cần hóa đơn?"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -5638,7 +5668,7 @@ msgstr "Không tìm thấy sản phẩm nào cho"
 #. odoo-python
 #: code:addons/point_of_sale/controllers/main.py:0
 msgid "No sale order found."
-msgstr "Không tìm thấy đơn bán nào."
+msgstr "Không tìm thấy đơn hàng nào."
 
 #. module: point_of_sale
 #: model_terms:ir.actions.act_window,help:point_of_sale.action_pos_session
@@ -5938,7 +5968,7 @@ msgstr "Mở ngăn kéo đựng tiền"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/customer_display/customer_display_qr_code_popup.xml:0
 msgid "Open Customer Display"
-msgstr ""
+msgstr "Mở màn hình khách hàng"
 
 #. module: point_of_sale
 #: model:ir.model.fields,help:point_of_sale.field_pos_payment_method__open_session_ids
@@ -6491,7 +6521,7 @@ msgstr "Nội dung thanh toán"
 #. module: point_of_sale
 #: model:ir.model.fields,field_description:point_of_sale.field_pos_payment__payment_status
 msgid "Payment Status"
-msgstr "Tình trạng thanh toán"
+msgstr "Trạng thái thanh toán"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -8275,7 +8305,7 @@ msgstr "Quét"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/customer_display/customer_display_qr_code_popup.xml:0
 msgid "Scan QR"
-msgstr ""
+msgstr "Quét mã QR"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -9053,7 +9083,7 @@ msgstr "Trừ bì"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/customer_display/customer_display.xml:0
 msgid "Tare Weight:"
-msgstr "Trọng lượng bì:"
+msgstr "Khối lượng bì:"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -9082,7 +9112,7 @@ msgstr "Nhóm thuế"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/screens/receipt_screen/receipt/order_receipt.js:0
 msgid "Tax ID: %(vatId)s"
-msgstr "ID thuế: %(vatId)s"
+msgstr "Mã số thuế: %(vatId)s"
 
 #. module: point_of_sale
 #: model:ir.model.fields,field_description:point_of_sale.field_pos_order_line__price_subtotal_incl
@@ -9262,7 +9292,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/point_of_sale/controllers/main.py:0
 msgid "The Ticket Number should be at least 12 characters long."
-msgstr ""
+msgstr "Số phiếu phải có ít nhất 12 ký tự."
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -9983,7 +10013,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/customer_display/customer_display_qr_code_popup.xml:0
 msgid "This device"
-msgstr ""
+msgstr "Thiết bị này"
 
 #. module: point_of_sale
 #: model:ir.model.fields,help:point_of_sale.field_pos_config__amount_authorized_diff
@@ -10645,7 +10675,7 @@ msgstr "Uuid"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/screens/receipt_screen/receipt/receipt_header/receipt_header.xml:0
 msgid "VAT"
-msgstr "GTGT"
+msgstr "Mã số thuế"
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -10768,7 +10798,7 @@ msgstr "Lịch sử trao đổi trên website"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/customer_display/customer_display.xml:0
 msgid "Weighing Product:"
-msgstr "Cân sản phẩm:"
+msgstr "Sản phẩm đang cân:"
 
 #. module: point_of_sale
 #: model:ir.model.fields.selection,name:point_of_sale.selection__barcode_rule__type__weight
@@ -10779,7 +10809,7 @@ msgstr "Sản phẩm bán theo cân"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/customer_display/customer_display.xml:0
 msgid "Welcome."
-msgstr "Xin chào."
+msgstr "Chào mừng bạn."
 
 #. module: point_of_sale
 #. odoo-javascript
@@ -10895,6 +10925,8 @@ msgid ""
 "You can either use it on this device or scan the QR code to display it on "
 "another device"
 msgstr ""
+"Bạn có thể dùng ngay trên thiết bị này hoặc quét mã QR để hiển thị trên "
+"thiết bị khác"
 
 #. module: point_of_sale
 #. odoo-python
@@ -11365,7 +11397,7 @@ msgstr "điền vào tất cả thông tin liên quan"
 #. module: point_of_sale
 #: model_terms:ir.ui.view,arch_db:point_of_sale.ticket_validation_screen
 msgid "for"
-msgstr "cho"
+msgstr "giá"
 
 #. module: point_of_sale
 #. odoo-javascript

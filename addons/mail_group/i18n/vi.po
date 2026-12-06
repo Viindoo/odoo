@@ -51,6 +51,8 @@ msgid ""
 "<br/>\n"
 "                    Get the conversation started by sending an email to"
 msgstr ""
+"<br/>\n"
+"                    Hãy bắt đầu cuộc trò chuyện bằng cách gửi email tới"
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.confirmation_subscription
@@ -76,15 +78,15 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "                Xin chào,<br/><br/>\n"
-"                Bạn đã yêu cầu được đăng ký vào danh sách liên hệ này "
-"<strong t-out=\"object.name or ''\"/>.\n"
+"                Bạn đã yêu cầu đăng ký vào danh sách gửi thư <strong t-"
+"out=\"object.name or ''\"/>.\n"
 "                <br/><br/>\n"
-"                Để xác nhận, hãy đi tới liên kết sau: <strong t-if=\"ctx.get"
-"('token_url')\"><a t-att-href=\"ctx['token_url']\"><t t-"
+"                Để xác nhận, vui lòng truy cập liên kết sau: <strong t-"
+"if=\"ctx.get('token_url')\"><a t-att-href=\"ctx['token_url']\"><t t-"
 "out=\"ctx['token_url'] or ''\"/></a></strong>\n"
 "                <br/><br/>\n"
-"                Nếu đây là nhầm lẫn hoặc bạn không yêu cầu đăng ký, vui lòng "
-"bỏ qua tin nhắn này.\n"
+"                Nếu đây là nhầm lẫn hoặc bạn không thực hiện yêu cầu này, "
+"vui lòng bỏ qua email này.\n"
 "            </div>\n"
 "        "
 
@@ -107,15 +109,15 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\">\n"
 "                Xin chào,<br/><br/>\n"
-"                Bạn đã yêu cầu ngừng đăng ký vào danh sách liên hệ này "
-"<strong t-out=\"object.name or ''\"/>.\n"
+"                Bạn đã yêu cầu hủy đăng ký khỏi danh sách gửi thư <strong t-"
+"out=\"object.name or ''\"/>.\n"
 "                <br/><br/>\n"
-"                Để xác nhận, hãy truy cập liên kết sau: <strong t-"
+"                Để xác nhận, vui lòng truy cập liên kết sau: <strong t-"
 "if=\"ctx.get('token_url')\"><a t-att-href=\"ctx['token_url']\"><t t-"
 "out=\"ctx['token_url'] or ''\"/></a></strong>.\n"
 "                <br/><br/>\n"
-"                Nếu đây là nhầm lẫn hoặc bạn không yêu cầu ngừng đăng ký, "
-"vui lòng bỏ qua tin nhắn này.\n"
+"                Nếu đây là nhầm lẫn hoặc bạn không thực hiện yêu cầu này, "
+"vui lòng bỏ qua email này.\n"
 "            </div>\n"
 "        "
 
@@ -132,10 +134,10 @@ msgid ""
 "        "
 msgstr ""
 "<div>\n"
-"                <p>Xin chào <t t-out=\"object.partner_id.name or ''\"/>,</p>"
-"\n"
-"                <p>Vui lòng xem hướng dẫn của <t t-"
-"out=\"object.mail_group_id.name\"/> danh sách gửi thư dưới đây.</p>\n"
+"                <p>Xin chào <t t-out=\"object.partner_id.name or ''\"/>,</"
+"p>\n"
+"                <p>Dưới đây là hướng dẫn của danh sách gửi thư <t t-"
+"out=\"object.mail_group_id.name\"/>.</p>\n"
 "                <p><t t-out=\"object.mail_group_id.moderation_guidelines_msg "
 "or ''\"/></p>\n"
 "            </div>\n"
@@ -242,7 +244,7 @@ msgstr ""
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.messages_short
 msgid "<span class=\"bg-warning\">Pending</span>"
-msgstr "<span class=\"bg-warning\">Đang chờ</span>"
+msgstr "<span class=\"bg-warning\">Đang chờ xử lý</span>"
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_message_view_form
@@ -273,7 +275,7 @@ msgid ""
 "<span>No Mail Group yet.</span>\n"
 "                    <br/>"
 msgstr ""
-"<span>Chưa có nhóm liên hệ.</span>\n"
+"<span>Chưa có nhóm thư nào.</span>\n"
 "                    <br/>"
 
 #. module: mail_group
@@ -387,7 +389,7 @@ msgstr "Luôn luôn cho phép"
 #. odoo-javascript
 #: code:addons/mail_group/static/src/interactions/mail_group.js:0
 msgid "An email with instructions has been sent."
-msgstr "Email hướng dẫn đã được gửi"
+msgstr "Email hướng dẫn đã được gửi."
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_view_search
@@ -517,7 +519,7 @@ msgstr "Xác nhận đăng ký {{ object.name }}"
 #. module: mail_group
 #: model:mail.template,subject:mail_group.mail_template_list_unsubscribe
 msgid "Confirm unsubscription to {{ object.name }}"
-msgstr "Xác nhận ngừng đăng ký {{ object.name }}"
+msgstr "Xác nhận hủy đăng ký {{ object.name }}"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group_message__body
@@ -642,7 +644,7 @@ msgstr "Mọi người"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.group_message
 msgid "Follow-Ups"
-msgstr "Theo dõi"
+msgstr "Phản hồi"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group_message__email_from
@@ -680,7 +682,6 @@ msgstr ""
 #. module: mail_group
 #. odoo-python
 #: code:addons/mail_group/controllers/portal.py:0
-#, fuzzy
 msgid "Groups"
 msgstr "Nhóm"
 
@@ -711,11 +712,11 @@ msgid ""
 "    Kind Regards,"
 msgstr ""
 "Xin chào,\n"
-"<br/><br/>\n"
-"Danh sách gửi thư mà bạn đang cố gắng liên hệ đã bị đóng và sẽ không nhận "
-"thêm tin nhắn mới.\n"
-"<br/><br/>\n"
-"Trân trọng,"
+"    <br/><br/>\n"
+"    Danh sách gửi thư bạn đang liên hệ đã đóng và không nhận thêm tin nhắn "
+"mới.\n"
+"    <br/><br/>\n"
+"    Trân trọng,"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group__id
@@ -763,7 +764,7 @@ msgstr "Địa chỉ email “%s” không hợp lệ"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.invalid_token_subscription
 msgid "Invalid or expired confirmation link."
-msgstr "Liên kết xác nhận không hợp lệ hoặc hết hạn."
+msgstr "Liên kết xác nhận không hợp lệ hoặc đã hết hạn."
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_moderation_view_search
@@ -836,7 +837,7 @@ msgstr "Phát hiện gửi đến dựa trên phần cục bộ"
 #: model:ir.model,name:mail_group.model_mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_view_form
 msgid "Mail Group"
-msgstr "Nhóm liên hệ"
+msgstr "Nhóm thư"
 
 #. module: mail_group
 #: model:res.groups,name:mail_group.group_mail_group_manager
@@ -863,7 +864,7 @@ msgstr "Nhóm liên hệ: Gửi hướng dẫn"
 #: model:ir.ui.menu,name:mail_group.mail_group_menu
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_view_kanban
 msgid "Mail Groups"
-msgstr "Nhóm liên hệ"
+msgstr "Nhóm thư"
 
 #. module: mail_group
 #: model:ir.actions.server,name:mail_group.ir_cron_mail_notify_group_moderators_ir_actions_server
@@ -906,7 +907,7 @@ msgstr ""
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_footer
 msgid "Mailing-List:"
-msgstr "Danh sách liên hệ:"
+msgstr "Danh sách gửi thư:"
 
 #. module: mail_group
 #: model:ir.actions.act_window,name:mail_group.mail_group_member_action
@@ -1062,8 +1063,8 @@ msgid ""
 "Need to unsubscribe? <br/>It's right here! <span class=\"oi fa-2x oi-arrow-"
 "down float-end\" role=\"img\" aria-label=\"\" title=\"Read this !\"/>"
 msgstr ""
-"Bạn muốn hủy đăng ký? <br/>Đây! <span class=\"oi fa-2x oi-arrow-down float-"
-"end\" role=\"img\" aria-label=\"\" title=\"Đọc thông tin này!\"/>"
+"Bạn muốn hủy đăng ký? <br/>Ngay tại đây! <span class=\"oi fa-2x oi-arrow-"
+"down float-end\" role=\"img\" aria-label=\"\" title=\"Đọc thông tin này!\"/>"
 
 #. module: mail_group
 #: model:ir.model.fields,help:mail_group.field_mail_group__moderation_guidelines
@@ -1120,19 +1121,19 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail_group/models/mail_group.py:0
 msgid "Only members can send email to the mailing list."
-msgstr "Chỉ thành viên mới có thể gửi email tới danh sách liên hệ."
+msgstr "Chỉ thành viên mới có thể gửi email tới danh sách gửi thư."
 
 #. module: mail_group
 #. odoo-python
 #: code:addons/mail_group/models/mail_group.py:0
 msgid "Only selected groups of users can send email to the mailing list."
 msgstr ""
-"Chỉ nhóm người dùng được chọn mới có thể gửi email tới danh sách liên hệ."
+"Chỉ nhóm người dùng được chọn mới có thể gửi email tới danh sách gửi thư."
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.messages_short
 msgid "Oops, there are no messages here."
-msgstr ""
+msgstr "Ôi, ở đây chưa có tin nhắn nào."
 
 #. module: mail_group
 #: model:ir.model.fields,help:mail_group.field_mail_group__alias_force_thread_id
@@ -1380,7 +1381,7 @@ msgstr ""
 #. module: mail_group
 #: model:mail.template,description:mail_group.mail_template_list_unsubscribe
 msgid "Sent to people who unsubscribed from a mailing group"
-msgstr "Gửi tới những người đã hủy đăng ký khỏi nhóm liên hệ"
+msgstr "Gửi cho những người đã hủy đăng ký khỏi nhóm thư"
 
 #. module: mail_group
 #: model:ir.model.fields,field_description:mail_group.field_mail_group_message__moderation_status
@@ -1408,7 +1409,7 @@ msgstr "Đăng ký nhận tin"
 #. module: mail_group
 #: model:mail.template,description:mail_group.mail_template_list_subscribe
 msgid "Subscription confirmation to a mailing group"
-msgstr "Xác nhận đăng ký vào một nhóm liên hệ"
+msgstr "Xác nhận đăng ký vào một nhóm thư"
 
 #. module: mail_group
 #. odoo-python
@@ -1434,7 +1435,7 @@ msgstr "\"Nhóm được cấp quyền\" bị thiếu."
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.confirmation_subscription
 msgid "The email"
-msgstr "Email"
+msgstr "Địa chỉ email"
 
 #. module: mail_group
 #. odoo-python
@@ -1508,7 +1509,7 @@ msgstr "Email này đã được đăng ký."
 #. odoo-javascript
 #: code:addons/mail_group/static/src/interactions/mail_group.js:0
 msgid "This email is not subscribed."
-msgstr "Email này không được đăng ký."
+msgstr "Email này chưa đăng ký."
 
 #. module: mail_group
 #. odoo-python
@@ -1540,7 +1541,7 @@ msgstr "Hủy đăng ký"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_group_footer
 msgid "Unsubscribe:"
-msgstr "Ngừng đăng ký:"
+msgstr "Hủy đăng ký:"
 
 #. module: mail_group
 #: model_terms:ir.actions.act_window,help:mail_group.mail_group_message_action
@@ -1680,7 +1681,7 @@ msgstr "danh sách"
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.confirmation_subscription
 msgid "unsubscribed from"
-msgstr "ngừng đăng ký khỏi"
+msgstr "hủy đăng ký khỏi"
 
 #. module: mail_group
 #: model_terms:ir.ui.view,arch_db:mail_group.mail_groups

@@ -699,8 +699,8 @@ msgstr ""
 "           hóa đơn của bạn\n"
 "        </t>\n"
 "        <t t-if=\"object.invoice_origin\">\n"
-"            (với mã tham chiếu: <t t-out=\"object.invoice_origin or ''\">"
-"SUB003</t>)\n"
+"            (với mã tham chiếu: <t t-out=\"object.invoice_origin or "
+"''\">SUB003</t>)\n"
 "        </t>\n"
 "        có số tiền là <span style=\"font-weight:bold;\" t-out=\"format_amount"
 "(object.amount_total, object.currency_id) or ''\">$ 143.750</span>\n"
@@ -712,7 +712,7 @@ msgstr ""
 "            Vui lòng thanh toán sớm nhất có thể.\n"
 "            <t t-if=\"object.payment_reference\">\n"
 "                <br/><br/>\n"
-"                Vui lòng điền thông tin thanh toán như sau: <strong t-"
+"                Vui lòng ghi nội dung thanh toán như sau: <strong t-"
 "out=\"object.payment_reference or ''\">INV/2021/05/0005</strong>\n"
 "                <t t-if=\"object.partner_bank_id\">\n"
 "                    trên tài khoản <strong t-"
@@ -724,9 +724,9 @@ msgstr ""
 "        <t t-if=\"hasattr(object, 'timesheet_count') and "
 "object.timesheet_count\">\n"
 "            <br/><br/>\n"
-"            PS: Bạn có thể xem lại bảng giờ công của mình <a t-att-href=\"'/"
-"my/timesheets?search_in=invoice&amp;search=%s' % object.name\">trên cổng "
-"thông tin.</a>\n"
+"            PS: Bạn có thể xem lại bảng giờ công của mình <a t-att-"
+"href=\"'/my/timesheets?search_in=invoice&amp;search=%s' % object.name\">trên "
+"cổng thông tin.</a>\n"
 "        </t>\n"
 "        <br/><br/>\n"
 "        Nếu bạn có bất kỳ thắc mắc nào, xin vui lòng liên hệ với chúng tôi.\n"
@@ -734,8 +734,8 @@ msgstr ""
 "o-mail-quote-container=\"1\">\n"
 "            <br/><br/>\n"
 "            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"/><t t-"
-"out=\"object.invoice_user_id.signature or ''\" data-o-mail-quote=\"1\">"
-"Mitchell Admin</t></div>\n"
+"out=\"object.invoice_user_id.signature or ''\" data-o-mail-"
+"quote=\"1\">Mitchell Admin</t></div>\n"
 "        </t>\n"
 "    </p>\n"
 "</div>\n"
@@ -1007,8 +1007,8 @@ msgid ""
 "                                    <span class=\"d-none d-md-inline\"> "
 "Paid</span>"
 msgstr ""
-"<i class=\"fa fa-fw fa-check\" aria-label=\"Paid\" title=\"Đã thanh toán\" "
-"role=\"img\"/>\n"
+"<i class=\"fa fa-fw fa-check\" aria-label=\"Đã thanh toán\" title=\"Đã thanh "
+"toán\" role=\"img\"/>\n"
 "                                    <span class=\"d-none d-md-inline\"> Đã "
 "thanh toán</span>"
 
@@ -1020,10 +1020,10 @@ msgid ""
 "                                    <span class=\"d-none d-md-inline\"> "
 "Reversed</span>"
 msgstr ""
-"<i class=\"fa fa-fw fa-check\" aria-label=\"Reversed\" title=\"Đảo ngược\" "
-"role=\"img\"/>\n"
-"                                    <span class=\"d-none d-md-inline\"> Đảo "
-"ngược</span>"
+"<i class=\"fa fa-fw fa-check\" aria-label=\"Đã đảo ngược\" title=\"Đã đảo "
+"ngược\" role=\"img\"/>\n"
+"                                    <span class=\"d-none d-md-inline\"> Đã "
+"đảo ngược</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_invoices
@@ -1044,7 +1044,7 @@ msgid ""
 "                                    <span class=\"d-none d-md-inline\"> "
 "Waiting for Payment</span>"
 msgstr ""
-"<i class=\"fa fa-fw fa-clock-o\" aria-label=\"Opened\" title=\"Mở\" "
+"<i class=\"fa fa-fw fa-clock-o\" aria-label=\"Đang mở\" title=\"Đang mở\" "
 "role=\"img\"/>\n"
 "                                    <span class=\"d-none d-md-inline\"> Chờ "
 "thanh toán</span>"
@@ -1128,7 +1128,7 @@ msgid ""
 msgstr ""
 "<span class=\"badge rounded-pill text-bg-warning\">\n"
 "                                    <i class=\"fa fa-fw fa-remove\" aria-"
-"label=\"Cancelled\" title=\"Đã hủy\" role=\"img\"/>\n"
+"label=\"Đã hủy\" title=\"Đã hủy\" role=\"img\"/>\n"
 "                                    <span class=\"d-none d-md-inline\"> Đã "
 "hủy</span>\n"
 "                                </span>"
@@ -1454,7 +1454,6 @@ msgstr "<span><span class=\"oe_currency_value\">19.250,00</span>$</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-#, fuzzy
 msgid "<span>1.00</span>"
 msgstr "<span>1.00</span>"
 
@@ -6325,7 +6324,7 @@ msgstr "Tạo thanh toán"
 #. module: account
 #: model:ir.model,website_form_label:account.model_res_partner
 msgid "Create a Customer"
-msgstr "Tạo một khách hàng"
+msgstr "Tạo khách hàng"
 
 #. module: account
 #. odoo-python
@@ -10729,7 +10728,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account/controllers/portal.py:0
 msgid "Invalid token"
-msgstr "Token không hợp lệ"
+msgstr "Mã truy cập không hợp lệ"
 
 #. module: account
 #: model:account.account,name:account.2_account_account_us_inventory_valuation
@@ -14954,7 +14953,7 @@ msgstr "Đã tạo biên lai mua hàng"
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_invoice_page
 msgid "Purchase Representative"
-msgstr "Đại diện mua hàng"
+msgstr "Nhân viên mua hàng"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -19869,7 +19868,6 @@ msgstr "Đơn giá:"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
-#, fuzzy
 msgid "Units"
 msgstr "Đơn vị"
 
@@ -19946,7 +19944,7 @@ msgstr "Giao dịch chưa đối chiếu"
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_journal_mail_notifications
 msgid "Unsubscribe"
-msgstr "Ngừng đăng ký"
+msgstr "Hủy đăng ký"
 
 #. module: account
 #. odoo-javascript

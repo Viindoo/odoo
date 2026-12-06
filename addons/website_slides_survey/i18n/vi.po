@@ -29,7 +29,7 @@ msgstr ""
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_slide_channel__members_certified_count
 msgid "# Certified Attendees"
-msgstr "# Học viên đã được chứng nhận"
+msgstr "# Học viên đã đạt chứng nhận"
 
 #. module: website_slides_survey
 #. odoo-python
@@ -74,18 +74,18 @@ msgid ""
 msgstr ""
 "<div style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
 "    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
-"        Thân gửi <t t-out=\"object.partner_id.name or 'participant' or ''\">"
-"quý học viên</t><br/><br/>\n"
+"        Xin chào <t t-out=\"object.partner_id.name or 'participant' or "
+"''\">quý học viên</t><br/><br/>\n"
 "        Rất tiếc bạn đã không đạt được chứng nhận và không còn là học viên "
 "của khóa học: <t t-out=\"object.slide_partner_id.channel_id.name or ''\">Cơ "
 "bản về làm vườn</t>.<br/><br/>\n"
 "        Nhưng không sao, bạn vẫn có thể ghi danh lần nữa!\n"
 "        </p><div style=\"margin: 16px 0px 16px 0px;\">\n"
-"            <a t-att-href=\""
-"(object.slide_partner_id.channel_id.website_absolute_url)\" t-attf-"
+"            <a t-att-"
+"href=\"(object.slide_partner_id.channel_id.website_absolute_url)\" t-attf-"
 "style=\"background-color: {{user.company_id.email_secondary_color or "
-"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: {"
-"{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
+"'#875A7B'}}; padding: 8px 16px 8px 16px; text-decoration: none; color: "
+"{{user.company_id.email_primary_color or '#FFFFFF'}}; border-radius: 5px; "
 "font-size:13px;\">\n"
 "                Ghi danh ngay\n"
 "            </a>\n"
@@ -98,7 +98,7 @@ msgstr ""
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.display_certificate
 msgid "<i class=\"fa fa-arrow-right\"/> Get Certified"
-msgstr "<i class=\"fa fa-arrow-right\"/> Được chứng nhận"
+msgstr "<i class=\"fa fa-arrow-right\"/> Đạt chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.display_certificate
@@ -106,8 +106,8 @@ msgid ""
 "<i class=\"fa fa-download\" aria-label=\"Download certification\" "
 "title=\"Download Certification\"/>"
 msgstr ""
-"<i class=\"fa fa-download\" aria-label=\"Download certification\" "
-"title=\"Tải về chứng nhận\"/>"
+"<i class=\"fa fa-download\" aria-label=\"Tải xuống chứng nhận\" title=\"Tải "
+"xuống chứng nhận\"/>"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
@@ -115,8 +115,8 @@ msgid ""
 "<i class=\"fa fa-fw fa-trophy\" role=\"img\" aria-label=\"Download "
 "certification\" title=\"Download certification\"/> Download certification"
 msgstr ""
-"<i class=\"fa fa-fw fa-trophy\" role=\"img\" aria-label=\"Download "
-"certification\" title=\"Tải về chứng nhận\"/> Tải về chứng nhận"
+"<i class=\"fa fa-fw fa-trophy\" role=\"img\" aria-label=\"Tải xuống chứng "
+"nhận\" title=\"Tải xuống chứng nhận\"/> Tải xuống chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.survey_fill_form_done_inherit_website_slides
@@ -125,14 +125,15 @@ msgid ""
 "title=\"Share certification\"/>\n"
 "                        Share your certification"
 msgstr ""
-"<i class=\"fa fa-share-alt\" aria-label=\"Share certification\" title=\"Chia "
+"<i class=\"fa fa-share-alt\" aria-label=\"Chia sẻ chứng nhận\" title=\"Chia "
 "sẻ chứng nhận\"/>\n"
 "                        Chia sẻ chứng nhận của bạn"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.display_certificate
 msgid "<i class=\"fa fa-share-alt\" aria-label=\"Share\" title=\"Share\"/>"
-msgstr "<i class=\"fa fa-share-alt\" aria-label=\"Share\" title=\"Chia sẻ\"/>"
+msgstr ""
+"<i class=\"fa fa-share-alt\" aria-label=\"Chia sẻ\" title=\"Chia sẻ\"/>"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
@@ -162,7 +163,7 @@ msgstr "<span class=\"ms-1\">Chứng nhận</span>"
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_channel_view_form
 msgid "<span class=\"o_stat_text\">Certified</span>"
-msgstr "<span class=\"o_stat_text\">Được chứng nhận</span>"
+msgstr "<span class=\"o_stat_text\">Đã đạt chứng nhận</span>"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.all_user_card
@@ -184,12 +185,12 @@ msgstr ""
 #. module: website_slides_survey
 #: model:ir.model.constraint,message:website_slides_survey.constraint_slide_slide_check_survey_id
 msgid "A slide of type 'certification' requires a certification."
-msgstr "Slide thuộc loại \"chứng nhận\" yêu cầu phải có một chứng nhận."
+msgstr "Nội dung loại 'chứng nhận' yêu cầu phải có một chứng nhận."
 
 #. module: website_slides_survey
 #: model:ir.model.constraint,message:website_slides_survey.constraint_slide_slide_check_certification_preview
 msgid "A slide of type certification cannot be previewed."
-msgstr "Slide thuộc loại chứng nhận không thể xem trước."
+msgstr "Nội dung loại chứng nhận không thể xem trước."
 
 #. module: website_slides_survey
 #. odoo-javascript
@@ -253,12 +254,12 @@ msgstr "Gỗ dẻ gai"
 #: code:addons/website_slides_survey/static/src/xml/website_slides_fullscreen.xml:0
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
 msgid "Begin Certification"
-msgstr "Bắt đầu chứng nhận"
+msgstr "Bắt đầu bài thi chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.course_main
 msgid "Begin your <b>certification</b> today!"
-msgstr "Bắt đầu <b>chứng nhận</b> ngay hôm nay!"
+msgstr "Bắt đầu bài thi <b>chứng nhận</b> ngay hôm nay!"
 
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_slide_slide__slide_category
@@ -278,7 +279,7 @@ msgstr "Chứng nhận"
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.user_profile_content
 msgid "Certification Attempts"
-msgstr "Số lần thử chứng nhận"
+msgstr "Số lần thi chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.badge_content
@@ -294,17 +295,17 @@ msgstr "Khóa học chứng nhận"
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_slide_partner_view_search
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_slide_partner_view_tree
 msgid "Certification Passed"
-msgstr "Chứng nhận đã đạt"
+msgstr "Đã đạt chứng nhận"
 
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_survey_survey__slide_ids
 msgid "Certification Slides"
-msgstr "Slide chứng nhận"
+msgstr "Nội dung chứng nhận"
 
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_slide_slide_partner__survey_scoring_success
 msgid "Certification Succeeded"
-msgstr "Chứng nhận thành công"
+msgstr "Đạt chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.survey_survey_view_tree_slides
@@ -314,7 +315,7 @@ msgstr "Tiêu đề chứng nhận"
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_slide_slide_partner__user_input_ids
 msgid "Certification attempts"
-msgstr "Số lần thử chứng nhận"
+msgstr "Số lần thi chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.o_wss_certification_icon
@@ -325,7 +326,7 @@ msgstr "Biểu tượng chứng nhận"
 #. odoo-python
 #: code:addons/website_slides_survey/controllers/slides.py:0
 msgid "Certification slides are completed when the survey is succeeded."
-msgstr "Slide chứng nhận được hoàn thành khi khảo sát thành công."
+msgstr "Nội dung chứng nhận được hoàn thành khi khảo sát thành công."
 
 #. module: website_slides_survey
 #: model:ir.actions.act_window,name:website_slides_survey.slide_slide_action_certification
@@ -338,7 +339,7 @@ msgstr "Chứng nhận"
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.display_certificate
 msgid "Certifications are exams that you successfully passed. <br/>"
-msgstr "Chứng nhận là những bài kiểm tra mà bạn đã vượt qua thành công. <br/>"
+msgstr "Chứng nhận là những bài thi mà bạn đã vượt qua thành công. <br/>"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
@@ -350,7 +351,7 @@ msgstr "Không thể đánh dấu các chứng nhận bạn đã đạt là chư
 #: model:ir.model.fields,field_description:website_slides_survey.field_slide_channel_partner__survey_certification_success
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_channel_partner_view_search
 msgid "Certified"
-msgstr "Được chứng nhận"
+msgstr "Đã đạt chứng nhận"
 
 #. module: website_slides_survey
 #: model:survey.question.answer,value:website_slides_survey.furniture_certification_page_1_question_2_choice_1
@@ -360,14 +361,14 @@ msgstr "Ghế"
 #. module: website_slides_survey
 #: model:ir.model,name:website_slides_survey.model_slide_channel_partner
 msgid "Channel / Partners (Members)"
-msgstr "Kênh / Đối tác (Thành viên)"
+msgstr "Kênh / Liên hệ (Thành viên)"
 
 #. module: website_slides_survey
 #. odoo-javascript
 #: code:addons/website_slides_survey/static/src/xml/website_slides_fullscreen.xml:0
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
 msgid "Congratulations, you passed the Certification!"
-msgstr "Xin chúc mừng! Bạn đã đạt Chứng nhận!"
+msgstr "Xin chúc mừng! Bạn đã đạt chứng nhận!"
 
 #. module: website_slides_survey
 #: model:ir.model,name:website_slides_survey.model_slide_channel
@@ -389,7 +390,7 @@ msgstr "Số khóa học"
 #. module: website_slides_survey
 #: model_terms:ir.actions.act_window,help:website_slides_survey.survey_survey_action_slides
 msgid "Create a Certification"
-msgstr "Tạo một Chứng nhận"
+msgstr "Tạo chứng nhận"
 
 #. module: website_slides_survey
 #: model:slide.slide,name:website_slides_survey.slide_slide_demo_6_0
@@ -415,7 +416,7 @@ msgstr "Tên hiển thị"
 #. odoo-javascript
 #: code:addons/website_slides_survey/static/src/xml/website_slides_fullscreen.xml:0
 msgid "Download certification"
-msgstr "Tải về chứng nhận"
+msgstr "Tải xuống chứng nhận"
 
 #. module: website_slides_survey
 #: model:survey.question.answer,value:website_slides_survey.furniture_certification_page_1_question_1_choice_1
@@ -462,7 +463,7 @@ msgstr "Đã tới lúc kiểm tra kiến thức của bạn!"
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.res_config_settings_view_form
 msgid "Manage Certifications"
-msgstr "Quản lý Chứng nhận"
+msgstr "Quản lý chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
@@ -478,7 +479,7 @@ msgstr "Chưa có học viên nào đạt chứng nhận khóa học này!"
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.user_profile_content
 msgid "No certification found for the given search term."
-msgstr "Không tìm thấy chứng nhận nào theo tiêu chí tìm kiếm đã cho."
+msgstr "Không tìm thấy chứng nhận nào phù hợp với từ khóa tìm kiếm."
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.display_certificate
@@ -512,7 +513,7 @@ msgstr "Vui lòng chọn một chứng nhận."
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_survey_user_input__slide_id
 msgid "Related course slide"
-msgstr "Slide khóa học liên quan"
+msgstr "Nội dung khóa học liên quan"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.display_certificate
@@ -548,37 +549,37 @@ msgid ""
 "certification can be done from the backend."
 msgstr ""
 "Chọn một chứng nhận hiện có từ danh sách. Có thể tạo hoặc chỉnh sửa chứng "
-"nhận từ back-end."
+"nhận trong backend."
 
 #. module: website_slides_survey
 #: model:mail.template,description:website_slides_survey.mail_template_user_input_certification_failed
 msgid "Sent to participant if they failed the certification"
-msgstr "Gửi cho người tham gia nếu họ không đạt được chứng nhận"
+msgstr "Gửi cho người tham gia nếu họ không đạt chứng nhận"
 
 #. module: website_slides_survey
 #: model:survey.question.answer,value:website_slides_survey.furniture_certification_page_1_question_2_choice_4
 msgid "Shelf"
-msgstr "Giá"
+msgstr "Kệ"
 
 #. module: website_slides_survey
 #: model:ir.model,name:website_slides_survey.model_slide_slide_partner
 msgid "Slide / Partner decorated m2m"
-msgstr "Slide / Đối tác trang trí m2m"
+msgstr "Nội dung / Liên hệ trang trí m2m"
 
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_slide_slide__slide_type
 msgid "Slide Type"
-msgstr "Loại slide"
+msgstr "Loại nội dung"
 
 #. module: website_slides_survey
 #: model:ir.model.fields,help:website_slides_survey.field_survey_user_input__slide_partner_id
 msgid "Slide membership information for the logged in user"
-msgstr "Thông tin tư cách thành viên slide cho người dùng đã đăng nhập"
+msgstr "Thông tin tư cách thành viên nội dung cho người dùng đã đăng nhập"
 
 #. module: website_slides_survey
 #: model:ir.model,name:website_slides_survey.model_slide_slide
 msgid "Slides"
-msgstr "Thuyết trình"
+msgstr "Nội dung"
 
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_survey_user_input__slide_partner_id
@@ -591,8 +592,8 @@ msgid ""
 "Subtype of the slide category, allows more precision on the actual file "
 "type / source type."
 msgstr ""
-"Loại phụ của danh mục slide, cho phép độ chính xác cao hơn về loại tệp/loại "
-"nguồn thực tế."
+"Loại phụ của loại nội dung, cho phép chính xác hơn về loại tệp/loại nguồn "
+"thực tế."
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.survey_survey_view_tree_slides
@@ -622,14 +623,14 @@ msgstr "Bàn"
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
 msgid "Take Quiz"
-msgstr "Làm quiz"
+msgstr "Làm bài kiểm tra"
 
 #. module: website_slides_survey
 #. odoo-javascript
 #: code:addons/website_slides_survey/static/src/xml/website_slides_fullscreen.xml:0
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.slide_content_detailed
 msgid "Test Certification"
-msgstr "Kiểm tra chứng nhận"
+msgstr "Thi thử chứng nhận"
 
 #. module: website_slides_survey
 #: model_terms:survey.question,description:website_slides_survey.furniture_certification_page_1
@@ -643,8 +644,8 @@ msgid ""
 "The course is accessible by anyone : the users don't need to join the "
 "channel to access the content of the course."
 msgstr ""
-"Khóa học có thể được truy cập bởi bất kỳ ai: người dùng không cần phải gia "
-"nhập kênh để truy cập nội dung của khóa học."
+"Ai cũng có thể truy cập khóa học: người dùng không cần tham gia khóa học để "
+"xem nội dung."
 
 #. module: website_slides_survey
 #: model:ir.model.fields,help:website_slides_survey.field_survey_survey__slide_channel_ids
@@ -654,12 +655,12 @@ msgstr "Khóa học liên kết với khảo sát này thông qua ứng dụng e
 #. module: website_slides_survey
 #: model:ir.model.fields,help:website_slides_survey.field_survey_user_input__slide_id
 msgid "The related course slide when there is no membership information"
-msgstr "Slide khóa học liên quan khi không có thông tin tư cách thành viên"
+msgstr "Nội dung khóa học liên quan khi không có thông tin tư cách thành viên"
 
 #. module: website_slides_survey
 #: model:ir.model.fields,help:website_slides_survey.field_survey_survey__slide_ids
 msgid "The slides this survey is linked to through the e-learning application"
-msgstr "Slide liên kết với khảo sát này thông qua ứng dụng e-learning."
+msgstr "Nội dung liên kết với khảo sát này thông qua ứng dụng e-learning."
 
 #. module: website_slides_survey
 #: model:ir.model.fields,field_description:website_slides_survey.field_slide_slide__name
@@ -675,8 +676,8 @@ msgid ""
 "The courses that need them are:\n"
 "%s"
 msgstr ""
-"Ôi không! Bạn không thể xóa các khảo sát đang được sử dụng làm Chứng nhận "
-"Khóa học! Nếu xóa thì không khác nào bằng cấp là từ trên trời rơi xuống.\n"
+"Ôi không! Bạn không thể xóa các khảo sát đang được sử dụng làm chứng nhận "
+"khóa học! Nếu xóa thì không khác nào bằng cấp là từ trên trời rơi xuống.\n"
 "Các khóa học cần sử dụng khảo sát này gồm:\n"
 "%s"
 
@@ -710,21 +711,21 @@ msgid ""
 "                            <br/>Follow the links to reach new heights and "
 "skill up!"
 msgstr ""
-"Bạn có thể giành được huy hiệu bằng cách đạt được chứng nhận. Đây là danh "
-"sách huy hiệu chứng nhận hiện có.\n"
-"                            <br/>Đi theo liên kết để đạt thứ hạng cao hơn và "
-"nâng cao kỹ năng!"
+"Bạn có thể nhận huy hiệu bằng cách đạt các chứng nhận. Đây là danh sách tất "
+"cả huy hiệu chứng nhận hiện có.\n"
+"                            <br/>Hãy theo các liên kết để đạt thứ hạng cao "
+"hơn và nâng cao kỹ năng!"
 
 #. module: website_slides_survey
 #: model:mail.template,subject:website_slides_survey.mail_template_user_input_certification_failed
 msgid ""
 "You have failed the course: {{ object.slide_partner_id.channel_id.name }}"
-msgstr "Bạn đã trượt khóa học: {{ object.slide_partner_id.channel_id.name }}"
+msgstr "Bạn không đạt khóa học: {{ object.slide_partner_id.channel_id.name }}"
 
 #. module: website_slides_survey
 #: model_terms:ir.ui.view,arch_db:website_slides_survey.user_profile_content
 msgid "You have not taken any certification yet."
-msgstr "Bạn chưa tham gia bất kỳ chứng nhận nào."
+msgstr "Bạn chưa tham gia bài thi chứng nhận nào."
 
 #~ msgid ""
 #~ "<span class=\"o_stat_text\" attrs=\"{'invisible': [('nbr_certification', "

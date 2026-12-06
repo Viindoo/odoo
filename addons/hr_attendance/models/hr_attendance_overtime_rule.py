@@ -282,6 +282,33 @@ class HrAttendanceOvertimeRule(models.Model):
         delta = sum((i[1] - i[0]).total_seconds() for i in expected_work_time)
         expected_hours = delta / 3600.0
 
+        if version.is_flexible:
+            # Flexible leave intervals may be stretched to full days (see _handle_flexible_leave_interval),
+            # so deduct the real leave durations from the virtual attendance of each day, down to 0
+            emp = version.employee_id
+            calendar = version.resource_calendar_id
+            period_start, period_end = tz.localize(date_start), tz.localize(date_end)
+            leave_intervals = Intervals([
+                (
+                    max(period_start, utc.localize(leave.date_from).astimezone(tz)),
+                    min(period_end, utc.localize(leave.date_to).astimezone(tz)),
+                    leave,
+                )
+                for _start, _stop, leave in calendar._leave_intervals_batch(
+                    period_start,
+                    period_end,
+                    tz=tz,
+                    resources=emp.resource_id,
+                    domain=[('company_id', 'in', [False, emp.company_id.id]), ('time_type', '=', 'leave')])[emp.resource_id.id]
+            ])
+            virtual_attendance_intervals = calendar._attendance_intervals_batch(
+                period_start, period_end, resources=emp.resource_id, tz=tz)[emp.resource_id.id]
+            expected_hours = 0.0
+            for day in rrule(freq=DAILY, dtstart=date_start, until=date_end):
+                day_interval = Intervals([(tz.localize(day), tz.localize(day + timedelta(days=1)), self.env['resource.calendar'])])
+                day_expected_hours = sum_intervals(virtual_attendance_intervals & day_interval)
+                expected_hours += max(0.0, day_expected_hours - sum_intervals(leave_intervals & day_interval))
+
         return expected_hours
 
     def _get_daterange_overtime_intervals_for_quantity_rule(self, start, stop, attendance_intervals, schedule):  # TODO: TO REMOVE IN MASTER
