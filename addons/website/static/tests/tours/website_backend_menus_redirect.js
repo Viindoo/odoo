@@ -29,8 +29,8 @@ registry.category("web_tour.tours").add("website_backend_menus_redirect", {
                 "Check that we landed on the apps page (Apps), and not the Home Action page (Settings)",
             // It cannot be the name of the menu here, as that would still be
             // displayed even when the default home action would be loaded. So
-            // instead, use a class used by the Apps Kanban.
-            trigger: ".oe_module_flag:not(:visible)",
+            // instead, use the class of the Apps Kanban.
+            trigger: ".o_modules_kanban",
         },
     ],
 });
