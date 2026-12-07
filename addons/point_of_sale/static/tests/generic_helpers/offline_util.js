@@ -110,8 +110,20 @@ export function setOfflineMode(doNotShownPopup = false) {
 }
 
 export function setOnlineMode() {
-    return run(() => {
+    return run(async () => {
         persistOfflineState(false);
         restoreOnlineOverrides();
+        // The "online" event only starts a heartbeat: the POS stays offline, and its server
+        // calls keep failing, until the server answers it.
+        await new Promise((resolve) => {
+            const checkOnline = () => {
+                if (posmodel.data.network.offline) {
+                    setTimeout(checkOnline, 50);
+                } else {
+                    resolve();
+                }
+            };
+            checkOnline();
+        });
     }, "Offline mode is now disabled");
 }
