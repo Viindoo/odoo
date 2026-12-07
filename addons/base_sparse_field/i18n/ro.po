@@ -6,14 +6,15 @@
 # Martin Trigaux, 2022
 # Foldi Robert <foldirobert@nexterp.ro>, 2022
 # Weblate <noreply-mt-weblate@weblate.org>, 2025.
+# Dorin Hongu <dhongu@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server saas~14.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-28 17:41+0000\n"
-"PO-Revision-Date: 2026-08-31 14:13+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
-"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-s19-4/"
+"PO-Revision-Date: 2026-12-05 02:18+0000\n"
+"Last-Translator: Dorin Hongu <dhongu@gmail.com>\n"
+"Language-Team: Romanian <https://translate.odoo.com/projects/odoo-20/"
 "base_sparse_field/ro/>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
@@ -21,7 +22,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: base_sparse_field
 #: model:ir.module.module,description:base.module_base_sparse_field
@@ -32,6 +33,14 @@ msgid ""
 "limitation on the number of columns in a table. The values of all sparse\n"
 "fields are stored in a \"serialized\" field in the form of a JSON mapping.\n"
 msgstr ""
+"\n"
+"Scopul acestui modul este implementarea câmpurilor cu valori rare, adică a "
+"câmpurilor\n"
+"care sunt în mare parte nule. Această implementare ocolește limita "
+"PostgreSQL\n"
+"privind numărul de coloane dintr-un tabel. Valorile tuturor câmpurilor cu "
+"valori rare\n"
+"sunt stocate într-un câmp „serializat”, sub forma unei mapări JSON.\n"
 
 #. module: base_sparse_field
 #: model:ir.model,name:base_sparse_field.model_base
@@ -47,7 +56,7 @@ msgstr "Booleean"
 #. odoo-python
 #: code:addons/base_sparse_field/models/models.py:0
 msgid "Changing the storing system for field \"%s\" is not allowed."
-msgstr "Nu este permisa schimbarea sistemului de stocare pentru campul \"%s\"."
+msgstr "Schimbarea sistemului de stocare pentru câmpul „%s” nu este permisă."
 
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_sparse_fields_test__char
@@ -62,7 +71,7 @@ msgstr "Creat de"
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_sparse_fields_test__create_date
 msgid "Created on"
-msgstr "Creat în"
+msgstr "Creat la"
 
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_sparse_fields_test__data
@@ -78,12 +87,12 @@ msgstr "Nume afișat"
 #. module: base_sparse_field
 #: model:ir.model,name:base_sparse_field.model_ir_model_fields
 msgid "Field"
-msgstr ""
+msgstr "Câmp"
 
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_ir_model_fields__ttype
 msgid "Field Type"
-msgstr "Tip Câmp"
+msgstr "Tip câmp"
 
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_sparse_fields_test__float
@@ -103,14 +112,14 @@ msgid ""
 "serialization field, instead of having its own database column. This cannot "
 "be changed after creation."
 msgstr ""
-"Daca este setat, acest camp va fi stocat in structura rara a campului "
-"serializare, in loc sa aiba propria coloana cu date. Acesta nu poate fi "
-"modificat dupa creare."
+"Dacă este setat, acest câmp este stocat în structura rară de serializare, în "
+"loc să aibă propria coloană în baza de date. Opțiunea nu poate fi modificată "
+"după creare."
 
 #. module: base_sparse_field
 #: model:ir.module.module,summary:base.module_base_sparse_field
 msgid "Implementation of sparse fields."
-msgstr ""
+msgstr "Implementarea câmpurilor rare."
 
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_sparse_fields_test__integer
@@ -125,7 +134,7 @@ msgstr "Ultima actualizare făcută de"
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_sparse_fields_test__write_date
 msgid "Last Updated on"
-msgstr "Ultima actualizare pe"
+msgstr "Ultima actualizare la"
 
 #. module: base_sparse_field
 #: model:ir.model.fields.selection,name:base_sparse_field.selection__sparse_fields_test__selection__one
@@ -151,7 +160,7 @@ msgstr "Selecție"
 #. module: base_sparse_field
 #: model:ir.model.fields,field_description:base_sparse_field.field_ir_model_fields__serialization_field_id
 msgid "Serialization Field"
-msgstr "Câmp serializare"
+msgstr "Câmp de serializare"
 
 #. module: base_sparse_field
 #. odoo-python
@@ -166,7 +175,7 @@ msgstr ""
 #. module: base_sparse_field
 #: model:ir.module.module,shortdesc:base.module_base_sparse_field
 msgid "Sparse Fields"
-msgstr ""
+msgstr "Câmpuri rare"
 
 #. module: base_sparse_field
 #: model:ir.model,name:base_sparse_field.model_sparse_fields_test

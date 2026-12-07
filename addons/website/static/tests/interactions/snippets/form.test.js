@@ -6,6 +6,7 @@ import {
     clear,
     click,
     fill,
+    queryAll,
     queryOne,
     select,
     setInputFiles,
@@ -236,7 +237,7 @@ const formWithRestrictedFileTypesTemplate = /* html */ `
     </div>
 `;
 
-function createFileUploadForm(maxFiles = 1) {
+function createFileUploadForm(maxFiles = 1, fieldType = "binary") {
     return `
         <div id="wrapwrap">
             <section class="s_website_form" data-vcss="001" data-snippet="s_website_form" data-name="Form">
@@ -248,7 +249,7 @@ function createFileUploadForm(maxFiles = 1) {
                         <div class="s_website_form_rows row s_col_no_bgcolor">
                             <div data-name="Field" class="s_website_form_field mb-3 col-12
                                 s_website_form_custom s_website_form_required pb0 o_colored_level"
-                                data-type="binary">
+                                data-type="${fieldType}">
                                 <div class="row s_col_no_resize s_col_no_bgcolor">
                                     <label class="col-sm-auto s_website_form_label" style="width: 200px" for="o3xe8o85w0ct">
                                         <span class="s_website_form_label_content">File Upload</span>
@@ -454,6 +455,21 @@ test("max file upload limit > 1", async () => {
     await setInputFiles([file]);
     await animationFrame();
     expect(".o_add_files_button").toHaveValue("Add Files");
+});
+
+test("delete a file from an attachments field", async () => {
+    await startInteractions(createFileUploadForm(10, "one2many"));
+    const files = ["a.pdf", "b.pdf"].map(
+        (name) => new File(["fake_file"], name, { type: "application/pdf" })
+    );
+    await contains(".s_website_form input[type='file']").click();
+    await setInputFiles(files);
+    await animationFrame();
+    expect(".o_file_block").toHaveCount(2);
+    await click(".o_file_block:first-child .o_file_delete");
+    await animationFrame();
+    expect(".o_file_block").toHaveCount(1);
+    expect(".o_file_block .o_file_name").toHaveText("b.pdf");
 });
 
 test("(mail) form checks conditions", async () => {
@@ -1054,4 +1070,40 @@ test("add aria-invalid to invalid checkbox fields", async () => {
     await click("a.s_website_form_send");
     expect(checkboxEl.getAttribute("aria-invalid")).toBeEmpty();
     expect(checkboxEl.getAttribute("aria-errormessage")).toBeEmpty();
+});
+
+test("required checkbox group has one error message for the group", async () => {
+    await startInteractions(/* html */ `
+        <section class="s_website_form">
+            <form data-model_name="mail.mail">
+                <div data-name="Field" class="s_website_form_field s_website_form_custom s_website_form_required" data-type="many2many">
+                    <div class="row s_website_form_multiple" data-name="Workshops" data-display="horizontal">
+                        <div class="checkbox">
+                            <div class="form-check">
+                                <input type="checkbox" class="s_website_form_input form-check-input" id="o_workshop_1" name="Workshops" value="Orchard tour" required="">
+                                <label class="form-check-label s_website_form_check_label" for="o_workshop_1">Orchard tour</label>
+                            </div>
+                        </div>
+                        <div class="checkbox">
+                            <div class="form-check">
+                                <input type="checkbox" class="s_website_form_input form-check-input" id="o_workshop_2" name="Workshops" value="Grafting workshop" required="">
+                                <label class="form-check-label s_website_form_check_label" for="o_workshop_2">Grafting workshop</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="s_website_form_submit">
+                    <span id="s_website_form_result"></span>
+                    <a href="#" role="button" class="btn btn-primary s_website_form_send">Submit</a>
+                </div>
+            </form>
+        </section>
+    `);
+
+    await click("a.s_website_form_send");
+    for (const checkboxEl of queryAll("input[type='checkbox']")) {
+        expect(checkboxEl.getAttribute("aria-invalid")).toBe("true");
+        const errorMessageEl = queryOne(`#${checkboxEl.getAttribute("aria-errormessage")}`);
+        expect(errorMessageEl).toHaveText("Please select at least one option.");
+    }
 });

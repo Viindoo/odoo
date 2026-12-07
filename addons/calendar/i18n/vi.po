@@ -53,7 +53,7 @@ msgid ""
 "%(date_start)s at %(time_start)s To\n"
 " %(date_end)s at %(time_end)s (%(timezone)s)"
 msgstr ""
-"%(date_start)s lúc %(time_start)s Tới\n"
+"%(date_start)s lúc %(time_start)s đến\n"
 " %(date_end)s lúc %(time_end)s (%(timezone)s)"
 
 #. module: calendar
@@ -72,7 +72,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/calendar/models/calendar_event.py:0
 msgid "%(day)s at (%(start)s To %(end)s) (%(timezone)s)"
-msgstr "%(day)s lúc (%(start)s Tới %(end)s) (%(timezone)s)"
+msgstr "%(day)s lúc (%(start)s đến %(end)s) (%(timezone)s)"
 
 #. module: calendar
 #. odoo-python
@@ -1790,7 +1790,7 @@ msgstr "Bộ lọc lịch"
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.invitation_page_anonymous
 msgid "Calendar Invitation"
-msgstr "Lịch Lời mời"
+msgstr "Lời mời tham dự"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_mail_activity__calendar_event_id
@@ -2326,7 +2326,7 @@ msgstr "Mỗi %(interval)s ngày"
 #. odoo-python
 #: code:addons/calendar/models/calendar_recurrence.py:0
 msgid "Every %(interval)s Days for %(count)s events"
-msgstr "Mỗi %(interval)s ngày cho %(count)s sự kiện"
+msgstr "Mỗi %(interval)s ngày, tổng cộng %(count)s sự kiện"
 
 #. module: calendar
 #. odoo-python
@@ -2338,19 +2338,19 @@ msgstr "Mỗi %(interval)s ngày cho đến %(until)s"
 #. odoo-python
 #: code:addons/calendar/models/calendar_recurrence.py:0
 msgid "Every %(interval)s Months day %(day)s"
-msgstr "Mỗi %(interval)s tháng %(day)s ngày"
+msgstr "Mỗi %(interval)s tháng vào ngày %(day)s"
 
 #. module: calendar
 #. odoo-python
 #: code:addons/calendar/models/calendar_recurrence.py:0
 msgid "Every %(interval)s Months day %(day)s for %(count)s events"
-msgstr "Mỗi %(interval)s tháng %(day)s ngày cho %(count)s sự kiện"
+msgstr "Mỗi %(interval)s tháng vào ngày %(day)s, tổng cộng %(count)s sự kiện"
 
 #. module: calendar
 #. odoo-python
 #: code:addons/calendar/models/calendar_recurrence.py:0
 msgid "Every %(interval)s Months day %(day)s until %(until)s"
-msgstr "Mỗi %(interval)s tháng %(day)s ngày cho đến %(until)s"
+msgstr "Mỗi %(interval)s tháng vào ngày %(day)s, cho đến %(until)s"
 
 #. module: calendar
 #. odoo-python
@@ -2365,7 +2365,8 @@ msgid ""
 "Every %(interval)s Months on the %(position)s %(weekday)s for %(count)s "
 "events"
 msgstr ""
-"Mỗi %(interval)s tháng vào %(position)s %(weekday)s cho %(count)s sự kiện"
+"Mỗi %(interval)s tháng vào %(position)s %(weekday)s, tổng cộng %(count)s sự "
+"kiện"
 
 #. module: calendar
 #. odoo-python
@@ -2384,7 +2385,7 @@ msgstr "Mỗi %(interval)s tuần vào %(days)s"
 #. odoo-python
 #: code:addons/calendar/models/calendar_recurrence.py:0
 msgid "Every %(interval)s Weeks on %(days)s for %(count)s events"
-msgstr "Mỗi %(interval)s tuần vào %(days)s cho %(count)s sự kiện"
+msgstr "Mỗi %(interval)s tuần vào %(days)s, tổng cộng %(count)s sự kiện"
 
 #. module: calendar
 #. odoo-python
@@ -2402,7 +2403,7 @@ msgstr "Mỗi %(interval)s năm"
 #. odoo-python
 #: code:addons/calendar/models/calendar_recurrence.py:0
 msgid "Every %(interval)s Years for %(count)s events"
-msgstr "Mỗi %(interval)s năm cho %(count)s sự kiện"
+msgstr "Mỗi %(interval)s năm, tổng cộng %(count)s sự kiện"
 
 #. module: calendar
 #. odoo-python
@@ -2636,12 +2637,12 @@ msgstr "Email mời gửi tới những người tham dự mới"
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.invitation_page_anonymous
 msgid "Invitation for"
-msgstr "Mời tham dự"
+msgstr "Lời mời dành cho"
 
 #. module: calendar
 #: model:mail.template,subject:calendar.calendar_template_meeting_invitation
 msgid "Invitation to {{ object.event_id.name }}"
-msgstr "Lời mời gửi tới {{ object.event_id.name }}"
+msgstr "Lời mời tham dự {{ object.event_id.name }}"
 
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.view_calendar_event_form
@@ -3237,6 +3238,12 @@ msgid "Phone"
 msgstr "Điện thoại"
 
 #. module: calendar
+#. odoo-python
+#: code:addons/calendar/wizard/mail_activity_schedule.py:0
+msgid "Pick a date and time"
+msgstr "Chọn ngày và giờ"
+
+#. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_calendar_calendar__is_primary
 #: model:ir.model.fields,field_description:calendar.field_calendar_user__is_primary
 msgid "Primary"
@@ -3702,7 +3709,7 @@ msgstr "Mẫu được dùng để tạo nội dung thư nhắc nhở."
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.invitation_page_anonymous
 msgid "Tentative"
-msgstr "Thăm dò"
+msgstr "Chưa chắc chắn"
 
 #. module: calendar
 #: model:ir.model.fields,field_description:calendar.field_calendar_event__tentative_count
@@ -4094,7 +4101,7 @@ msgstr "Có"
 #. module: calendar
 #: model_terms:ir.ui.view,arch_db:calendar.invitation_page_anonymous
 msgid "Yes I'm going."
-msgstr "Có, tôi sẽ tham gia."
+msgstr "Có, tôi sẽ tham dự."
 
 #. module: calendar
 #. odoo-javascript

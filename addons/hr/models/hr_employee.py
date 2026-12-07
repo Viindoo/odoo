@@ -2324,7 +2324,7 @@ class HrEmployee(models.Model):
         if version_vals:
             version_vals['last_modified_date'] = fields.Datetime.now()
             version_vals['last_modified_uid'] = self.env.uid
-            self.version_id.write(version_vals)
+            self.version_id.with_context(skip_employee_tracking=True).write(version_vals)
 
             for employee in self:
                 multi_update_version_ids = self.env.context.get('multi_update_version_ids')
@@ -2334,15 +2334,7 @@ class HrEmployee(models.Model):
                 else:
                     first_version_sudo = employee.version_id.sudo()
                     last_version_sudo = first_version_sudo
-                start = format_date_abbr(self.env, first_version_sudo.date_start) if first_version_sudo.date_start else False
-                end = format_date_abbr(self.env, last_version_sudo.date_end) if last_version_sudo.date_end else False
-                if start and end:
-                    msg = self.env._("As of %(start)s to %(end)s") % {'start': start, 'end': end}
-                elif start:
-                    msg = self.env._("As of %s") % (start)
-                else:
-                    msg = self.env._("As of")
-                employee._track_set_log_message(Markup("<b>%s</b>") % msg)
+                employee._track_set_version_log_message(first_version_sudo, last_version_sudo)
         if vals.get('department_id') or vals.get('user_id'):
             department_id = vals['department_id'] if vals.get('department_id') else self[:1].department_id.id
             # When added to a department or changing user, subscribe to the channels auto-subscribed by department
@@ -2356,6 +2348,20 @@ class HrEmployee(models.Model):
                     resources |= employee.resource_id
             resources.write({'calendar_id': vals.get('resource_calendar_id')})
         return res
+
+    def _track_set_version_log_message(self, first_version, last_version=None):
+        """ Prefix the next tracking message of the employees with the period of the
+        versions it applies to, from the start of `first_version` to the end of `last_version`. """
+        last_version = last_version or first_version
+        start = format_date_abbr(self.env, first_version.date_start) if first_version.date_start else False
+        end = format_date_abbr(self.env, last_version.date_end) if last_version.date_end else False
+        if start and end:
+            msg = self.env._("As of %(start)s to %(end)s") % {'start': start, 'end': end}
+        elif start:
+            msg = self.env._("As of %s") % (start)
+        else:
+            msg = self.env._("As of")
+        self._track_set_log_message(Markup("<b>%s</b>") % msg)
 
     def unlink(self):
         """Delete the employees, their versions and their ``resource.resource``.
@@ -2901,12 +2907,12 @@ class HrEmployee(models.Model):
         """
         self.ensure_one()
         valid_versions = self.sudo()._get_versions_with_contract_overlap_with_period(date_from.date(), date_to.date())
-        employee_tz = ZoneInfo(self.tz) if self.tz else None
+        employee_tz = ZoneInfo(self._get_tz(date_from))
         if not valid_versions:
             calendar = self.resource_calendar_id
             return calendar.get_work_duration_data(
-                date_from,
-                date_to,
+                date_from.astimezone(employee_tz),
+                date_to.astimezone(employee_tz),
                 domain=[('company_id', 'in', [False, self.company_id.id]), ('count_as', '=', 'absence')])
         duration_data = {'days': 0, 'hours': 0}
         for version in valid_versions:
@@ -2915,8 +2921,8 @@ class HrEmployee(models.Model):
             calendar = version.resource_calendar_id
             version_duration_data = calendar\
                 .get_work_duration_data(
-                    max(date_from, version_start),
-                    min(date_to, version_end),
+                    max(date_from, version_start).astimezone(employee_tz),
+                    min(date_to, version_end).astimezone(employee_tz),
                     domain=[('company_id', 'in', [False, version.company_id.id]), ('count_as', '=', 'absence')])
             duration_data['days'] += version_duration_data['days']
             duration_data['hours'] += version_duration_data['hours']

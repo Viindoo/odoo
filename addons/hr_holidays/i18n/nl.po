@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 17:38+0000\n"
-"PO-Revision-Date: 2026-11-10 15:31+0000\n"
+"POT-Creation-Date: 2026-11-27 18:23+0000\n"
+"PO-Revision-Date: 2026-12-04 20:02+0000\n"
 "Last-Translator: Bren Driesen <brdri@odoo.com>\n"
 "Language-Team: Dutch <https://translate.odoo.com/projects/odoo-20/"
 "hr_holidays/nl/>\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_holidays
 #. odoo-python
@@ -75,34 +75,8 @@ msgid ""
 "\n"
 "A synchronization with an internal agenda (Meetings of the CRM module) is "
 "also possible in order to automatically create a meeting when a time off "
-"request is accepted by setting up a type of meeting in time off Type.\n"
+"request is accepted by setting up a type of meeting in the time type.\n"
 msgstr ""
-"\n"
-"Verlofaanvragen en -toewijzingen beheren\n"
-"========================================\n"
-"\n"
-"Deze applicatie beheert de verlofschema's van je bedrijf. Werknemers kunnen "
-"verlof aanvragen. Vervolgens kunnen managers verlofaanvragen controleren en "
-"ze goedkeuren of afwijzen. Op deze manier behoud je het overzicht over de "
-"algemene verlofplanning van je bedrijf of afdeling.\n"
-"\n"
-"Je kunt verschillende soorten aanvragen configureren (ziekte, betaalde "
-"dagen, ...) en je kunt snel verlof toewijzen aan een werknemer of afdeling "
-"door verloftoewijzingen. Een werknemer kan ook meer verlofdagen aanvragen "
-"door een nieuwe verloftoewijzing te maken. Dat verhoogt dan het aantal "
-"beschikbare dagen voor dat type verlof (als het verzoek is goedgekeurd "
-"natuurlijk).\n"
-"\n"
-"Je kunt verlof op verschillende manieren tracken met deze rapporten:\n"
-"\n"
-"* Verlofsamenvatting\n"
-"* Verlof per afdeling\n"
-"* Verlofanalyse\n"
-"\n"
-"Synchronisatie met een interne agenda (Afspraken in de CRM-module) is ook "
-"mogelijk. Dan wordt automatisch een afspraak aangemaakt wanneer een "
-"verlofaanvraag is goedgekeurd. Daarvoor kun je een afspraaktype instellen "
-"als 'verlof'.\n"
 
 #. module: hr_holidays
 #. odoo-python
@@ -290,6 +264,12 @@ msgstr "%(start_date)s → %(end_date)s (%(duration)s)"
 
 #. module: hr_holidays
 #. odoo-python
+#: code:addons/hr_holidays/wizard/hr_leave_generate_multi_wizard.py:0
+msgid "%(success_count)s time off request(s) created successfully."
+msgstr "%(success_count)s verlofaanvraag/-aanvragen succesvol aangemaakt."
+
+#. module: hr_holidays
+#. odoo-python
 #: code:addons/hr_holidays/models/hr_leave_display_name_mixin.py:0
 msgid "%(work_entry_type)s %(duration)s"
 msgstr "%(work_entry_type)s %(duration)s"
@@ -456,6 +436,8 @@ msgid ""
 "<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"to\" title=\"To\" "
 "invisible=\"accrual_plan_id or state != 'confirm'\"/>"
 msgstr ""
+"<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"tot\" title=\"Tot\" "
+"invisible=\"accrual_plan_id or state != 'confirm'\"/>"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_allocation_generate_multi_wizard_view_form
@@ -463,6 +445,8 @@ msgid ""
 "<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"to\" title=\"To\" "
 "invisible=\"accrual_plan_id\"/>"
 msgstr ""
+"<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"tot\" title=\"Tot\" "
+"invisible=\"accrual_plan_id\"/>"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_allocation_view_form_manager
@@ -470,6 +454,8 @@ msgid ""
 "<i class=\"oi oi-fw mx-2\" data-icon=\"east\" aria-label=\"to\" title=\"To\" "
 "invisible=\"accrual_plan_id\"/>"
 msgstr ""
+"<i class=\"oi oi-fw mx-2\" data-icon=\"east\" aria-label=\"tot\" "
+"title=\"Tot\" invisible=\"accrual_plan_id\"/>"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
@@ -477,6 +463,8 @@ msgid ""
 "<i class=\"oi oi-lg align-self-center\" data-icon=\"label\" title=\"Time "
 "Type\" name=\"work_entry_type_id\"/>"
 msgstr ""
+"<i class=\"oi oi-lg align-self-center\" data-icon=\"label\" "
+"title=\"Tijdtype\" name=\"work_entry_type_id\"/>"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
@@ -543,14 +531,17 @@ msgstr ""
 "title=\"Werknemers\" name=\"employee_id\"/>"
 
 #. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid ""
+"<i class=\"oi\" data-icon=\"arrow_forward\" aria-label=\"to\" title=\"To\"/>"
+msgstr ""
+"<i class=\"oi\" data-icon=\"arrow_forward\" aria-label=\"tot\" "
+"title=\"Tot\"/>"
+
+#. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_kanban
 msgid "<i class=\"oi\" data-icon=\"attach_file\" title=\"Attachments\"/>"
 msgstr "<i class=\"oi\" data-icon=\"attach_file\" title=\"Bijlagen\"/>"
-
-#. module: hr_holidays
-#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
-msgid "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
-msgstr "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"Tot\"/>"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_activity
@@ -1720,8 +1711,8 @@ msgstr "Kom later terug om een overzicht van alle verlofaanvragen te zien"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_time_rule_view_form_inherit_hr_holidays
-msgid "Choose a Time Off Type"
-msgstr "Kies een verloftype"
+msgid "Choose a Time Type"
+msgstr "Kies een tijdtype"
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave_accrual_level__maximum_leave
@@ -2193,6 +2184,7 @@ msgstr "Negeren"
 #: model:ir.model.fields,field_description:hr_holidays.field_load_public_holiday_wizard_line__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_activity_type__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_message_subtype__display_name
+#: model:ir.model.fields,field_description:hr_holidays.field_publisher_warranty_contract__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_report_hr_holidays_report_holidayssummary__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_res_company__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_res_groups__display_name
@@ -2322,6 +2314,7 @@ msgstr "Komt in aanmerking voor opbouwpercentage"
 #: model:res.groups,name:hr_holidays.group_hr_holidays_employee
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_employee_report_filter
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_search
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_dashboard_manager_new_time_off
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_manager
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter_report
@@ -2403,8 +2396,8 @@ msgstr "Exclusief geweigerd"
 #. module: hr_holidays
 #. odoo-javascript
 #: code:addons/hr_holidays/static/src/views/hr_leave_export.js:0
-msgid "External ID (update only)"
-msgstr "Externe ID (alleen bijwerken)"
+msgid "External ID"
+msgstr "Externe ID"
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_work_entry_type__employee_requests
@@ -2548,7 +2541,7 @@ msgstr "Tijd geven"
 #. odoo-javascript
 #: code:addons/hr_holidays/static/src/views/view_dialog/allocation_form_view_dialog.xml:0
 msgid "Grant"
-msgstr ""
+msgstr "Toekennen"
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__group_days_leave
@@ -2717,6 +2710,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_holidays.field_load_public_holiday_wizard_line__id
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_activity_type__id
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_message_subtype__id
+#: model:ir.model.fields,field_description:hr_holidays.field_publisher_warranty_contract__id
 #: model:ir.model.fields,field_description:hr_holidays.field_report_hr_holidays_report_holidayssummary__id
 #: model:ir.model.fields,field_description:hr_holidays.field_res_company__id
 #: model:ir.model.fields,field_description:hr_holidays.field_res_groups__id
@@ -3810,6 +3804,11 @@ msgstr ""
 "van verlof"
 
 #. module: hr_holidays
+#: model:ir.model,name:hr_holidays.model_publisher_warranty_contract
+msgid "Publisher Warranty Contract"
+msgstr ""
+
+#. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__rating_ids
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__rating_ids
 msgid "Ratings"
@@ -4750,6 +4749,12 @@ msgstr "Verlof dashboard"
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__private_name
 msgid "Time Off Description"
 msgstr "Verlofomschrijving"
+
+#. module: hr_holidays
+#. odoo-python
+#: code:addons/hr_holidays/wizard/hr_leave_generate_multi_wizard.py:0
+msgid "Time Off Generated"
+msgstr "Verlof gegenereerd"
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__leave_notif_subtype_id
@@ -5758,12 +5763,9 @@ msgstr "Je kunt de geldigheidsduur van een opbouw niet op 0 zetten."
 #: code:addons/hr_holidays/models/hr_work_entry_type.py:0
 msgid ""
 "You cannot modify the 'Duration Count' setting because one or more leaves "
-"have already been taken for this time off type. Changing it now would affect "
+"have already been taken for this time type. Changing it now would affect "
 "existing employee balances."
 msgstr ""
-"Je kunt de instelling 'Duur tellen' niet wijzigen omdat er al een of meer "
-"verloven zijn opgenomen voor dit verloftype. Als je dit nu wijzigt, heeft "
-"dit gevolgen voor de bestaande verlofsaldo's van werknemers."
 
 #. module: hr_holidays
 #. odoo-python
@@ -6179,6 +6181,78 @@ msgstr "bevestigen"
 #: code:addons/hr_holidays/static/src/components/accrual_level/accrual_levels.js:0
 msgid "year(s)"
 msgstr "jaar"
+
+#~ msgid "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
+#~ msgstr ""
+#~ "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"Tot\"/>"
+
+#~ msgid "External ID (update only)"
+#~ msgstr "Externe ID (alleen bijwerken)"
+
+#~ msgid ""
+#~ "\n"
+#~ "Manage time off requests and allocations\n"
+#~ "========================================\n"
+#~ "\n"
+#~ "This application controls the time off schedule of your company. It "
+#~ "allows employees to request time off. Then, managers can review requests "
+#~ "for time off and approve or reject them. This way you can control the "
+#~ "overall time off planning for the company or department.\n"
+#~ "\n"
+#~ "You can configure several kinds of time off (sickness, paid days, ...) "
+#~ "and allocate time off to an employee or department quickly using time off "
+#~ "allocation. An employee can also make a request for more days off by "
+#~ "making a new time off allocation. It will increase the total of available "
+#~ "days for that time type (if the request is accepted).\n"
+#~ "\n"
+#~ "You can keep track of time off in different ways by following reports:\n"
+#~ "\n"
+#~ "* Time Off Summary\n"
+#~ "* Time Off by Department\n"
+#~ "* Time Off Analysis\n"
+#~ "\n"
+#~ "A synchronization with an internal agenda (Meetings of the CRM module) is "
+#~ "also possible in order to automatically create a meeting when a time off "
+#~ "request is accepted by setting up a type of meeting in time off Type.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Verlofaanvragen en -toewijzingen beheren\n"
+#~ "========================================\n"
+#~ "\n"
+#~ "Deze applicatie beheert de verlofschema's van je bedrijf. Werknemers "
+#~ "kunnen verlof aanvragen. Vervolgens kunnen managers verlofaanvragen "
+#~ "controleren en ze goedkeuren of afwijzen. Op deze manier behoud je het "
+#~ "overzicht over de algemene verlofplanning van je bedrijf of afdeling.\n"
+#~ "\n"
+#~ "Je kunt verschillende soorten aanvragen configureren (ziekte, betaalde "
+#~ "dagen, ...) en je kunt snel verlof toewijzen aan een werknemer of "
+#~ "afdeling door verloftoewijzingen. Een werknemer kan ook meer verlofdagen "
+#~ "aanvragen door een nieuwe verloftoewijzing te maken. Dat verhoogt dan het "
+#~ "aantal beschikbare dagen voor dat type verlof (als het verzoek is "
+#~ "goedgekeurd natuurlijk).\n"
+#~ "\n"
+#~ "Je kunt verlof op verschillende manieren tracken met deze rapporten:\n"
+#~ "\n"
+#~ "* Verlofsamenvatting\n"
+#~ "* Verlof per afdeling\n"
+#~ "* Verlofanalyse\n"
+#~ "\n"
+#~ "Synchronisatie met een interne agenda (Afspraken in de CRM-module) is ook "
+#~ "mogelijk. Dan wordt automatisch een afspraak aangemaakt wanneer een "
+#~ "verlofaanvraag is goedgekeurd. Daarvoor kun je een afspraaktype instellen "
+#~ "als 'verlof'.\n"
+
+#~ msgid "Choose a Time Off Type"
+#~ msgstr "Kies een verloftype"
+
+#~ msgid ""
+#~ "You cannot modify the 'Duration Count' setting because one or more leaves "
+#~ "have already been taken for this time off type. Changing it now would "
+#~ "affect existing employee balances."
+#~ msgstr ""
+#~ "Je kunt de instelling 'Duur tellen' niet wijzigen omdat er al een of meer "
+#~ "verloven zijn opgenomen voor dit verloftype. Als je dit nu wijzigt, heeft "
+#~ "dit gevolgen voor de bestaande verlofsaldo's van werknemers."
 
 #~ msgid ""
 #~ "<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"Arrow icon\" "

@@ -932,7 +932,7 @@ msgid ""
 "<span class=\"d-none d-md-inline\">Sales Order #</span>\n"
 "                            <span class=\"d-block d-md-none\">Ref.</span>"
 msgstr ""
-"<span class=\"d-none d-md-inline\">Đơn bán #</span>\n"
+"<span class=\"d-none d-md-inline\">Đơn hàng #</span>\n"
 "                            <span class=\"d-block d-md-none\">Mã</span>"
 
 #. module: sale
@@ -1141,7 +1141,7 @@ msgstr "<strong>Báo giá này đã bị hủy.</strong>"
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.report_saleorder_document
 msgid "<strong>Your Reference</strong>"
-msgstr "<strong>Mã số của bạn</strong>"
+msgstr "<strong>Mã tham chiếu của bạn</strong>"
 
 #. module: sale
 #: model:ir.model.constraint,message:sale.constraint_sale_order_date_order_conditional_required
@@ -5421,7 +5421,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/sale/controllers/portal.py:0
 msgid "The access token is invalid."
-msgstr "Token truy cập không hợp lệ."
+msgstr "Mã truy cập không hợp lệ."
 
 #. module: sale
 #. odoo-python
@@ -5580,7 +5580,7 @@ msgstr "Hiện không có báo giá nào cho tài khoản của bạn."
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.portal_my_orders
 msgid "There are currently no sales orders for your account."
-msgstr "Hiện không có đơn bán nào cho tài khoản của bạn."
+msgstr "Hiện không có đơn hàng nào cho tài khoản của bạn."
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.view_sale_advance_payment_inv
@@ -6222,7 +6222,7 @@ msgstr "Đơn hàng của bạn đã được ký."
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.sale_order_portal_template
 msgid "Your order is not in a state to be rejected."
-msgstr "Đơn hàng không ở trạng thái để bị từ chối."
+msgstr "Không thể từ chối đơn hàng ở trạng thái hiện tại."
 
 #. module: sale
 #: model_terms:ir.ui.view,arch_db:sale.payment_form_hide_tokens_heading
@@ -6357,3 +6357,8 @@ msgstr ""
 "{{ object.company_id.name }} {{ object.state in ('draft', 'sent') and 'Báo "
 "giá' or 'Đơn hàng' }} {{ object.name or 'không có' }} {{ "
 "object.client_order_ref and ('(' + object.client_order_ref + ')') or '' }}"
+
+#. module: sale
+#: model:ir.model,website_form_label:sale.model_res_partner
+msgid "Create a Customer"
+msgstr "Tạo khách hàng"

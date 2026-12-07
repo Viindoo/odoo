@@ -458,7 +458,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/mail/static/src/js/rotting_mixin/rotting_widget.js:0
 msgid "%(numberOfDays)sd"
-msgstr ""
+msgstr "%(numberOfDays)s ngày"
 
 #. module: mail
 #. odoo-python
@@ -507,7 +507,7 @@ msgstr "%(user)s đã mời bạn vào kênh này"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/web/discuss_core_web_service.js:0
 msgid "%(user)s just connected for the first time. Wish them luck!"
-msgstr "%(user)s vừa mới kết nối lần đầu. Chúc họ may mắn!"
+msgstr "%(user)s vừa kết nối lần đầu tiên. Chúc họ may mắn!"
 
 #. module: mail
 #. odoo-python
@@ -1220,8 +1220,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail/models/mail_alias_domain.py:0
 msgid "A personal mail server is using that address, you can not use it."
-msgstr ""
-"Một máy chủ email cá nhân đang sử dụng địa chỉ đó, bạn không thể sử dụng nó."
+msgstr "Một máy chủ thư cá nhân đang dùng địa chỉ này, bạn không thể sử dụng."
 
 #. module: mail
 #. odoo-python
@@ -1707,7 +1706,7 @@ msgstr "Thêm mô tả"
 #. odoo-python
 #: code:addons/mail/models/mail_thread.py:0
 msgid "Add a new %(document)s or send an email to %(email_link)s"
-msgstr "Bấm để thêm mới  %(document)s hoặc gửi email tới: %(email_link)s"
+msgstr "Thêm %(document)s mới hoặc gửi email tới %(email_link)s"
 
 #. module: mail
 #: model_terms:ir.actions.act_window,help:mail.mail_blacklist_action
@@ -2302,6 +2301,8 @@ msgstr "Phân công"
 
 #. module: mail
 #. odoo-javascript
+#. odoo-python
+#: code:addons/mail/models/mail_poll.py:0
 #: code:addons/mail/static/src/core/common/create_poll_dialog.xml:0
 msgid "At least two options are required"
 msgstr "Cần ít nhất hai lựa chọn"
@@ -2870,7 +2871,7 @@ msgstr "Bận"
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__res_users__notification_type__email
 msgid "By Emails"
-msgstr "Bằng email"
+msgstr "Qua email"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.email_template_form
@@ -3159,8 +3160,8 @@ msgid ""
 "Cannot create %(channels)s: initial message should belong to parent channel "
 "or one of its sub-channels."
 msgstr ""
-"Không thể tạo %(channels)s: tin nhắn ban đầu phải thuộc kênh chính hoặc một "
-"trong các kênh phụ của kênh đó."
+"Không thể tạo %(channels)s: tin nhắn đầu tiên phải thuộc kênh cha hoặc một "
+"trong các kênh con của nó."
 
 #. module: mail
 #. odoo-python
@@ -4057,8 +4058,7 @@ msgid ""
 "Could not contact the mail server, please check your outgoing email server "
 "configuration."
 msgstr ""
-"Không thể kết nối với máy chủ email, vui lòng kiểm tra cấu hình máy chủ gửi "
-"thư."
+"Không thể liên hệ máy chủ thư, vui lòng kiểm tra cấu hình máy chủ gửi email."
 
 #. module: mail
 #. odoo-javascript
@@ -4371,7 +4371,8 @@ msgstr "Khách hàng là bắt buộc đối với thông báo hộp thư đến
 #. module: mail
 #: model:ir.model.constraint,message:mail.constraint_mail_notification_notification_partner_or_email_required
 msgid "Customer or email is required for inbox / email notification"
-msgstr "Khách hàng hoặc email là bắt buộc đối với thông báo hộp thư đến/email"
+msgstr ""
+"Khách hàng hoặc email là bắt buộc đối với thông báo hộp thư đến / email"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
@@ -4477,18 +4478,18 @@ msgstr "Tắt âm thanh"
 #: model_terms:ir.ui.view,arch_db:mail.message_activity_assigned
 #: model_terms:ir.ui.view,arch_db:mail.message_user_assigned
 msgid "Dear"
-msgstr "Thân gửi"
+msgstr "Xin chào"
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_alias.py:0
 msgid "Dear Sender"
-msgstr "Xin chào Người gửi"
+msgstr "Xin chào"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.message_notification_limit_email
 msgid "Dear Sender,"
-msgstr "Xin chào Người gửi,"
+msgstr "Xin chào,"
 
 #. module: mail
 #. odoo-python
@@ -6958,7 +6959,9 @@ msgstr ""
 msgid ""
 "If you don't recognize it, you should change your password immediately via "
 "this link:<br/>"
-msgstr "Nếu không nhận ra, bạn nên đổi mật khẩu ngay qua link này:<br/>"
+msgstr ""
+"Nếu bạn không nhận ra hoạt động này, hãy đổi mật khẩu ngay qua liên kết "
+"sau:<br/>"
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_res_config_settings__alias_domain_id
@@ -7490,7 +7493,7 @@ msgstr "Được mời bởi"
 #. odoo-python
 #: code:addons/mail/models/discuss/discuss_channel.py:0
 msgid "Inviting by email is not allowed for this channel type (%s)."
-msgstr "Không được phép mời qua email đối với loại kênh này (%s)."
+msgstr "Không cho phép mời qua email đối với loại kênh này (%s)."
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_followers__is_active
@@ -8610,8 +8613,7 @@ msgstr "Thành viên"
 msgid ""
 "Members from which the channel name is computed when the name field is "
 "empty."
-msgstr ""
-"Các thành viên được dùng để xác định tên kênh khi trường tên để trống."
+msgstr "Các thành viên dùng để tạo tên kênh khi trường tên để trống."
 
 #. module: mail
 #. odoo-python
@@ -9521,7 +9523,7 @@ msgstr "Không kỹ thuật"
 #. odoo-python
 #: code:addons/mail/controllers/mail.py:0
 msgid "Non existing record or wrong token."
-msgstr "Bản ghi không tồn tại hoặc token không chính xác."
+msgstr "Bản ghi không tồn tại hoặc mã truy cập không đúng."
 
 #. module: mail
 #. odoo-javascript
@@ -9570,7 +9572,7 @@ msgstr "Chưa được kiểm thử"
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_notification_invite
 msgid "Not interested by this?"
-msgstr "Bạn không có hứng thú?"
+msgstr "Không quan tâm đến nội dung này?"
 
 #. module: mail
 #. odoo-javascript
@@ -9974,8 +9976,11 @@ msgstr "Chỉ quản trị viên mới được phép xuất nội dung thư"
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/mail_message.py:0
-msgid "Only administrators can modify 'model' and 'res_id' fields."
-msgstr "Chỉ quản trị viên mới có thể sửa đổi các trường 'model' và 'res_id'."
+msgid ""
+"Only administrators can modify 'model', 'res_id' and 'message_type' fields."
+msgstr ""
+"Chỉ quản trị viên mới có thể sửa các trường 'model', 'res_id' và "
+"'message_type'."
 
 #. module: mail
 #: model:ir.model.fields,help:mail.field_discuss_channel__is_readonly
@@ -10758,7 +10763,7 @@ msgstr "Vui lòng cho phép truy cập trong cài đặt trình duyệt."
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_bounce_catchall
 msgid "Please contact us instead using"
-msgstr "Vui lòng liên lạc với chúng tôi thay vì sử dụng"
+msgstr "Thay vào đó, vui lòng liên hệ với chúng tôi qua"
 
 #. module: mail
 #. odoo-javascript
@@ -10770,9 +10775,7 @@ msgstr "Vui lòng cung cấp một email hợp lệ"
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "Please set your email before connecting your mail server."
-msgstr ""
-"Vui lòng thiết lập địa chỉ email của bạn trước khi kết nối với máy chủ "
-"email."
+msgstr "Vui lòng đặt email của bạn trước khi kết nối máy chủ thư."
 
 #. module: mail
 #. odoo-javascript
@@ -12337,8 +12340,7 @@ msgstr "Do chính mình chọn"
 #: code:addons/mail/wizard/mail_activity_schedule.py:0
 msgid "Selected user '%(user)s' cannot upload documents on model '%(model)s'"
 msgstr ""
-"Người dùng '%(user)s' đã chọn không thể tải lên tài liệu trên mô hình "
-"'%(model)s'"
+"Người dùng đã chọn '%(user)s' không thể tải tài liệu lên model '%(model)s'"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_discuss_channel__self_member_id
@@ -12648,16 +12650,16 @@ msgid ""
 "Set up your own server for large group calls by routing connections "
 "centrally"
 msgstr ""
-"Thiết lập máy chủ riêng của bạn cho các cuộc gọi nhóm lớn bằng cách định "
-"tuyến kết nối qua trung tâm"
+"Thiết lập máy chủ riêng cho các cuộc gọi nhóm lớn bằng cách định tuyến kết "
+"nối tập trung"
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
 msgid ""
 "Set up your own server for small group calls using peer-to-peer connections"
 msgstr ""
-"Thiết lập máy chủ riêng của bạn cho các cuộc gọi nhóm nhỏ bằng cách sử dụng "
-"kết nối ngang hàng"
+"Thiết lập máy chủ riêng cho các cuộc gọi nhóm nhỏ bằng kết nối ngang hàng "
+"(peer-to-peer)"
 
 #. module: mail
 #: model:ir.actions.act_url,name:mail.action_open_discuss_settings
@@ -12708,6 +12710,12 @@ msgstr "Chia sẻ với tất cả người dùng"
 #: model:ir.model.fields,field_description:mail.field_mail_canned_response__source
 msgid "Shortcut"
 msgstr "Phím tắt"
+
+#. module: mail
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/public_web/messaging_menu_patch.js:0
+msgid "Show %(count)s more"
+msgstr "Hiện thêm %(count)s"
 
 #. module: mail
 #. odoo-javascript
@@ -13505,6 +13513,12 @@ msgstr ""
 "\"%(activity_type_model)s\"."
 
 #. module: mail
+#. odoo-python
+#: code:addons/mail/models/discuss/discuss_channel_member.py:0
+msgid "The call invitation must belong to the member's channel."
+msgstr "Lời mời gọi phải thuộc kênh của thành viên."
+
+#. module: mail
 #: model:ir.model.constraint,message:mail.constraint_discuss_category_name_unique
 msgid "The category name must be unique"
 msgstr "Tên danh mục phải là duy nhất"
@@ -13534,7 +13548,7 @@ msgstr "Thời lượng tin nhắn thoại bị giới hạn ở %s phút."
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.mail_bounce_catchall
 msgid "The email sent to"
-msgstr "Thư  đã được gửi đến"
+msgstr "Email đã gửi tới"
 
 #. module: mail
 #. odoo-python
@@ -13589,7 +13603,7 @@ msgstr "Nội dung cuối cùng nhận được bằng bí danh này đã gây r
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.message_notification_limit_email
 msgid "The message below could not be accepted by the address"
-msgstr "Không thể chấp nhận nội dung dưới đây bằng địa chỉ"
+msgstr "Không thể chấp nhận tin nhắn dưới đây gửi tới địa chỉ"
 
 #. module: mail
 #. odoo-python
@@ -13599,9 +13613,9 @@ msgid ""
 "                 Only %(contact_description)s are allowed to contact it.<br /><br />\n"
 "                 Please make sure you are using the correct address or contact us at %(default_email)s instead."
 msgstr ""
-"Không thể chấp nhận nội dung dưới đây bằng địa chỉ %(alias_display_name)s.\n"
+"Không thể chấp nhận tin nhắn dưới đây gửi tới địa chỉ %(alias_display_name)s.\n"
 "                 Chỉ %(contact_description)s được phép liên hệ với địa chỉ này.<br /><br />\n"
-"                 Hãy đảm bảo rằng bạn đang sử dụng đúng địa chỉ hoặc liên hệ với chúng tôi qua %(default_email)s."
+"                 Vui lòng kiểm tra bạn đang dùng đúng địa chỉ hoặc liên hệ với chúng tôi qua %(default_email)s."
 
 #. module: mail
 #. odoo-python
@@ -13610,7 +13624,7 @@ msgid ""
 "The message below could not be accepted by the address %(alias_display_name)s.\n"
 "Please try again later or contact %(company_name)s instead."
 msgstr ""
-"Không thể chấp nhận nội dung dưới đây bằng địa chỉ %(alias_display_name)s.\n"
+"Không thể chấp nhận tin nhắn dưới đây gửi tới địa chỉ %(alias_display_name)s.\n"
 "Vui lòng thử lại sau hoặc liên hệ %(company_name)s."
 
 #. module: mail
@@ -13743,20 +13757,21 @@ msgstr ""
 msgid ""
 "The server \"%s\" cannot be forced as it belongs to a user and is archived."
 msgstr ""
-"Không thể ép buộc máy chủ \"%s\" vì nó thuộc về một người dùng và đã được "
-"lưu trữ."
+"Không thể bắt buộc dùng máy chủ \"%s\" vì nó thuộc về một người dùng và đã "
+"được lưu trữ."
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/ir_mail_server.py:0
 msgid "The server \"%s\" cannot be forced as it belongs to a user."
-msgstr "Không thể ép buộc máy chủ \"%s\" vì nó thuộc về một người dùng."
+msgstr "Không thể bắt buộc dùng máy chủ \"%s\" vì nó thuộc về một người dùng."
 
 #. module: mail
 #. odoo-python
 #: code:addons/mail/models/ir_mail_server.py:0
 msgid "The server \"%s\" cannot be forced as the owner does not use it anymore."
-msgstr "Không thể ép buộc máy chủ \"%s\" vì chủ sở hữu không còn sử dụng nó nữa."
+msgstr ""
+"Không thể bắt buộc dùng máy chủ \"%s\" vì chủ sở hữu không còn sử dụng nó."
 
 #. module: mail
 #. odoo-python
@@ -13787,7 +13802,7 @@ msgstr "Chỉ có thể có một phiên rtc cho mỗi thành viên kênh"
 #. odoo-python
 #: code:addons/mail/controllers/mail.py:0
 msgid "There is no candidate company that has read access to the record."
-msgstr "Không có công ty ứng viên nào có quyền đọc bản ghi."
+msgstr "Không có công ty nào có quyền đọc bản ghi này."
 
 #. module: mail
 #. odoo-python
@@ -13795,8 +13810,7 @@ msgstr "Không có công ty ứng viên nào có quyền đọc bản ghi."
 msgid ""
 "There was an error when trying to deliver your Email, please check your "
 "configuration."
-msgstr ""
-"Đã xảy ra lỗi khi cố gắng gửi email của bạn, vui lòng kiểm tra lại cấu hình."
+msgstr "Đã xảy ra lỗi khi gửi email của bạn, vui lòng kiểm tra cấu hình."
 
 #. module: mail
 #. odoo-javascript
@@ -13922,7 +13936,7 @@ msgstr "Đây là phần đầu của kênh #%(channelName)s"
 
 #. module: mail
 #. odoo-javascript
-#: code:addons/mail/static/src/core/common/chat_bubble.js:0
+#: code:addons/mail/static/src/core/common/thread_preview.js:0
 #: code:addons/mail/static/src/core/public_web/messaging_menu/messaging_menu_item.js:0
 msgid "This is the start of your conversation"
 msgstr "Đây là phần đầu cuộc trò chuyện của bạn"
@@ -13932,7 +13946,7 @@ msgstr "Đây là phần đầu cuộc trò chuyện của bạn"
 #: code:addons/mail/static/src/core/common/thread.js:0
 msgid "This is the start of your direct chat with %(userName)s"
 msgstr ""
-"Đây là phần đầu của cuộc trò chuyện trực tiếp của bạn với %(userName)s"
+"Đây là phần bắt đầu cuộc trò chuyện trực tiếp của bạn với %(userName)s"
 
 #. module: mail
 #. odoo-python
@@ -14331,6 +14345,12 @@ msgstr "Nội dung bản dịch"
 #: code:addons/mail/static/src/core/common/message.xml:0
 msgid "Translation Failure"
 msgstr "Lỗi dịch"
+
+#. module: mail
+#. odoo-python
+#: code:addons/mail/controllers/google_translate.py:0
+msgid "Translation service unavailable"
+msgstr "Dịch vụ dịch thuật không khả dụng"
 
 #. module: mail
 #: model:ir.model.fields,field_description:mail.field_mail_activity_plan_template__delay_from
@@ -15146,8 +15166,8 @@ msgid ""
 "Using picture-in-picture lets you stay in the call while you do other "
 "things."
 msgstr ""
-"Sử dụng chế độ thu nhỏ giúp bạn vẫn ở trong cuộc gọi trong khi làm các việc "
-"khác."
+"Dùng chế độ hình trong hình (picture-in-picture) giúp bạn ở lại cuộc gọi "
+"trong khi làm việc khác."
 
 #. module: mail
 #: model_terms:ir.ui.view,arch_db:mail.res_config_settings_view_form
@@ -15758,7 +15778,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/mail/models/res_users.py:0
 msgid "You are not allowed to create a personal mail server."
-msgstr "Bạn không được phép tạo máy chủ email cá nhân."
+msgstr "Bạn không được phép tạo máy chủ thư cá nhân."
 
 #. module: mail
 #. odoo-python
@@ -15782,7 +15802,7 @@ msgstr "Bạn không được phép kiểm tra máy chủ thư cá nhân."
 #. odoo-python
 #: code:addons/mail/controllers/attachment.py:0
 msgid "You are not allowed to upload an attachment here."
-msgstr "Bạn không có quyền tải lên file đính kèm ở đây."
+msgstr "Bạn không có quyền tải tệp đính kèm lên đây."
 
 #. module: mail
 #. odoo-javascript
@@ -15910,6 +15930,12 @@ msgstr "Bạn không thể ghim tin nhắn trong kênh chỉ đọc."
 
 #. module: mail
 #. odoo-python
+#: code:addons/mail/models/mail_thread.py:0
+msgid "You cannot post on this record."
+msgstr "Bạn không thể đăng tin trên bản ghi này."
+
+#. module: mail
+#. odoo-python
 #: code:addons/mail/models/ir_actions_server.py:0
 msgid ""
 "You cannot set both an activity type and an activity plan on a server "
@@ -15990,7 +16016,7 @@ msgstr "Bạn đã được phân công cho"
 #. odoo-python
 #: code:addons/mail/models/mail_mail.py:0
 msgid "You may not create a message using another user's mail server."
-msgstr "Bạn không được tạo tin nhắn bằng máy chủ thư của người dùng khác."
+msgstr "Bạn không thể tạo tin nhắn bằng máy chủ thư của người dùng khác."
 
 #. module: mail
 #. odoo-python
@@ -16041,7 +16067,7 @@ msgstr "Bạn đã xem hết rồi!"
 #. odoo-javascript
 #: code:addons/mail/static/src/discuss/core/public/welcome_page.xml:0
 msgid "You've been invited to a chat!"
-msgstr "Bạn đã được mời tới một mục chat!"
+msgstr "Bạn được mời tham gia một cuộc trò chuyện!"
 
 #. module: mail
 #. odoo-javascript
@@ -16159,7 +16185,7 @@ msgstr "Bạn đã được thêm làm người theo dõi %(document_name)s"
 #. odoo-python
 #: code:addons/mail/models/mail_alias.py:0
 msgid "addresses linked to registered partners"
-msgstr "địa chỉ liên kết với các đối tác đã đăng ký"
+msgstr "địa chỉ email của các liên hệ đã đăng ký"
 
 #. module: mail
 #: model:ir.model.fields.selection,name:mail.selection__mail_activity_type__delay_from__current_date

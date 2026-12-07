@@ -33,8 +33,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 17:38+0000\n"
-"PO-Revision-Date: 2026-11-11 07:33+0000\n"
+"POT-Creation-Date: 2026-11-27 18:23+0000\n"
+"PO-Revision-Date: 2026-12-04 02:33+0000\n"
 "Last-Translator: Burkay Yıldızhan <seyil@odoo.com>\n"
 "Language-Team: Turkish <https://translate.odoo.com/projects/odoo-20/"
 "hr_holidays/tr/>\n"
@@ -43,7 +43,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Weblate 2026.8.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: hr_holidays
 #. odoo-python
@@ -95,33 +95,32 @@ msgid ""
 "\n"
 "A synchronization with an internal agenda (Meetings of the CRM module) is "
 "also possible in order to automatically create a meeting when a time off "
-"request is accepted by setting up a type of meeting in time off Type.\n"
+"request is accepted by setting up a type of meeting in the time type.\n"
 msgstr ""
 "\n"
-"İzin taleplerini ve tahsislerini yönetme\n"
+"İzin taleplerini ve tahsislerini yönetin\n"
 "========================================\n"
 "\n"
 "Bu uygulama, şirketinizin izin takvimini yönetir. Çalışanların izin "
-"talebinde bulunmasına olanak tanır. Ardından yöneticiler, izin taleplerini "
-"inceleyerek onaylayabilir veya reddedebilir. Bu sayede şirket veya departman "
-"için genel izin planlamasını kontrol edebilirsiniz.\n"
+"talebinde bulunmasına olanak tanır. Ardından yöneticiler izin taleplerini "
+"inceleyip onaylayabilir veya reddedebilir. Bu sayede şirket veya departman "
+"genelindeki izin planlamasını kontrol edebilirsiniz.\n"
 "\n"
-"Çeşitli izin türlerini (hastalık izni, ücretli izin günleri, ...) "
-"yapılandırabilir ve izin tahsisi özelliğini kullanarak bir çalışana veya "
-"departmana hızlı bir şekilde izin tahsis edebilirsiniz. Bir çalışan, yeni "
-"bir izin tahsisi oluşturarak daha fazla izin günü talep edebilir. Bu, ilgili "
-"izin türü için kullanılabilir gün sayısını artıracaktır (talep kabul "
-"edilirse).\n"
+"Çeşitli izin türlerini (hastalık, ücretli izin vb.) yapılandırabilir ve izin "
+"tahsisini kullanarak bir çalışana veya departmana hızlıca izin tahsis "
+"edebilirsiniz. Bir çalışan, yeni bir izin tahsisi oluşturarak daha fazla "
+"izin günü talebinde de bulunabilir. Bu işlem (talep kabul edilirse) ilgili "
+"izin türü için kullanılabilir toplam gün sayısını artıracaktır.\n"
 "\n"
-"Aşağıdaki raporları takip ederek izin durumunu farklı şekillerde "
-"izleyebilirsiniz:\n"
+"İzinleri aşağıdaki raporlar aracılığıyla farklı şekillerde takip "
+"edebilirsiniz:\n"
 "\n"
 "* İzin Özeti\n"
-"* Departmana Göre İzinler\n"
+"* Departmana Göre İzin\n"
 "* İzin Analizi\n"
 "\n"
-"İzin türü alanında bir toplantı türü ayarlayarak, izin talebi kabul "
-"edildiğinde otomatik olarak bir toplantı oluşturmak amacıyla dahili takvimle "
+"Ayrıca, izin türünde bir toplantı türü ayarlayarak bir izin talebi kabul "
+"edildiğinde otomatik olarak toplantı oluşturulması için dahili bir ajandayla "
 "(CRM modülündeki Toplantılar) senkronizasyon da mümkündür.\n"
 
 #. module: hr_holidays
@@ -308,6 +307,12 @@ msgstr "%(person)s: %(duration)s (%(start)s)"
 #: code:addons/hr_holidays/models/hr_leave.py:0
 msgid "%(start_date)s → %(end_date)s (%(duration)s)"
 msgstr "%(start_date)s → %(end_date)s (%(duration)s)"
+
+#. module: hr_holidays
+#. odoo-python
+#: code:addons/hr_holidays/wizard/hr_leave_generate_multi_wizard.py:0
+msgid "%(success_count)s time off request(s) created successfully."
+msgstr ""
 
 #. module: hr_holidays
 #. odoo-python
@@ -563,14 +568,15 @@ msgstr ""
 "title=\"Employees\" name=\"employee_id\"/>"
 
 #. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid ""
+"<i class=\"oi\" data-icon=\"arrow_forward\" aria-label=\"to\" title=\"To\"/>"
+msgstr ""
+
+#. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_kanban
 msgid "<i class=\"oi\" data-icon=\"attach_file\" title=\"Attachments\"/>"
 msgstr "<i class=\"oi\" data-icon=\"attach_file\" title=\"Attachments\"/>"
-
-#. module: hr_holidays
-#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
-msgid "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
-msgstr "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_activity
@@ -1741,8 +1747,8 @@ msgstr ""
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_time_rule_view_form_inherit_hr_holidays
-msgid "Choose a Time Off Type"
-msgstr "Bir İzin Türü seçin"
+msgid "Choose a Time Type"
+msgstr ""
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave_accrual_level__maximum_leave
@@ -2217,6 +2223,7 @@ msgstr "Sil"
 #: model:ir.model.fields,field_description:hr_holidays.field_load_public_holiday_wizard_line__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_activity_type__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_message_subtype__display_name
+#: model:ir.model.fields,field_description:hr_holidays.field_publisher_warranty_contract__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_report_hr_holidays_report_holidayssummary__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_res_company__display_name
 #: model:ir.model.fields,field_description:hr_holidays.field_res_groups__display_name
@@ -2346,6 +2353,7 @@ msgstr "Tahakkuk Oranı için Uygun"
 #: model:res.groups,name:hr_holidays.group_hr_holidays_employee
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_employee_report_filter
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_search
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_dashboard_manager_new_time_off
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form_manager
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
 #: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter_report
@@ -2427,8 +2435,8 @@ msgstr "Reddedilenleri Hariç Tut"
 #. module: hr_holidays
 #. odoo-javascript
 #: code:addons/hr_holidays/static/src/views/hr_leave_export.js:0
-msgid "External ID (update only)"
-msgstr "Harici Kimlik (yalnızca güncelleme)"
+msgid "External ID"
+msgstr "Harici Kimlik"
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_work_entry_type__employee_requests
@@ -2743,6 +2751,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:hr_holidays.field_load_public_holiday_wizard_line__id
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_activity_type__id
 #: model:ir.model.fields,field_description:hr_holidays.field_mail_message_subtype__id
+#: model:ir.model.fields,field_description:hr_holidays.field_publisher_warranty_contract__id
 #: model:ir.model.fields,field_description:hr_holidays.field_report_hr_holidays_report_holidayssummary__id
 #: model:ir.model.fields,field_description:hr_holidays.field_res_company__id
 #: model:ir.model.fields,field_description:hr_holidays.field_res_groups__id
@@ -3834,6 +3843,11 @@ msgstr ""
 "İzin başvurusu yaparken izin süresine resmi tatiller de dahil edilmelidir."
 
 #. module: hr_holidays
+#: model:ir.model,name:hr_holidays.model_publisher_warranty_contract
+msgid "Publisher Warranty Contract"
+msgstr ""
+
+#. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__rating_ids
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__rating_ids
 msgid "Ratings"
@@ -4385,6 +4399,7 @@ msgid ""
 "The allocation balance can go negative when the deficit exceeds the "
 "available balance."
 msgstr ""
+"Açık, kullanılabilir bakiyeyi aştığında tahsis bakiyesi eksiye düşebilir."
 
 #. module: hr_holidays
 #. odoo-python
@@ -4763,6 +4778,12 @@ msgstr "İzin Panosu"
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__private_name
 msgid "Time Off Description"
 msgstr "İzin Açıklaması"
+
+#. module: hr_holidays
+#. odoo-python
+#: code:addons/hr_holidays/wizard/hr_leave_generate_multi_wizard.py:0
+msgid "Time Off Generated"
+msgstr ""
 
 #. module: hr_holidays
 #: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__leave_notif_subtype_id
@@ -5546,6 +5567,10 @@ msgid ""
 "may be finer than the condition unit (e.g. hour output on a day leave trims "
 "the source to sub-day)."
 msgstr ""
+"Aşılan süreyi saymak için oluşturulacak bir zaman türü tanımlayabilirsiniz. "
+"Bu, bir tahsis gerektiren bir zaman türü olamaz. Çıktı birimi, koşul "
+"biriminden daha hassas olabilir (örneğin, günlük izindeki saatlik çıktı, "
+"kaynağı gün altı birimlere böler)."
 
 #. module: hr_holidays
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_time_rule_view_form_inherit_hr_holidays
@@ -5555,6 +5580,10 @@ msgid ""
 "allocation. The output unit may be finer than the condition unit (e.g. hour "
 "output on a day leave trims the source to sub-day)."
 msgstr ""
+"Koşulu yerine getirmek için eksik olan süreyi saymak üzere oluşturulacak bir "
+"zaman türü tanımlayabilirsiniz. Bu, bir tahsis gerektiren bir zaman türü "
+"olamaz. Çıktı birimi, koşul biriminden daha hassas olabilir (örneğin, günlük "
+"izindeki saatlik çıktı, kaynağı gün altı birimlere böler)."
 
 #. module: hr_holidays
 #: model:ir.model.fields,help:hr_holidays.field_hr_leave_accrual_level__carryover_options
@@ -5759,11 +5788,11 @@ msgstr "Tahakkuk geçerlilik süresini 0 olarak ayarlayamazsınız."
 #: code:addons/hr_holidays/models/hr_work_entry_type.py:0
 msgid ""
 "You cannot modify the 'Duration Count' setting because one or more leaves "
-"have already been taken for this time off type. Changing it now would affect "
+"have already been taken for this time type. Changing it now would affect "
 "existing employee balances."
 msgstr ""
-"'Süre Sayısı' ayarını değiştiremezsiniz, çünkü bu izin türü için bir veya "
-"daha fazla izin zaten kullanılmış. Bunu şimdi değiştirmek mevcut çalışan "
+"Bu izin türü için halihazırda bir veya daha fazla izin kullanıldığından "
+"'Süre Sayımı' ayarını değiştiremezsiniz. Şimdi değiştirmek mevcut çalışan "
 "bakiyelerini etkileyecektir."
 
 #. module: hr_holidays
@@ -6178,6 +6207,77 @@ msgstr "doğrula"
 #: code:addons/hr_holidays/static/src/components/accrual_level/accrual_levels.js:0
 msgid "year(s)"
 msgstr "yıl"
+
+#~ msgid "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
+#~ msgstr "<i class=\"oi\" data-icon=\"east\" aria-label=\"to\" title=\"To\"/>"
+
+#~ msgid "External ID (update only)"
+#~ msgstr "Harici Kimlik (yalnızca güncelleme)"
+
+#~ msgid ""
+#~ "\n"
+#~ "Manage time off requests and allocations\n"
+#~ "========================================\n"
+#~ "\n"
+#~ "This application controls the time off schedule of your company. It "
+#~ "allows employees to request time off. Then, managers can review requests "
+#~ "for time off and approve or reject them. This way you can control the "
+#~ "overall time off planning for the company or department.\n"
+#~ "\n"
+#~ "You can configure several kinds of time off (sickness, paid days, ...) "
+#~ "and allocate time off to an employee or department quickly using time off "
+#~ "allocation. An employee can also make a request for more days off by "
+#~ "making a new time off allocation. It will increase the total of available "
+#~ "days for that time type (if the request is accepted).\n"
+#~ "\n"
+#~ "You can keep track of time off in different ways by following reports:\n"
+#~ "\n"
+#~ "* Time Off Summary\n"
+#~ "* Time Off by Department\n"
+#~ "* Time Off Analysis\n"
+#~ "\n"
+#~ "A synchronization with an internal agenda (Meetings of the CRM module) is "
+#~ "also possible in order to automatically create a meeting when a time off "
+#~ "request is accepted by setting up a type of meeting in time off Type.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "İzin taleplerini ve tahsislerini yönetme\n"
+#~ "========================================\n"
+#~ "\n"
+#~ "Bu uygulama, şirketinizin izin takvimini yönetir. Çalışanların izin "
+#~ "talebinde bulunmasına olanak tanır. Ardından yöneticiler, izin "
+#~ "taleplerini inceleyerek onaylayabilir veya reddedebilir. Bu sayede şirket "
+#~ "veya departman için genel izin planlamasını kontrol edebilirsiniz.\n"
+#~ "\n"
+#~ "Çeşitli izin türlerini (hastalık izni, ücretli izin günleri, ...) "
+#~ "yapılandırabilir ve izin tahsisi özelliğini kullanarak bir çalışana veya "
+#~ "departmana hızlı bir şekilde izin tahsis edebilirsiniz. Bir çalışan, yeni "
+#~ "bir izin tahsisi oluşturarak daha fazla izin günü talep edebilir. Bu, "
+#~ "ilgili izin türü için kullanılabilir gün sayısını artıracaktır (talep "
+#~ "kabul edilirse).\n"
+#~ "\n"
+#~ "Aşağıdaki raporları takip ederek izin durumunu farklı şekillerde "
+#~ "izleyebilirsiniz:\n"
+#~ "\n"
+#~ "* İzin Özeti\n"
+#~ "* Departmana Göre İzinler\n"
+#~ "* İzin Analizi\n"
+#~ "\n"
+#~ "İzin türü alanında bir toplantı türü ayarlayarak, izin talebi kabul "
+#~ "edildiğinde otomatik olarak bir toplantı oluşturmak amacıyla dahili "
+#~ "takvimle (CRM modülündeki Toplantılar) senkronizasyon da mümkündür.\n"
+
+#~ msgid "Choose a Time Off Type"
+#~ msgstr "Bir İzin Türü seçin"
+
+#~ msgid ""
+#~ "You cannot modify the 'Duration Count' setting because one or more leaves "
+#~ "have already been taken for this time off type. Changing it now would "
+#~ "affect existing employee balances."
+#~ msgstr ""
+#~ "'Süre Sayısı' ayarını değiştiremezsiniz, çünkü bu izin türü için bir veya "
+#~ "daha fazla izin zaten kullanılmış. Bunu şimdi değiştirmek mevcut çalışan "
+#~ "bakiyelerini etkileyecektir."
 
 #~ msgid ""
 #~ "<i class=\"oi mx-2\" data-icon=\"east\" aria-label=\"Arrow icon\" "
