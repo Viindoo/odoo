@@ -15,6 +15,9 @@ export class WebsiteLinksTagsWrapper extends Component {
     setup() {
         this.orm = useService("orm");
         this.keepLast = new KeepLast();
+        // Number of user selections made so far; lets a slow "create" reply know whether
+        // the user chose something else in the meantime.
+        this.selectionCount = 0;
         this.state = proxy({
             placeholder: this.props.placeholder,
             choices: [],
@@ -38,10 +41,12 @@ export class WebsiteLinksTagsWrapper extends Component {
     }
 
     onSelect(value) {
+        this.selectionCount++;
         this.state.value = value;
     }
 
     async onCreateOption(string, closeFn) {
+        const selectionCount = this.selectionCount;
         const record = await this.orm.call("utm.mixin", "find_or_create_record", [
             this.props.model,
             string,
@@ -51,7 +56,11 @@ export class WebsiteLinksTagsWrapper extends Component {
             value: record.id,
         };
         this.state.choices.push(choice);
-        this.onSelect(choice.value);
+        if (selectionCount === this.selectionCount) {
+            // Only select the created record if the user did not pick another one while the
+            // creation was in flight.
+            this.onSelect(choice.value);
+        }
     }
 
     loadChoice(searchString = "") {
