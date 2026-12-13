@@ -750,13 +750,13 @@ class TestExpenses(TestExpenseCommon):
 
         self.assertEqual(expense.state, 'approved')
         expense_data = self.env['hr.expense'].with_user(self.expense_user_employee).get_expense_dashboard()
-        self.assertEqual(expense_data['approved']['amount'], 1000.00)
+        self.assertEqual(expense_data['to_pay']['amount'], 1000.00)
 
         self.get_new_payment(expense, 1000.00)
 
         self.assertIn(expense.state, ('in_payment', 'paid'))
         expense_data = self.env['hr.expense'].with_user(self.expense_user_employee).get_expense_dashboard()
-        self.assertEqual(expense_data['approved']['amount'], 0.00)
+        self.assertEqual(expense_data['to_pay']['amount'], 0.00)
 
     def test_update_expense_price_on_product_standard_price(self):
         """
@@ -796,7 +796,7 @@ class TestExpenses(TestExpenseCommon):
             {'name':    'test update', 'price_unit': 1000.0, 'quantity': 1, 'total_amount': 1000.0},  # quantity & price_unit only are updated
         ])
 
-        expenses.action_submit()  # This expense should not be updated any more
+        expense_update.action_submit()  # This expense should not be updated any more
         product.standard_price = 300.0
         self.assertRecordValues(expenses.sorted('name'), [
             {'name': 'test no update', 'price_unit':  100.0, 'quantity': 1, 'total_amount':  100.0},
@@ -1522,3 +1522,45 @@ class TestExpenses(TestExpenseCommon):
 
         action = subordinate_expense_as_approver.action_refuse()
         self.assertEqual(action['res_model'], 'hr.expense.refuse.wizard')
+
+    def test_expense_split_preserves_manager_and_department(self):
+        """ Test that when an expense is split, the resulting expenses inherit the manager and department of the original expense."""
+
+        department = self.env['hr.department'].sudo().create({'name': 'R&D Department'})
+        custom_manager = self.expense_user_manager_2
+
+        expense = self.create_expenses({'total_amount_currency': 100.0})
+        expense.write({
+            'department_id': department.id,
+            'manager_id': custom_manager.id,
+            'state': 'approved',
+        })
+
+        if 'approval_state' in expense:
+            expense.write({'approval_state': 'approved'})
+
+        self.assertNotEqual(expense.state, 'draft', "La dépense ne doit plus être en draft.")
+
+        line_vals = {
+            'expense_id': expense.id,
+            'product_id': self.product_c.id,
+            'employee_id': self.expense_employee.id,
+        }
+        if 'approval_state' in self.env['hr.expense.split']._fields:
+            line_vals['approval_state'] = 'approved'
+
+        wizard = self.env['hr.expense.split.wizard'].with_context(active_ids=expense.ids, active_model='hr.expense').create({
+            'expense_id': expense.id,
+            'expense_split_line_ids': [
+                Command.create(dict(line_vals, name='Split 1', total_amount_currency=40.0)),
+                Command.create(dict(line_vals, name='Split 2', total_amount_currency=60.0)),
+            ]
+        })
+
+        wizard.action_split_expense()
+        split_expenses = self.env['hr.expense'].search([('employee_id', '=', self.expense_employee.id)])
+
+        self.assertTrue(len(split_expenses) >= 2)
+        for split_expense in split_expenses:
+            self.assertEqual(split_expense.department_id, department)
+            self.assertEqual(split_expense.manager_id, custom_manager)

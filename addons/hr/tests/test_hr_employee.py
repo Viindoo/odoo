@@ -134,6 +134,18 @@ class TestHrEmployee(TestHrCommon):
         with mute_logger('odoo.sql_db'), self.assertRaises(NotNullViolation):
             self.res_users_hr_officer.tz = False
 
+    def test_employee_timezone_change_with_linked_user(self):
+        """ An officer changing the timezone of another user's employee updates the user, without
+        needing write access on users. A user who can't edit the employee still can't change it. """
+        self.user_without_image.tz = 'Africa/Cairo'
+        self.employee_without_image.with_user(self.res_users_hr_officer).tz = 'Europe/London'
+        self.assertEqual(self.user_without_image.tz, 'Europe/London')
+
+        internal_user = new_test_user(self.env, login='tz_internal', groups='base.group_user')
+        with self.assertRaises(AccessError):
+            self.employee_without_image.with_user(internal_user).tz = 'Asia/Tokyo'
+        self.assertEqual(self.user_without_image.tz, 'Europe/London')
+
     def test_employee_from_user(self):
         _tz = 'Pacific/Apia'
         _tz2 = 'America/Tijuana'
@@ -632,10 +644,11 @@ class TestHrEmployee(TestHrCommon):
         self.assertTrue(self.employee.resource_calendar_id, self.employee.resource_id.calendar_id)
         old_calendar = self.employee.resource_calendar_id
         old_version = self.employee.version_id
-        old_version.date_version = old_version.date_version - relativedelta(days=1)
+        today = fields.Date.context_today(self.employee)
+        old_version.date_version = today - relativedelta(days=1)
         self.employee.resource_calendar_id = calendar
         self.assertEqual(self.employee.resource_id.calendar_id, calendar)
-        version = self.employee.create_version({'resource_calendar_id': old_calendar.id, 'date_version': fields.Date.today()})
+        version = self.employee.create_version({'resource_calendar_id': old_calendar.id, 'date_version': today})
         self.assertEqual(self.employee.current_version_id, version)
         self.assertNotEqual(self.employee.current_version_id, old_version)
         self.assertEqual(self.employee.resource_calendar_id, old_calendar)

@@ -322,8 +322,8 @@ msgstr "- %(name)s trong %(company)s"
 msgid ""
 "- A rounding per tax is advised if your prices are tax-excluded. This "
 "minimizes cumulative rounding errors because it totals all unrounded tax "
-"amounts first and only rounds the final tax total once.\\n"
-"                                                                                                                                                                                "
+"amounts first and only rounds the final tax total once."
+"\\n                                                                                                                                                                                "
 "- A rounding per line is advised if your prices are tax-included. That way, "
 "the sum of line subtotal equals the total with taxes."
 msgstr ""
@@ -331,8 +331,8 @@ msgstr ""
 "thuế. Điều này giúp giảm thiểu sai số làm tròn tích lũy vì nó tính tổng tất "
 "cả các khoản thuế chưa làm tròn trước tiên và chỉ làm tròn tổng thuế cuối "
 "cùng một lần.\\n"
-"                                                                                                                                                                                "
-"- Nên áp dụng làm tròn theo từng dòng nếu giá của bạn đã bao gồm thuế. Như "
+"                                                                                                                                                                                - "
+"Nên áp dụng làm tròn theo từng dòng nếu giá của bạn đã bao gồm thuế. Như "
 "vậy, tổng của các dòng phụ sẽ bằng tổng bao gồm thuế."
 
 #. module: account
@@ -871,12 +871,17 @@ msgstr "<i class=\"oi me-1\" data-icon=\"east\"/>Quay lại thiết lập"
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid ""
 "<i class=\"oi oi-filled text-danger\" data-icon=\"delete\"/>\n"
-"                            <span class=\"text-danger\" invisible=\"duplicated_ref_ids.length == 1\">Delete all duplicates</span>\n"
-"                            <span class=\"text-danger\" invisible=\"duplicated_ref_ids.length &gt; 1\">Delete duplicate</span>"
+"                            <span class=\"text-danger\" "
+"invisible=\"duplicated_ref_ids.length == 1\">Delete all duplicates</span>\n"
+"                            <span class=\"text-danger\" "
+"invisible=\"duplicated_ref_ids.length &gt; 1\">Delete duplicate</span>"
 msgstr ""
 "<i class=\"oi oi-filled text-danger\" data-icon=\"delete\"/>\n"
-"                            <span class=\"text-danger\" invisible=\"duplicated_ref_ids.length == 1\">Xóa tất cả bản trùng lặp</span>\n"
-"                            <span class=\"text-danger\" invisible=\"duplicated_ref_ids.length &gt; 1\">Xóa bản trùng lặp</span>"
+"                            <span class=\"text-danger\" "
+"invisible=\"duplicated_ref_ids.length == 1\">Xóa tất cả bản trùng lặp</span>"
+"\n"
+"                            <span class=\"text-danger\" "
+"invisible=\"duplicated_ref_ids.length &gt; 1\">Xóa bản trùng lặp</span>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.portal_my_invoices
@@ -2824,6 +2829,46 @@ msgid "Accrued total"
 msgstr "Tổng dồn tích"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_depreciation_buildings
+msgid "Accumulated Amortization - Buildings"
+msgstr "Khấu hao lũy kế - Nhà cửa, công trình"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_depreciation_furniture
+msgid "Accumulated Amortization - Furniture & Fixtures"
+msgstr "Khấu hao lũy kế - Nội thất và thiết bị"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_depreciation_improvements
+msgid "Accumulated Amortization - Improvements"
+msgstr "Khấu hao lũy kế - Cải tạo"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_depreciation_machines
+msgid "Accumulated Amortization - Machines & Tools"
+msgstr "Khấu hao lũy kế - Máy móc và dụng cụ"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_depreciation_other_property
+msgid "Accumulated Amortization - Other Property"
+msgstr "Khấu hao lũy kế - Tài sản khác"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_depreciation_technology
+msgid "Accumulated Amortization - Technology"
+msgstr "Khấu hao lũy kế - Công nghệ"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_depreciation_vehicles
+msgid "Accumulated Amortization - Vehicles"
+msgstr "Khấu hao lũy kế - Phương tiện vận tải"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_acc_depreciation
+msgid "Accumulated Depreciation"
+msgstr "Giá trị hao mòn luỹ kế"
+
+#. module: account
 #: model:account.account,name:account.1_retained_earnings
 msgid "Accumulated Retained Earnings"
 msgstr "Lợi nhuận chưa phân phối lũy kế"
@@ -3208,6 +3253,11 @@ msgid "Adjustment - Unrealized Forex"
 msgstr "Điều chỉnh - Chênh lệch tỷ giá chưa thực hiện"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_administration_fees
+msgid "Administration Fees"
+msgstr "Phí quản lý"
+
+#. module: account
 #: model:res.groups,name:account.group_account_manager
 msgid "Administrator"
 msgstr "Quản trị viên"
@@ -3221,6 +3271,11 @@ msgstr "Tùy chọn nâng cao"
 #: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
 msgid "Advanced Settings"
 msgstr "Thiết lập nâng cao"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_marketing
+msgid "Advertising & Marketing"
+msgstr "Quảng cáo & marketing"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_tax__include_base_amount
@@ -3243,6 +3298,11 @@ msgstr "Tổng hợp các công thức khác"
 #: model:ir.model.fields,field_description:account.field_account_report_line__aggregation_formula
 msgid "Aggregation Formula Shortcut"
 msgstr "Lối tắt công thức tổng hợp"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_airfare
+msgid "Airfare"
+msgstr "Vé máy bay"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__alerts
@@ -3291,9 +3351,46 @@ msgid "All bank & cash journals"
 msgstr "Tất cả sổ nhật ký ngân hàng & tiền mặt"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_office_services
+msgid ""
+"All expenses made for your office or workplace that are not material goods"
+msgstr ""
+"Tất cả chi phí phát sinh cho văn phòng hoặc nơi làm việc của bạn mà không "
+"phải là hàng hóa vật chất"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_professional_insurance
+msgid "All fees related to insurance taken in the context of your business"
+msgstr ""
+"Tất cả khoản phí liên quan đến bảo hiểm được áp dụng trong phạm vi hoạt động "
+"kinh doanh của bạn"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_social_security
+msgid "All fees related to social security contributions"
+msgstr "Tất cả khoản phí liên quan đến đóng góp bảo hiểm xã hội"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_fuel
+msgid "All fuel and gas expenses for a car/auto"
+msgstr "Tất cả chi phí nhiên liệu và khí đốt cho xe ô tô"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_raw_materials
+msgid "All goods purchased as raw materials used by your activity"
+msgstr ""
+"Tất cả hàng hóa được mua làm nguyên liệu thô được sử dụng trong hoạt động "
+"kinh doanh"
+
+#. module: account
 #: model:ir.model.fields,help:account.field_account_secure_entries_wizard__move_to_hash_ids
 msgid "All moves that will be hashed"
 msgstr "Tất cả bút toán sẽ được băm"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_expense
+msgid "All other uncategorized expenses"
+msgstr "Tất cả chi phí khác chưa được phân loại"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_default_terms_and_conditions
@@ -3652,6 +3749,11 @@ msgid "Analytic Plan's Applicability"
 msgstr "Khả năng áp dụng hệ thống tài khoản quản trị"
 
 #. module: account
+#: model:ir.model,name:account.model_account_analytic_applicability
+msgid "Analytic Plan's Applicabilities"
+msgstr "Khả năng áp dụng kế hoạch phân tích"
+
+#. module: account
 #: model:ir.ui.menu,name:account.account_analytic_plan_menu
 msgid "Analytic Plans"
 msgstr "Hệ thống tài khoản quản trị"
@@ -3786,8 +3888,7 @@ msgstr "Áp dụng"
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Apply VAT of the EU country to which goods and services are delivered."
-msgstr ""
-"Áp dụng thuế GTGT của quốc gia EU mà hàng hóa và dịch vụ được giao đến."
+msgstr "Áp dụng thuế GTGT của quốc gia EU mà hàng hóa và dịch vụ được giao đến."
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_fiscal_position__country_group_id
@@ -3817,6 +3918,11 @@ msgid ""
 msgstr ""
 "Tự động áp dụng ánh xạ thuế và tài khoản trên hóa đơn nếu đáp ứng các tiêu "
 "chí phù hợp (MST/Quốc gia)."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_profit_or_loss_appropriation
+msgid "Appropriation of the profit or loss"
+msgstr ""
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__res_company__fiscalyear_last_month__4
@@ -3994,6 +4100,11 @@ msgid "August"
 msgstr "Tháng 8"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_auto_insurance
+msgid "Auto Insurance"
+msgstr "Bảo hiểm ô tô"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid "Auto-Complete"
 msgstr "Tự động điền"
@@ -4102,6 +4213,11 @@ msgstr "Tự động ghi sổ hóa đơn mua hàng của đối tác tin cậy n
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_search
 msgid "Automation"
 msgstr "Tự động hóa"
+
+#. module: account
+#: model:account.account,name:account.22_us_group_665
+msgid "Automobile Expenses"
+msgstr "Chi phí ô tô"
 
 #. module: account
 #. odoo-python
@@ -4238,6 +4354,11 @@ msgid "Bad Debtor"
 msgstr "Khách nợ xấu"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_bad_debts
+msgid "Bad Debts"
+msgstr ""
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_move_line__balance
 msgid "Balance"
 msgstr "Số dư"
@@ -4334,6 +4455,11 @@ msgstr ""
 "là số tài khoản ngân hàng của đối tác."
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_setup_bank_manual_config__l10n_us_bank_account_type
+msgid "Bank Account Type"
+msgstr "Loại tài khoản ngân hàng"
+
+#. module: account
 #: model:ir.actions.act_window,name:account.action_account_supplier_accounts
 msgid "Bank Accounts"
 msgstr "Tài khoản ngân hàng"
@@ -4395,6 +4521,11 @@ msgstr "Thiết lập sẵn bút toán đối chiếu ngân hàng"
 #: model_terms:ir.ui.view,arch_db:account.view_account_reconcile_model_search
 msgid "Bank Reconciliation Move preset"
 msgstr "Thiết lập sẵn bút toán đối chiếu ngân hàng"
+
+#. module: account
+#: model:account.account,name:account.22_us_group_650
+msgid "Bank Service Charges"
+msgstr "Phí dịch vụ ngân hàng"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
@@ -4714,6 +4845,16 @@ msgid "Bills Late"
 msgstr "Hóa đơn mua hàng trễ hạn"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_legal
+msgid "Bills from lawyers, fees paid to the justice system"
+msgstr "Hóa đơn từ luật sư, phí trả cho hệ thống tư pháp"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_accounting
+msgid "Bills from your bookkeeper or accounting firm"
+msgstr "Hóa đơn từ kế toán viên hoặc công ty kế toán của bạn"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
 msgid "Bills to Pay"
 msgstr "Hóa đơn mua hàng cần thanh toán"
@@ -4792,9 +4933,28 @@ msgid "Budgets"
 msgstr "Ngân sách"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_buildings
+msgid "Buildings"
+msgstr "Toà nhà"
+
+#. module: account
 #: model:ir.model,name:account.model_account_document_import_mixin
 msgid "Business document import mixin"
 msgstr "Mixin nhập chứng từ kinh doanh"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_licenses
+msgid "Business licenses and permits that your company must pay to operate"
+msgstr ""
+"Giấy phép kinh doanh và các loại giấy phép khác mà công ty của bạn phải nộp "
+"để hoạt động"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_local_tax
+msgid "Business or income taxes owed to local or municipal governments"
+msgstr ""
+"Thuế doanh nghiệp hoặc thuế thu nhập phải nộp cho chính quyền địa phương "
+"hoặc chính quyền thành phố"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_bank_statement_line__journal_group_id
@@ -4830,6 +4990,31 @@ msgstr ""
 #: code:addons/account/wizard/account_automatic_entry_wizard.py:0
 msgid "C"
 msgstr "Có"
+
+#. module: account
+#: model:account.tax,name:account.22_account_tax_us_demo_ca_alameda
+msgid "CA Alameda County 4.25%"
+msgstr ""
+
+#. module: account
+#: model:account.tax,name:account.22_account_tax_us_demo_ca_state
+msgid "CA State 6%"
+msgstr ""
+
+#. module: account
+#: model:account.tax,name:account.22_account_tax_us_demo_ca_exempt
+msgid "CA State 6% Exempt"
+msgstr ""
+
+#. module: account
+#: model:account.tax,name:account.22_account_tax_us_demo_ca_nontaxable
+msgid "CA State 6% Non-Taxable"
+msgstr ""
+
+#. module: account
+#: model:account.tax,name:account.22_account_tax_us_demo_ca_reduced
+msgid "CA State 6% reduced to 4%"
+msgstr ""
 
 #. module: account
 #. odoo-python
@@ -5050,6 +5235,16 @@ msgid "Cash Account"
 msgstr "Tài khoản tiền mặt"
 
 #. module: account
+#: model:account.account,name:account.21_cash_journal_default_account_304
+msgid "Cash Bakery"
+msgstr "Tiền mặt Tiệm bánh mì"
+
+#. module: account
+#: model:account.account,name:account.21_cash_journal_default_account_306
+msgid "Cash Bar"
+msgstr "Tiền mặt"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__tax_exigibility
 msgid "Cash Basis"
 msgstr "Thuế theo thanh toán"
@@ -5084,6 +5279,11 @@ msgstr "Thuế theo thanh toán"
 #: model:ir.model.fields,field_description:account.field_account_tax__cash_basis_transition_account_id
 msgid "Cash Basis Transition Account"
 msgstr "Tài khoản trung gian thuế theo thanh toán"
+
+#. module: account
+#: model:account.account,name:account.21_cash_journal_default_account_303
+msgid "Cash Clothes Shop"
+msgstr "Tiền mặt Cửa hàng quần áo"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_company__default_cash_difference_expense_account_id
@@ -5139,6 +5339,11 @@ msgid "Cash Discount Write-Off Loss Account"
 msgstr "Tài khoản lỗ chiết khấu thanh toán"
 
 #. module: account
+#: model:account.account,name:account.21_cash_journal_default_account_302
+msgid "Cash Furn. Shop"
+msgstr "Tiền mặt Cửa hàng đồ nội thất"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_bank_statement_line_view_search_cashflow
 msgid "Cash In"
 msgstr "Tiền vào"
@@ -5147,6 +5352,11 @@ msgstr "Tiền vào"
 #: model_terms:ir.ui.view,arch_db:account.account_bank_statement_line_view_search_cashflow
 msgid "Cash Out"
 msgstr "Tiền ra"
+
+#. module: account
+#: model:account.account,name:account.21_cash_journal_default_account_305
+msgid "Cash Restaurant"
+msgstr "Tiền nhà hàng"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_company__cash_rounding_loss_account_id
@@ -5492,6 +5702,11 @@ msgid "Commercial Partner Country"
 msgstr "Quốc gia của đối tác thương mại"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_common_stock
+msgid "Common Stock"
+msgstr "Cổ phiếu phổ thông"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_journal__invoice_reference_model
 msgid "Communication Standard"
 msgstr "Tiêu chuẩn nội dung thanh toán"
@@ -5628,6 +5843,26 @@ msgid "Company related to this journal"
 msgstr "Công ty liên quan tới sổ nhật ký này"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_other_employees_benefits
+msgid ""
+"Company's personnel costs excluding compensations, contributions and vouchers"
+msgstr ""
+"Chi phí nhân sự của công ty, không bao gồm tiền lương, các khoản đóng góp và "
+"phiếu thưởng"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_salaries
+msgid "Compensation paid to employees and workers employed by the company"
+msgstr ""
+"Tiền lương và các khoản phụ cấp được trả cho nhân viên và người lao động làm "
+"việc cho công ty"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_general_subcontracting
+msgid "Compensation to external workers and consultants for services"
+msgstr "Trả thù lao cho nhân viên bên ngoài và tư vấn viên cho các dịch vụ"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_report__use_sections
 msgid "Composite Report"
 msgstr "Báo cáo tổng hợp"
@@ -5641,6 +5876,11 @@ msgstr "Công cụ tính toán"
 #: model:ir.model.fields,field_description:account.field_account_bank_statement__balance_end
 msgid "Computed Balance"
 msgstr "Số dư đã tính"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_computers
+msgid "Computers"
+msgstr "Máy tính"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.rounding_form_view
@@ -5754,6 +5994,11 @@ msgid "Consolidation Currency"
 msgstr "Tiền tệ hợp nhất"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_buildings
+msgid "Construction of buildings and costs associated to buildings"
+msgstr "Xây dựng công trình và các chi phí liên quan đến công trình"
+
+#. module: account
 #: model:ir.model,name:account.model_res_partner
 msgid "Contact"
 msgstr "Liên hệ"
@@ -5847,6 +6092,11 @@ msgid "Cost of Revenue"
 msgstr "Giá vốn hàng bán"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_equipment
+msgid "Cost of office furniture, fixtures, and business equipment"
+msgstr "Chi phí cho nội thất văn phòng, thiết bị cố định và thiết bị kinh doanh"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_search
 msgid "Cost of revenue"
 msgstr "Giá vốn hàng bán"
@@ -5855,6 +6105,28 @@ msgstr "Giá vốn hàng bán"
 #: model:ir.model.fields,field_description:account.field_product_category__property_cost_method
 msgid "Costing Method"
 msgstr "Phương pháp tính giá xuất kho"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_postage
+msgid ""
+"Costs for shipping products or materials to customers or receiving inventory."
+msgstr ""
+"Chi phí vận chuyển sản phẩm hoặc vật liệu đến khách hàng hoặc nhận tồn kho."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_disposal_fees
+msgid ""
+"Costs incurred for removal, disposal, or recycling of waste and obsolete "
+"materials"
+msgstr ""
+"Chi phí phát sinh cho việc thu gom, xử lý hoặc tái chế chất thải và phế liệu"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_marketing
+msgid "Costs related to promoting the business, such as ads, campaigns, etc"
+msgstr ""
+"Chi phí liên quan đến việc quảng bá doanh nghiệp, chẳng hạn như quảng cáo, "
+"chiến dịch, v.v"
 
 #. module: account
 #. odoo-python
@@ -5988,6 +6260,11 @@ msgstr "Tạo thanh toán"
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_register_form
 msgid "Create Payments"
 msgstr "Tạo thanh toán"
+
+#. module: account
+#: model:ir.model,website_form_label:account.model_res_partner
+msgid "Create a Customer"
+msgstr "Tạo khách hàng"
 
 #. module: account
 #. odoo-python
@@ -6402,6 +6679,50 @@ msgid "Cumulated balance for the account."
 msgstr "Số dư lũy kế của tài khoản."
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_depreciation_buildings
+msgid "Cumulative amortization recorded for building assets."
+msgstr "Khấu hao lũy kế đã ghi nhận cho tài sản là nhà cửa, công trình."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_depreciation_technology
+msgid "Cumulative amortization recorded for capitalized technology assets."
+msgstr ""
+"Số dư khấu hao lũy kế được ghi nhận cho các tài sản công nghệ được vốn hóa."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_depreciation_furniture
+msgid "Cumulative amortization recorded for furniture and fixture assets."
+msgstr "Khấu hao lũy kế đã ghi nhận cho tài sản là nội thất và trang thiết bị."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_depreciation_improvements
+msgid ""
+"Cumulative amortization recorded for leasehold or property improvements."
+msgstr ""
+"Khấu hao lũy kế đã ghi nhận cho tài sản là cải tạo tài sản thuê hoặc cải tạo "
+"bất động sản."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_depreciation_machines
+msgid "Cumulative amortization recorded for machinery and tool assets."
+msgstr "Khấu hao lũy kế đã ghi nhận cho tài sản là máy móc và công cụ."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_depreciation_other_property
+msgid "Cumulative amortization recorded for other depreciable property assets."
+msgstr "Khấu hao lũy kế đã ghi nhận cho các tài sản khấu hao khác."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_depreciation_vehicles
+msgid "Cumulative amortization recorded for vehicle assets."
+msgstr "Khấu hao lũy kế đã ghi nhận cho tài sản là phương tiện vận tải."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_retained_earnings
+msgid "Cumulative undistributed profits and losses"
+msgstr ""
+
+#. module: account
 #: model:ir.ui.menu,name:account.menu_action_currency_form
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Currencies"
@@ -6668,6 +6989,11 @@ msgstr "Tùy chỉnh"
 #: model:onboarding.onboarding.step,description:account.onboarding_onboarding_step_base_document_layout
 msgid "Customize the look of your documents."
 msgstr "Tùy chỉnh bố cục chứng từ của bạn."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_import_fees
+msgid "Customs fees incurred while importing goods from outside of the US"
+msgstr "Phí hải quan phát sinh khi nhập khẩu hàng hóa từ bên ngoài Hoa Kỳ"
 
 #. module: account
 #. odoo-python
@@ -7177,6 +7503,46 @@ msgid "Depreciation"
 msgstr "Khấu hao"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_deprec_amort_expense
+msgid "Depreciation & Amortization Expense"
+msgstr ""
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense_buildings
+msgid "Depreciation Expense - Buildings"
+msgstr "Chi phí khấu hao - Nhà cửa, công trình"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense_furniture
+msgid "Depreciation Expense - Furniture & Fixtures"
+msgstr "Chi phí khấu hao - Nội thất & thiết bị"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense_improvements
+msgid "Depreciation Expense - Improvements"
+msgstr "Chi phí khấu hao - Cải tạo"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense_machines
+msgid "Depreciation Expense - Machines & Tools"
+msgstr "Chi phí khấu hao - Máy móc & dụng cụ"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense_other_property
+msgid "Depreciation Expense - Other Property"
+msgstr "Chi phí khấu hao - Tài sản khác"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense_technology
+msgid "Depreciation Expense - Technology"
+msgstr "Chi phí khấu hao - Công nghệ"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense_vehicles
+msgid "Depreciation Expense - Vehicles"
+msgstr "Chi phí khấu hao - Phương tiện vận tải"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_account__description
 #: model:ir.model.fields,field_description:account.field_account_move_line__name
 #: model:ir.model.fields,field_description:account.field_account_tax__description
@@ -7258,6 +7624,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:account.field_account_move__direction_sign
 msgid "Direction Sign"
 msgstr "Dấu theo chiều ghi sổ"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_disability_insurance
+msgid "Disability Insurance"
+msgstr "Bảo hiểm tai nạn lao động"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_merge_wizard__disable_merge_button
@@ -7577,6 +7948,11 @@ msgid "Display the total amount of an invoice in words"
 msgstr "Hiển thị tổng số tiền của hóa đơn bằng chữ"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_disposal_fees
+msgid "Disposal Fees"
+msgstr "Phí xử lý"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_tax__repartition_line_ids
 msgid "Distribution"
 msgstr "Phân bổ"
@@ -7612,6 +7988,11 @@ msgstr "Phân bổ khi thuế được sử dụng trên hóa đơn điều ch�
 #: model:ir.model.fields,help:account.field_account_tax__invoice_repartition_line_ids
 msgid "Distribution when the tax is used on an invoice"
 msgstr "Phân bổ khi thuế được sử dụng trên một hóa đơn"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_distributions
+msgid "Distributions"
+msgstr "Phân phối"
 
 #. module: account
 #: model:account.account,name:account.1_dividends
@@ -7844,6 +8225,11 @@ msgid "Due Terms"
 msgstr "Thời hạn thanh toán"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_subscriptions
+msgid "Dues & Subscriptions"
+msgstr "Phí hội viên & phí đăng ký"
+
+#. module: account
 #. odoo-javascript
 #: code:addons/account/static/src/components/product_catalog/search/section_row/section_row.xml:0
 #: code:addons/account/static/src/components/section_and_note_fields_backend/section_and_note_fields_backend.xml:0
@@ -7994,8 +8380,8 @@ msgstr "Chiết khấu thanh toán sớm của"
 msgid ""
 "Early Payment Discount: <b>%(amount)s</b> if paid before <b>%(date)s</b>"
 msgstr ""
-"Chiết khấu thanh toán sớm: <b>%(amount)s</b> nếu thanh toán trước "
-"<b>%(date)s</b>"
+"Chiết khấu thanh toán sớm: <b>%(amount)s</b> nếu thanh toán trước <b>%(date)"
+"s</b>"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -8007,6 +8393,11 @@ msgstr "Chiết khấu thanh toán sớm:"
 #: model:ir.model.fields,help:account.field_account_move__tax_totals
 msgid "Edit Tax amounts if you encounter rounding issues."
 msgstr "Chỉnh sửa số tiền thuế nếu bạn gặp phải vấn đề làm tròn."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_training
+msgid "Education and training fees not including food and drinks"
+msgstr "Phí giáo dục và đào tạo không bao gồm tiền ăn uống"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
@@ -8073,9 +8464,42 @@ msgid "Employee Payroll Taxes"
 msgstr "Thuế trên lương (phần người lao động)"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_commissions
+msgid "Employees Commissions"
+msgstr "Phí hoa hồng cho nhân viên"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_commissions
+msgid "Employees commissions and bonuses"
+msgstr "Phí hoa hồng và tiền thưởng cho nhân viên"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_healthcare
+msgid "Employees medical, dental, and vision benefits"
+msgstr "Quyền lợi y tế, nha khoa và thị lực cho nhân viên"
+
+#. module: account
 #: model:account.account,name:account.1_employer_payroll_taxes
 msgid "Employer Payroll Taxes"
 msgstr "Thuế trên lương (phần doanh nghiệp)"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_unemployment_insurance
+msgid ""
+"Employer contributions to state (SUI) or federal unemployment insurance "
+"programs"
+msgstr ""
+"Số tiền đóng góp của người sử dụng lao động vào chương trình bảo hiểm thất "
+"nghiệp của nhà nước (SUI) hoặc chương trình bảo hiểm thất nghiệp liên bang"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_payroll_tax
+msgid ""
+"Employer's portion of payroll-related taxes (eg. Social Security, Medicare, "
+"FUTA/SUTA)"
+msgstr ""
+"Phần thuế liên quan đến bảng lương do người sử dụng lao động chịu (VD: Bảo "
+"hiểm xã hội, Bảo hiểm y tế, FUTA/SUTA)"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_bank_statement_search
@@ -8232,6 +8656,18 @@ msgstr "Khóa chiết khấu thanh toán sớm"
 #: model:ir.model.fields,field_description:account.field_account_move_line__epd_needed
 msgid "Epd Needed"
 msgstr "Cần tính chiết khấu thanh toán sớm"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_equipment
+msgid "Equipment and Furniture"
+msgstr "Thiết bị và nội thất"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_machines
+msgid "Equipment, machinery and tools directly related to your business"
+msgstr ""
+"Thiết bị, máy móc và công cụ trực tiếp liên quan đến hoạt động kinh doanh "
+"của bạn"
 
 #. module: account
 #. odoo-javascript
@@ -8423,6 +8859,27 @@ msgid "Expenses"
 msgstr "Chi phí"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_meals
+msgid "Expenses incurred when eating or drinking at bars or restaurants"
+msgstr "Chi phí phát sinh khi ăn uống tại quán bar hoặc nhà hàng"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_vehicles_expense
+msgid "Expenses made for the repair and maintenance of company cars and trucks"
+msgstr ""
+"Chi phí phát sinh cho việc sửa chữa và bảo dưỡng xe ô tô và xe tải của công "
+"ty"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_computers
+msgid ""
+"Expenses made for the repair and maintenance of laptops, peripherals, and "
+"computing equipment"
+msgstr ""
+"Chi phí phát sinh cho việc sửa chữa và bảo dưỡng laptop, thiết bị ngoại vi "
+"và thiết bị công nghệ thông tin"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_lock_exception__state__expired
 msgid "Expired"
 msgstr "Đã hết hạn"
@@ -8541,6 +8998,11 @@ msgstr "Tháng 2"
 #: model:ir.model.fields,field_description:account.field_account_setup_bank_manual_config__state_id
 msgid "Fed. State"
 msgstr "Liên bang/Bang/Tỉnh thành"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_federal_income_tax
+msgid "Federal Income Tax"
+msgstr "Thuế thu nhập liên bang"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_fiscal_position__state_ids
@@ -8792,6 +9254,11 @@ msgid "Fixed Assets"
 msgstr "Tài sản cố định"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_airfare
+msgid "Flights or expenses related to air travel by plane"
+msgstr "Vé máy bay hoặc chi phí liên quan đến việc di chuyển bằng máy bay"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_column__figure_type__float
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__figure_type__float
 msgid "Float"
@@ -8849,6 +9316,20 @@ msgstr "Người theo dõi"
 #: model:ir.model.fields,field_description:account.field_res_partner_bank__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Người theo dõi (đối tác)"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_food
+msgid ""
+"Food or drinks incurred outside of bars or restaurants, like receptions, "
+"canteen and food delivery, etc"
+msgstr ""
+"Thực phẩm hoặc đồ uống được tiêu thụ ngoài các quán bar hoặc nhà hàng, như "
+"tiệc chiêu đãi, căng-tin và dịch vụ giao đồ ăn, v.v."
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_food
+msgid "Food: Catering & Delivery"
+msgstr "Thực phẩm: Dịch vụ ẩm thực & giao hàng"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_form
@@ -9063,6 +9544,11 @@ msgstr ""
 "hóa báo cáo hóa đơn và đáp ứng việc phân tích theo nhu cầu của bạn."
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_fuel
+msgid "Fuel"
+msgstr "Nhiên liệu"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_payment_register__installments_mode__full
 msgid "Full Amount"
 msgstr "Toàn bộ số tiền"
@@ -9089,6 +9575,11 @@ msgstr "Toàn quyền truy cập, kể cả quyền cấu hình."
 #: model:account.account,name:account.1_transfer_account_id
 msgid "Funds in Transit"
 msgstr "Tiền đang chuyển"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_furniture
+msgid "Furniture & Fixtures"
+msgstr "Nội thất & thiết bị"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_filter
@@ -9128,6 +9619,11 @@ msgstr "Tài khoản lãi tỷ giá đang hoạt động"
 #: model_terms:ir.ui.view,arch_db:account.view_partner_property_form
 msgid "General"
 msgstr "Chung"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_general_subcontracting
+msgid "General Subcontracting"
+msgstr "Thầu phụ tổng hợp"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_move_send_wizard_form
@@ -9209,6 +9705,11 @@ msgstr "Khách nợ tốt"
 #: model_terms:ir.ui.view,arch_db:account.view_account_tax_search
 msgid "Goods"
 msgstr "Hàng hóa"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_ground_transportation
+msgid "Ground Transportation"
+msgstr "Vận tải đường bộ"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
@@ -9384,6 +9885,11 @@ msgid "Hash integrity result PDF"
 msgstr "Kết quả kiểm tra toàn vẹn mã băm (PDF)"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_healthcare
+msgid "Healthcare Benefits"
+msgstr "Quyền lợi y tế"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.autopost_bills_wizard
 msgid "Hey there !"
 msgstr "Xin chào!"
@@ -9476,6 +9982,16 @@ msgstr "Tên chủ tài khoản"
 #: model:ir.model.fields,field_description:account.field_account_report_line__horizontal_split_side
 msgid "Horizontal Split Side"
 msgstr "Mặt chia ngang"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_hotels
+msgid "Hotel or accommodation expenses incurred during business trips"
+msgstr "Chi phí khách sạn hoặc chỗ ở phát sinh trong các chuyến công tác"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_hotels
+msgid "Hotels"
+msgstr "Khách sạn"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -9879,6 +10395,11 @@ msgid "Import .qif files"
 msgstr "Nhập tệp .qif"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_import_fees
+msgid "Import Fees"
+msgstr "Phí nhập khẩu"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__import_source_attachment_id
 #: model:ir.model.fields,field_description:account.field_account_move__import_source_attachment_id
 msgid "Import Source Attachment"
@@ -9888,6 +10409,11 @@ msgstr "Tệp đính kèm nguồn nhập"
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid "Import your bank statements in QIF"
 msgstr "Nhập sao kê ngân hàng theo định dạng QIF"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_improvements
+msgid "Improvements"
+msgstr "Cải tiến"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_line_tree
@@ -9942,23 +10468,29 @@ msgstr "Theo phần trăm"
 #. odoo-python
 #: code:addons/account/models/account_report.py:0
 msgid ""
-"In report '%(report_name)s', on line '%(line_name)s', with label '%(label)s',\n"
+"In report '%(report_name)s', on line '%(line_name)s', with label '%"
+"(label)s',\n"
 "Failed to parse the cross report id or xml_id.\n"
 msgstr ""
-"Trong báo cáo '%(report_name)s', ở dòng '%(line_name)s', có nhãn '%(label)s',\n"
+"Trong báo cáo '%(report_name)s', ở dòng '%(line_name)s', có nhãn '%(label)"
+"s',\n"
 "Không thể phân tích ID báo cáo chéo hoặc xml_id.\n"
 
 #. module: account
 #. odoo-python
 #: code:addons/account/models/account_report.py:0
 msgid ""
-"In report '%(report_name)s', on line '%(line_name)s', with label '%(label)s',\n"
+"In report '%(report_name)s', on line '%(line_name)s', with label '%"
+"(label)s',\n"
 "The format of the cross report expression is invalid. \n"
-"Expected: cross_report(<report_id>|<xml_id>[,force_date_sope])Example:  cross_report(my_module.my_report) or cross_report(123)"
+"Expected: cross_report(<report_id>|<xml_id>[,force_date_sope])Example:  "
+"cross_report(my_module.my_report) or cross_report(123)"
 msgstr ""
-"Trong báo cáo '%(report_name)s', tại dòng '%(line_name)s', với nhãn '%(label)s',\n"
+"Trong báo cáo '%(report_name)s', tại dòng '%(line_name)s', với nhãn '%(label)"
+"s',\n"
 "Định dạng của biểu thức báo cáo chéo không hợp lệ. \n"
-"Định dạng mong đợi: cross_report(<report_id>|<xml_id>[,force_date_sope])Ví dụ: cross_report(my_module.my_report) hoặc cross_report(123)"
+"Định dạng mong đợi: cross_report(<report_id>|<xml_id>[,force_date_sope])Ví "
+"dụ: cross_report(my_module.my_report) hoặc cross_report(123)"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.rounding_search_view
@@ -10034,6 +10566,16 @@ msgid "Income Account Active"
 msgstr "Tài khoản doanh thu đang hoạt động"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_state_income_tax
+msgid "Income taxes owed to state taxing authorities"
+msgstr "Thuế thu nhập phải nộp cho cơ quan thuế của nhà nước"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_federal_income_tax
+msgid "Income taxes owed to the U.S. federal government"
+msgstr "Thuế thu nhập phải nộp cho Chính phủ Liên bang Hoa Kỳ"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
 msgid "Incoming Payments"
 msgstr "Khoản thu"
@@ -10048,8 +10590,8 @@ msgstr "Số dư cuối kỳ không đúng, giá trị mong đợi là %s"
 #. odoo-python
 #: code:addons/account/wizard/setup_wizards.py:0
 msgid ""
-"Incorrect fiscal year date: day is out of range for month. Month: %(month)s;"
-" Day: %(day)s"
+"Incorrect fiscal year date: day is out of range for month. Month: %(month)s; "
+"Day: %(day)s"
 msgstr ""
 "Ngày cuối năm tài chính không hợp lệ: ngày vượt quá số ngày của tháng. "
 "Tháng: %(month)s; Ngày: %(day)s"
@@ -10153,6 +10695,25 @@ msgid "Installments Switch Html"
 msgstr "HTML chuyển đổi kỳ thanh toán"
 
 #. module: account
+#: model:account.account,name:account.22_us_group_655
+msgid "Insurance Expenses"
+msgstr "Chi phí bảo hiểm"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_professional_liability_insurance
+msgid "Insurance for damage caused to third parties"
+msgstr "Bảo hiểm cho thiệt hại gây ra cho bên thứ ba"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_compensation_insurance
+msgid ""
+"Insurance premiums that cover medical costs and wage replacement for "
+"employees injured on the job"
+msgstr ""
+"Phí bảo hiểm y tế và bồi thường thu nhập cho nhân viên bị thương trong quá "
+"trình làm việc"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_report_column__figure_type__integer
 #: model:ir.model.fields.selection,name:account.selection__account_report_expression__figure_type__integer
 msgid "Integer"
@@ -10167,6 +10728,11 @@ msgstr "Làm tròn số nguyên"
 #: model:ir.model.fields,field_description:account.field_res_company__transfer_account_id
 msgid "Inter-Banks Transfer Account"
 msgstr "Tài khoản chuyển tiền liên ngân hàng"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_loan_interest_expense
+msgid "Interest paid on loans or lines of credit"
+msgstr "Lãi suất phải trả cho các khoản vay hoặc hạn mức thẻ tín dụng"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_res_config_settings__transfer_account_id
@@ -10241,8 +10807,7 @@ msgstr ""
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_report_line__domain_formula
-msgid ""
-"Internal field to shorten expression_ids creation for the domain engine"
+msgid "Internal field to shorten expression_ids creation for the domain engine"
 msgstr ""
 "Trường nội bộ để rút ngắn quá trình tạo expression_ids cho công cụ domain"
 
@@ -11395,6 +11960,11 @@ msgid "Label sanitize"
 msgstr "Nhãn đã chuẩn hóa"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_land
+msgid "Land (not built)"
+msgstr "Đất (chưa xây dựng)"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_move_send_wizard__lang
 msgid "Language"
 msgstr "Ngôn ngữ"
@@ -11599,6 +12169,11 @@ msgid "Left to Pay:"
 msgstr "Còn lại cần thanh toán:"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_legal
+msgid "Legal"
+msgstr "Pháp lý"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_tax__invoice_legal_notes
 #: model_terms:ir.ui.view,arch_db:account.view_account_position_form
 #: model_terms:ir.ui.view,arch_db:account.view_tax_form
@@ -11654,6 +12229,16 @@ msgstr "Nợ phải trả"
 #: model_terms:ir.ui.view,arch_db:account.view_account_search
 msgid "Liability"
 msgstr "Nợ phải trả"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_licenses
+msgid "Licenses and Permits"
+msgstr "Giấy phép và giấy chứng nhận"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_software
+msgid "Licenses or computer services (like repairs or upgrades)"
+msgstr "Giấy phép hoặc dịch vụ máy tính (như sửa chữa hoặc nâng cấp)"
 
 #. module: account
 #: model:ir.model.fields,help:account.field_account_move_line__open_on
@@ -11717,6 +12302,11 @@ msgid "Load More Limit"
 msgstr "Giới hạn tải thêm"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_loan_interest_expense
+msgid "Loan Interest Expense"
+msgstr "Chi phí lãi vay"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_res_config_settings__module_account_loan_extract
 msgid "Loans Digitization"
 msgstr "Số hóa khoản vay"
@@ -11727,6 +12317,16 @@ msgstr "Số hóa khoản vay"
 #: model_terms:ir.ui.view,arch_db:account.view_account_journal_form
 msgid "Local Gaap"
 msgstr "Chuẩn mực kế toán nội địa"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_property_tax
+msgid "Local taxes that have to be paid due to the ownership of property"
+msgstr "Các loại thuế địa phương phải nộp do sở hữu tài sản"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_local_tax
+msgid "Local/City Tax"
+msgstr "Thuế địa phương/thuế du lịch"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
@@ -11806,6 +12406,11 @@ msgstr "Tài khoản lỗ tỷ giá đang hoạt động"
 #: code:addons/account/models/chart_template.py:0
 msgid "MISC"
 msgstr "KHÁC"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_machines
+msgid "Machines & Tools"
+msgstr "Máy móc và dụng cụ"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__made_sequence_gap
@@ -11998,6 +12603,11 @@ msgid "Mark as fully paid"
 msgstr "Đánh dấu là đã thanh toán đủ"
 
 #. module: account
+#: model:account.account,name:account.22_us_group_67
+msgid "Marketing Expenses"
+msgstr "Chi phí marketing"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__match_label__match_regex
 msgid "Match Regex"
 msgstr "Khớp biểu thức chính quy (regex)"
@@ -12102,6 +12712,16 @@ msgid "May"
 msgstr "Tháng 5"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_meals
+msgid "Meals & Entertainment"
+msgstr "Ăn uống & giải trí"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_subscriptions
+msgid "Membership fees for industry groups, professional associations, etc"
+msgstr "Phí hội viên cho các nhóm ngành, hiệp hội chuyên nghiệp, v.v"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_payment__memo
 #: model:ir.model.fields,field_description:account.field_account_payment_register__communication
 #: model_terms:ir.ui.view,arch_db:account.view_account_payment_form
@@ -12181,6 +12801,11 @@ msgid "Method"
 msgstr "Phương thức"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_ground_transportation
+msgid "Mileage, taxi and parking"
+msgstr "Chi phí đi lại, taxi và đậu xe"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_journal_dashboard_kanban_view
 msgid "Misc. Operations"
 msgstr "Nghiệp vụ khác"
@@ -12193,6 +12818,16 @@ msgstr "Nghiệp vụ khác"
 #: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
 msgid "Miscellaneous"
 msgstr "Khác"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_expense
+msgid "Miscellaneous Expenses"
+msgstr "Chi phí khác"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_misc_fixed_assets
+msgid "Miscellaneous Fixed Assets"
+msgstr "Tài sản cố định khác"
 
 #. module: account
 #. odoo-python
@@ -12413,6 +13048,11 @@ msgid "Name Placeholder"
 msgstr "Phần giữ chỗ tên"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_bank_fees
+msgid "Nasty charges and interests from your bank"
+msgstr "Các khoản phí và lãi suất không hợp lý từ ngân hàng của bạn"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_cash_rounding__rounding_method__half-up
 #: model:ir.model.fields.selection,name:account.selection__account_report__integer_rounding__half-up
 msgid "Nearest"
@@ -12526,6 +13166,17 @@ msgstr "Mới nhất trước"
 #: model:ir.model.fields,field_description:account.field_account_reconcile_model__next_activity_type_id
 msgid "Next Activity"
 msgstr "Hoạt động tiếp theo"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_account__activity_calendar_event_id
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__activity_calendar_event_id
+#: model:ir.model.fields,field_description:account.field_account_journal__activity_calendar_event_id
+#: model:ir.model.fields,field_description:account.field_account_move__activity_calendar_event_id
+#: model:ir.model.fields,field_description:account.field_account_payment__activity_calendar_event_id
+#: model:ir.model.fields,field_description:account.field_account_setup_bank_manual_config__activity_calendar_event_id
+#: model:ir.model.fields,field_description:account.field_res_partner_bank__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện trên lịch cho hoạt động tiếp theo"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_account__activity_date_deadline
@@ -13007,9 +13658,39 @@ msgid "Off-Balance Sheet"
 msgstr "Ngoài bảng"
 
 #. module: account
+#: model:account.account,name:account.22_us_group_651
+msgid "Office Expenses"
+msgstr "Chi phí văn phòng"
+
+#. module: account
 #: model:account.account.tag,name:account.demo_office_furniture_account
 msgid "Office Furniture"
 msgstr "Nội thất văn phòng"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_office_maintenance
+msgid "Office Maintenance"
+msgstr "Bảo dưỡng văn phòng"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_office_rent
+msgid "Office Rent"
+msgstr "Thuê văn phòng"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_office_services
+msgid "Office Services"
+msgstr "Dịch vụ văn phòng"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_office_supplies
+msgid "Office Supplies"
+msgstr "Văn phòng phẩm"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_furniture
+msgid "Office desks, chairs, shelving, etc"
+msgstr "Bàn làm việc, ghế, kệ, v.v."
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__matching_order__old_first
@@ -13284,8 +13965,8 @@ msgid ""
 "usually be a placeholder expression that provides the appropriate language, "
 "e.g. {{ object.partner_id.lang }}."
 msgstr ""
-"Ngôn ngữ dịch thuật tùy chọn (mã ISO) cần chọn khi gửi email. Nếu không được"
-" thiết lập, ngôn ngữ của đối tác chính sẽ được sử dụng. Đây thường là một "
+"Ngôn ngữ dịch thuật tùy chọn (mã ISO) cần chọn khi gửi email. Nếu không được "
+"thiết lập, ngôn ngữ của đối tác chính sẽ được sử dụng. Đây thường là một "
 "biểu thức giữ chỗ cung cấp ngôn ngữ phù hợp, ví dụ: {{ "
 "object.partner_id.lang }}."
 
@@ -13359,6 +14040,11 @@ msgid "Other"
 msgstr "Khác"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_other_employees_benefits
+msgid "Other Employees Benefits"
+msgstr "Quyền lợi khác dành cho nhân viên"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_account__account_type__expense_other
 msgid "Other Expenses"
 msgstr "Chi phí khác"
@@ -13379,6 +14065,17 @@ msgstr "Thông tin khác"
 #: code:addons/account/static/src/components/stock_valuation/stock_valuation_report.js:0
 msgid "Other Stock Variation"
 msgstr "Biến động tồn kho khác"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_other_property
+msgid "Other property"
+msgstr "Tài sản khác"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_other_property
+msgid "Other type of property, like plants, machinery or various equipment"
+msgstr ""
+"Các loại tài sản khác, như cây trồng, máy móc hoặc các thiết bị khác nhau"
 
 #. module: account
 #: model:portal.entry,name:account.portal_invoice_vendor
@@ -14118,6 +14815,21 @@ msgid "Payments that have been reconciled with this invoice."
 msgstr "Các khoản thanh toán đã được đối chiếu với hóa đơn này."
 
 #. module: account
+#: model:account.account,name:account.22_us_group_61
+msgid "Payroll Expenses"
+msgstr "Chi phí bảng lương"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_payroll_tax
+msgid "Payroll Tax"
+msgstr "Thuế bảng lương"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_pension
+msgid "Pension"
+msgstr "Hưu trí"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_payment_term_line__value__percent
 msgid "Percent"
 msgstr "Phần trăm"
@@ -14182,6 +14894,41 @@ msgid "Periodic (at closing)"
 msgstr "Kiểm kê định kỳ (khi khóa sổ)"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_expense_buildings
+msgid "Periodic depreciation expense for building assets."
+msgstr "Chi phí khấu hao định kỳ cho tài sản là nhà cửa, công trình."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_expense_technology
+msgid "Periodic depreciation expense for capitalized technology assets."
+msgstr "Chi phí khấu hao định kỳ cho các tài sản công nghệ được vốn hóa."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_expense_furniture
+msgid "Periodic depreciation expense for furniture and fixture assets."
+msgstr "Chi phí khấu hao định kỳ cho tài sản là nội thất và trang thiết bị."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_expense_improvements
+msgid "Periodic depreciation expense for leasehold or property improvements."
+msgstr "Chi phí khấu hao định kỳ cho tài sản thuê hoặc cải tạo tài sản."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_expense_machines
+msgid "Periodic depreciation expense for machinery and tool assets."
+msgstr "Chi phí khấu hao định kỳ cho tài sản máy móc và dụng cụ."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_expense_other_property
+msgid "Periodic depreciation expense for other depreciable property assets."
+msgstr "Chi phí khấu hao định kỳ cho các tài sản cố định khác có thể khấu hao."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_expense_vehicles
+msgid "Periodic depreciation expense for vehicle assets."
+msgstr "Chi phí khấu hao định kỳ cho tài sản là phương tiện vận tải."
+
+#. module: account
 #: model:ir.model.fields,help:account.field_product_category__property_valuation
 msgid ""
 "Periodic: The accounting entries are suggested manually in the inventory valuation report.\n"
@@ -14231,6 +14978,14 @@ msgstr ""
 "Rủi ro lừa đảo: %(money_transfer_service)s là một dịch vụ chuyển tiền, không"
 " phải ngân hàng. Hãy gọi điện trực tiếp cho nhà cung cấp để xác minh xem tài"
 " khoản này có đáng tin cậy hay không."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_internet
+msgid ""
+"Phone and internet bills from your telco provider for business operations"
+msgstr ""
+"Hóa đơn điện thoại và internet từ nhà cung cấp dịch vụ viễn thông của bạn "
+"cho hoạt động kinh doanh"
 
 #. module: account
 #. odoo-javascript
@@ -14341,6 +15096,11 @@ msgid "Post Payments"
 msgstr "Ghi sổ khoản thanh toán"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_postage
+msgid "Postage and Delivery"
+msgstr "Phí vận chuyển và giao hàng"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_move__state__posted
 #: model:ir.model.fields.selection,name:account.selection__account_move__status_in_payment__posted
 #: model_terms:ir.ui.view,arch_db:account.view_account_invoice_filter
@@ -14417,6 +15177,23 @@ msgid ""
 msgstr ""
 "Tiền tố xác định những tài khoản nào trong kế toán tài chính nên áp dụng "
 "tính năng này."
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_disability_insurance
+msgid ""
+"Premiums for short-term or long-term disability coverage provided to "
+"employees"
+msgstr ""
+"Phí bảo hiểm cho bảo hiểm tai nạn lao động ngắn hạn hoặc dài hạn được cung "
+"cấp cho nhân viên"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_auto_insurance
+msgid ""
+"Premiums paid for insurance coverage on company-owned or leased vehicles"
+msgstr ""
+"Phí bảo hiểm đã thanh toán cho việc bảo hiểm các phương tiện do công ty sở "
+"hữu hoặc thuê"
 
 #. module: account
 #: model:account.account,name:account.1_prepayments
@@ -14511,6 +15288,11 @@ msgid "Print checks to pay your vendors"
 msgstr "In séc để thanh toán cho nhà cung cấp của bạn"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_printing_and_reproduction
+msgid "Printing and Reproduction"
+msgstr "In ấn và sao chép"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_journal__non_deductible_account_id
 msgid "Private Share Account"
 msgstr "Tài khoản phần chi phí riêng tư"
@@ -14590,6 +15372,15 @@ msgid "Product Variant"
 msgstr "Biến thể sản phẩm"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_printing_and_reproduction
+msgid ""
+"Production of printed or digital materials, such as photocopies, brochures, "
+"flyers, manuals."
+msgstr ""
+"Sản xuất các tài liệu in ấn hoặc kỹ thuật số, chẳng hạn như bản sao "
+"photocopy, brochure, tờ rơi, tài liệu hướng dẫn."
+
+#. module: account
 #. odoo-javascript
 #: code:addons/account/static/src/components/stock_valuation/stock_valuation_report.js:0
 #: model:ir.actions.act_window,name:account.product_product_action_purchasable
@@ -14601,6 +15392,11 @@ msgid "Products"
 msgstr "Sản phẩm"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_to_receive_rec
+msgid "Products to receive"
+msgstr "Sản phẩm cần nhận"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.view_move_form
 msgid "Professional"
 msgstr "Dùng cho kinh doanh"
@@ -14609,6 +15405,21 @@ msgstr "Dùng cho kinh doanh"
 #: model:ir.model.fields,field_description:account.field_account_move_line__deductible_percentage
 msgid "Professional Expense Deductibility Percentage"
 msgstr "Tỷ lệ chi phí được khấu trừ cho mục đích kinh doanh"
+
+#. module: account
+#: model:account.account,name:account.22_us_group_62
+msgid "Professional Fees"
+msgstr "Phí dịch vụ chuyên môn"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_professional_insurance
+msgid "Professional Insurance"
+msgstr "Bảo hiểm trách nhiệm nghề nghiệp"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_professional_liability_insurance
+msgid "Professional Liability Insurance"
+msgstr "Bảo hiểm trách nhiệm nghề nghiệp"
 
 #. module: account
 #. odoo-javascript
@@ -14673,6 +15484,11 @@ msgid "Property Outbound Payment Method Line"
 msgstr "Dòng phương thức chi tiền mặc định"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_property_tax
+msgid "Property Tax"
+msgstr "Thuế tài sản"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
 msgid ""
 "Propose to validate bills automatically when AI accuracy is right 3 times in"
@@ -14686,6 +15502,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:account.field_mail_message__account_audit_log_restricted
 msgid "Protected by restricted Audit Logs"
 msgstr "Được bảo vệ bởi nhật ký kiểm toán hạn chế"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_public_transportation
+msgid "Public Transportation"
+msgstr "Giao thông công cộng"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_journal__type__purchase
@@ -14738,6 +15559,14 @@ msgid "Purchase of Equipments"
 msgstr "Mua sắm thiết bị"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_vehicles
+msgid ""
+"Purchase of a car or truck, including second hand or after-lease contract"
+msgstr ""
+"Mua xe ô tô hoặc xe tải, bao gồm xe đã qua sử dụng hoặc hợp đồng thuê sau "
+"khi hết hạn"
+
+#. module: account
 #. odoo-python
 #: code:addons/account/models/chart_template.py:0
 #: model:account.journal,name:account.1_purchase
@@ -14748,6 +15577,19 @@ msgstr "Mua sắm thiết bị"
 #: model_terms:ir.ui.view,arch_db:account.view_account_move_line_filter
 msgid "Purchases"
 msgstr "Mua hàng"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_improvements
+msgid ""
+"Purchases of installations related to buildings, like solar panels or HVAC"
+msgstr ""
+"Mua sắm thiết bị liên quan đến công trình xây dựng, như tấm pin mặt trời "
+"hoặc hệ thống HVAC"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_land
+msgid "Purchases of land without buildings"
+msgstr "Mua đất không có công trình xây dựng"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.res_config_settings_view_form
@@ -14811,6 +15653,25 @@ msgstr "Chi phí nghiên cứu và phát triển"
 #: model:ir.model.fields,field_description:account.field_res_currency_rate_consolidation_mixin__consolidation_rate
 msgid "Rate"
 msgstr "Tỷ giá"
+
+#. module: account
+#: model:ir.model.fields,field_description:account.field_account_account__rating_ids
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__rating_ids
+#: model:ir.model.fields,field_description:account.field_account_journal__rating_ids
+#: model:ir.model.fields,field_description:account.field_account_move__rating_ids
+#: model:ir.model.fields,field_description:account.field_account_payment__rating_ids
+#: model:ir.model.fields,field_description:account.field_account_reconcile_model__rating_ids
+#: model:ir.model.fields,field_description:account.field_account_setup_bank_manual_config__rating_ids
+#: model:ir.model.fields,field_description:account.field_account_tax__rating_ids
+#: model:ir.model.fields,field_description:account.field_res_company__rating_ids
+#: model:ir.model.fields,field_description:account.field_res_partner_bank__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_raw_materials
+msgid "Raw Materials"
+msgstr "Nguyên liệu thô"
 
 #. module: account
 #: model_terms:ir.ui.view,arch_db:account.account_resequence_view
@@ -15183,6 +16044,19 @@ msgid "Rent"
 msgstr "Chi phí thuê"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_office_rent
+msgid "Rent or lease of buildings"
+msgstr "Cho thuê hoặc cho thuê dài hạn các tòa nhà"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_vehicle_rent
+msgid ""
+"Rental of cars or trucks, including shared services, but excluding leasing"
+msgstr ""
+"Cho thuê ô tô hoặc xe tải, bao gồm các dịch vụ chia sẻ, nhưng không bao gồm "
+"cho thuê dài hạn"
+
+#. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_resequence_wizard__ordering__date
 msgid "Reorder by accounting date"
 msgstr "Sắp xếp lại theo ngày hạch toán"
@@ -15346,6 +16220,11 @@ msgstr "Dấu vết kiểm toán hạn chế"
 #: model:ir.model.fields.selection,name:account.selection__account_account__account_type__equity_retained
 msgid "Retained Earnings"
 msgstr "Lợi nhuận giữ lại"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_pension
+msgid "Retirement plans costs (401K match)"
+msgstr "Chi phí của các kế hoạch hưu trí (phần đóng góp tương ứng của 401K)"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_payment__return_partner_bank_id
@@ -15623,6 +16502,20 @@ msgid "SEPA QR Codes"
 msgstr "Mã QR SEPA"
 
 #. module: account
+#: model:ir.model.fields,field_description:account.field_account_account__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_account_journal__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_account_move__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_account_payment__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_account_reconcile_model__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_account_setup_bank_manual_config__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_account_tax__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_res_company__message_has_sms_error
+#: model:ir.model.fields,field_description:account.field_res_partner_bank__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
 msgid "SO123"
 msgstr ""
@@ -15631,6 +16524,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account.account_default_terms_and_conditions
 msgid "STANDARD TERMS AND CONDITIONS OF SALE"
 msgstr "ĐIỀU KHOẢN VÀ ĐIỀU KIỆN BÁN HÀNG TIÊU CHUẨN"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_salaries
+msgid "Salaries & Wages"
+msgstr "Lương & tiền công"
 
 #. module: account
 #: model:account.account,name:account.1_expense_salary
@@ -15706,6 +16604,13 @@ msgstr "Thuế bán hàng"
 #: model:ir.model.fields,field_description:account.field_product_template__taxes_id
 msgid "Sales Taxes"
 msgstr "Thuế bán hàng"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_sales_tax
+msgid "Sales and use tax paid on purchases where not otherwise recoverable"
+msgstr ""
+"Thuế bán hàng và sử dụng đã nộp trên các khoản mua hàng mà không thể thu hồi "
+"lại được"
 
 #. module: account
 #. odoo-python
@@ -16276,6 +17181,24 @@ msgid "Services"
 msgstr "Dịch vụ"
 
 #. module: account
+#: model:account.account,description:account.22_account_account_us_administration_fees
+msgid ""
+"Services incurred for the administration of your business (excluding "
+"supplies)"
+msgstr ""
+"Các dịch vụ phát sinh trong quá trình quản lý doanh nghiệp của bạn (không "
+"bao gồm vật tư)"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_office_maintenance
+msgid ""
+"Services related to the maintenance of your worplace, like repair or "
+"janitorial"
+msgstr ""
+"Các dịch vụ liên quan đến việc bảo dưỡng nơi làm việc của bạn, như sửa chữa "
+"hoặc vệ sinh"
+
+#. module: account
 #. odoo-javascript
 #: code:addons/account/static/src/components/invoice_guide/invoice_guide.xml:0
 #: model:onboarding.onboarding.step,title:account.onboarding_onboarding_step_company_data
@@ -16562,6 +17485,16 @@ msgid "Snailmail"
 msgstr "Thư bưu điện"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_social_security
+msgid "Social Security"
+msgstr "Bảo hiểm xã hội"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_software
+msgid "Software"
+msgstr "Phần mềm"
+
+#. module: account
 #: model_terms:ir.ui.view,arch_db:account.validate_account_move_view
 msgid "Some"
 msgstr "Một số"
@@ -16695,6 +17628,11 @@ msgstr "Số dư đầu kỳ"
 #: model_terms:ir.ui.view,arch_db:account.res_company_form_view_onboarding
 msgid "State"
 msgstr "Trạng thái"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_state_income_tax
+msgid "State Income Tax"
+msgstr "Thuế thu nhập bang"
 
 #. module: account
 #: model:ir.actions.report,name:account.action_report_account_statement
@@ -16969,6 +17907,16 @@ msgid "Switch into invoice/credit note"
 msgstr "Chuyển đổi thành hóa đơn/hóa đơn điều chỉnh giảm"
 
 #. module: account
+#: model:account.tax,name:account.22_account_tax_us_demo_tx_state
+msgid "TX State 6.25%"
+msgstr ""
+
+#. module: account
+#: model:account.tax,name:account.22_account_tax_us_demo_tx_exempt
+msgid "TX State 6.25% Exempt"
+msgstr ""
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_account_tag__name
 msgid "Tag Name"
 msgstr "Tên thẻ"
@@ -17045,6 +17993,165 @@ msgstr "Thuế 0%"
 #: model_terms:ir.ui.view,arch_db:account.report_invoice_document
 msgid "Tax 15%"
 msgstr "Thuế 15%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_2_9
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_2_9
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_2_9
+msgid "Tax 2.9%"
+msgstr "Thuế 2,9%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_4
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_4
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_4
+msgid "Tax 4%"
+msgstr "Thuế 4%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_4_2
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_4_2
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_4_2
+msgid "Tax 4.2%"
+msgstr "Thuế 4,2%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_4_225
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_4_225
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_4_225
+msgid "Tax 4.225%"
+msgstr "Thuế 4,225%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_demo_4_25
+msgid "Tax 4.25%"
+msgstr ""
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_4_5
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_4_5
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_4_5
+msgid "Tax 4.5%"
+msgstr "Thuế 4,5%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_4_75
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_4_75
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_4_75
+msgid "Tax 4.75%"
+msgstr "Thuế 4,75%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_4_875
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_4_875
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_4_875
+msgid "Tax 4.875%"
+msgstr "Thuế 4,875%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_5
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_5
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_5
+msgid "Tax 5%"
+msgstr "Thuế 5%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_5_3
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_5_3
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_5_3
+msgid "Tax 5.3%"
+msgstr "Thuế 5,3%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_5_5
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_5_5
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_5_5
+msgid "Tax 5.5%"
+msgstr "Thuế 5,5%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_5_6
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_5_6
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_5_6
+msgid "Tax 5.6%"
+msgstr "Thuế 5,6%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_5_75
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_5_75
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_5_75
+msgid "Tax 5.75%"
+msgstr "Thuế 5,75%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6
+msgid "Tax 6%"
+msgstr "Thuế 6%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6_1
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6_1
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6_1
+msgid "Tax 6.1%"
+msgstr "Thuế 6,1%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6_25
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6_25
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6_25
+msgid "Tax 6.25%"
+msgstr "Thuế 6,25%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6_35
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6_35
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6_35
+msgid "Tax 6.35%"
+msgstr "Thuế 6,35%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6_5
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6_5
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6_5
+msgid "Tax 6.5%"
+msgstr "Thuế 6,5%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6_625
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6_625
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6_625
+msgid "Tax 6.625%"
+msgstr "Thuế 6,625%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6_85
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6_85
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6_85
+msgid "Tax 6.85%"
+msgstr "Thuế 6,85%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_6_875
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_6_875
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_6_875
+msgid "Tax 6.875%"
+msgstr "Thuế 6,875%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_7
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_7
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_7
+msgid "Tax 7%"
+msgstr "Thuế 7%"
+
+#. module: account
+#: model:account.tax.group,name:account.22_account_tax_group_us_7_25
+#: model_terms:account.tax,description:account.22_account_tax_us_purchase_7_25
+#: model_terms:account.tax,description:account.22_account_tax_us_sale_7_25
+msgid "Tax 7.25%"
+msgstr "Thuế 7,25%"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_res_company__tax_calculation_rounding_method
@@ -17394,15 +18501,34 @@ msgstr ""
 #. module: account
 #: model:ir.model.fields,help:account.field_account_journal__sequence_override_regex
 msgid ""
-"Technical field used to enforce complex sequence composition that the system would normally misunderstand.\n"
-"This is a regex that can include all the following capture groups: prefix1, year, prefix2, month, prefix3, seq, suffix.\n"
-"The prefix* groups are the separators between the year, month and the actual increasing sequence number (seq).\n"
-"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+"Technical field used to enforce complex sequence composition that the system "
+"would normally misunderstand.\n"
+"This is a regex that can include all the following capture groups: prefix1, "
+"year, prefix2, month, prefix3, seq, suffix.\n"
+"The prefix* groups are the separators between the year, month and the actual "
+"increasing sequence number (seq).\n"
+"e.g: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?"
+"P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
 msgstr ""
 "Trường kỹ thuật được sử dụng để thực thi cấu trúc số thứ tự phức tạp mà hệ thống thường hiểu sai.\n"
 "Đây là một regex có thể bao gồm tất cả các nhóm sau: prefix1, year, prefix2, month, prefix3, seq, suffix.\n"
 "Các nhóm prefix* là các dấu phân cách giữa năm, tháng và số thứ tự tăng dần thực tế (seq).\n"
 "VD: ^(?P<prefix1>.*?)(?P<year>\\d{4})(?P<prefix2>\\D*?)(?P<month>\\d{2})(?P<prefix3>\\D+?)(?P<seq>\\d+)(?P<suffix>\\D*?)$"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_technology
+msgid "Technological products like laptops, desktops, servers, etc."
+msgstr "Các sản phẩm công nghệ như laptop, máy tính để bàn, máy chủ, v.v."
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_technology
+msgid "Technology"
+msgstr "Công nghệ"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_internet
+msgid "Telephone & Internet"
+msgstr "Điện thoại & internet"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_move_send_wizard__template_name
@@ -19107,7 +20233,8 @@ msgstr "Lỗi này đã xảy ra trong quá trình nhập:"
 #. module: account
 #: model_terms:ir.actions.act_window,help:account.action_account_moves_email_preview
 msgid ""
-"This view shows only the journal entries that were selected from another context,\n"
+"This view shows only the journal entries that were selected from another "
+"context,\n"
 "                such as for sending by email or reviewing a batch of records."
 msgstr ""
 "Giao diện này chỉ hiển thị các bút toán đã được chọn từ một ngữ cảnh khác, \n"
@@ -19362,8 +20489,7 @@ msgstr "Tổng (có dấu)"
 #. odoo-python
 #: code:addons/account/models/account_move.py:0
 msgid ""
-"Total amount due (including sales orders and this document): "
-"%(total_credit)s"
+"Total amount due (including sales orders and this document): %(total_credit)s"
 msgstr ""
 "Tổng số tiền còn phải thanh toán (bao gồm đơn bán và chứng từ này): "
 "%(total_credit)s"
@@ -19444,6 +20570,11 @@ msgid "Trade %s"
 msgstr "Thương mại %s"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_training
+msgid "Training and Documentation"
+msgstr "Đào tạo và tài liệu"
+
+#. module: account
 #: model:ir.model.fields,field_description:account.field_account_bank_statement_line__transaction_details
 msgid "Transaction Details"
 msgstr "Chi tiết giao dịch"
@@ -19515,6 +20646,18 @@ msgstr "Kết chuyển từ %s"
 #: code:addons/account/wizard/account_automatic_entry_wizard.py:0
 msgid "Transfer to %s"
 msgstr "Kết chuyển tới %s"
+
+#. module: account
+#: model:account.account,name:account.22_us_group_661
+msgid "Travel Expenses"
+msgstr "Chi phí đi lại"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_public_transportation
+msgid "Travel expenses done using public transit (metro, bus, tramways, ...)"
+msgstr ""
+"Chi phí đi lại sử dụng phương tiện giao thông công cộng (tàu điện ngầm, xe "
+"buýt, xe điện,...)"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_reconcile_model__trigger
@@ -19628,6 +20771,16 @@ msgstr "Chưa phân loại"
 #: code:addons/account/models/account_journal.py:0
 msgid "Undefined Yet"
 msgstr "Chưa xác định"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_undistributed_profits
+msgid "Undistributed Profits/Losses"
+msgstr "Lãi/lỗ chưa phân bổ"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_unemployment_insurance
+msgid "Unemployment Insurance"
+msgstr "Bảo hiểm thất nghiệp"
 
 #. module: account
 #: model:ir.model.fields,field_description:account.field_account_report__filter_unfold_all
@@ -20019,6 +21172,17 @@ msgid "User Tax Lock Date"
 msgstr "Ngày khóa sổ thuế (người dùng)"
 
 #. module: account
+#: model:account.account,name:account.22_account_account_us_utilities
+#: model:account.account,name:account.22_us_group_64
+msgid "Utilities"
+msgstr "Tiện ích"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_utilities
+msgid "Utility bills for water, gas, electricity, heating, etc"
+msgstr "Hóa đơn dịch vụ cho nước, gas, điện, sưởi ấm, v.v"
+
+#. module: account
 #: model:ir.model.fields,help:account.field_account_accrued_orders_wizard__currency_id
 #: model:ir.model.fields,help:account.field_account_partial_reconcile__company_currency_id
 msgid "Utility field to express amount currency"
@@ -20139,6 +21303,26 @@ msgstr "Tài khoản biến động"
 #: model:ir.model.fields,field_description:account.field_account_account__account_stock_variation_active
 msgid "Variation Account Active"
 msgstr "Tài khoản biến động đang hoạt động"
+
+#. module: account
+#: model:account.account,description:account.22_account_account_us_office_supplies
+msgid ""
+"Various supplies bought for your workplace or office, like pencils, paper, "
+"consumables, etc"
+msgstr ""
+"Văn phòng phẩm được mua cho nơi làm việc hoặc văn phòng của bạn, như bút "
+"chì, giấy, vật tư tiêu hao, v.v"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_vehicle_rent
+msgid "Vehicle Rent"
+msgstr "Cho thuê xe"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_vehicles
+#: model:account.account,name:account.22_account_account_us_vehicles_expense
+msgid "Vehicles"
+msgstr "Xe"
 
 #. module: account
 #: model:ir.model.fields.selection,name:account.selection__account_payment__partner_type__supplier
@@ -20449,6 +21633,11 @@ msgstr "Dòng công cụ"
 #: model:account.account,name:account.1_wip
 msgid "Work in Progress"
 msgstr "Chi phí sản xuất dở dang"
+
+#. module: account
+#: model:account.account,name:account.22_account_account_us_compensation_insurance
+msgid "Workers Compensation Insurance"
+msgstr "Bảo hiểm bồi thường cho người lao động"
 
 #. module: account
 #: model:account.account.tag,name:account.account_tag_wcap_deferred_revenue
@@ -21975,8 +23164,8 @@ msgstr "{amount} ({debit_credit}) từ {link}"
 #. module: account
 #: model:mail.template,subject:account.mail_template_invoice_subscriber
 msgid ""
-"{{ object.company_id.name }} - New invoice in {{ "
-"object.journal_id.display_name or 'Invoices' }} journal"
+"{{ object.company_id.name }} - New invoice in "
+"{{ object.journal_id.display_name or 'Invoices' }} journal"
 msgstr ""
 "{{ object.company_id.name }} - Hóa đơn mới trong sổ nhật ký {{ "
 "object.journal_id.display_name or 'Invoices' }}"
@@ -22019,8 +23208,3 @@ msgid ""
 "{{ object.company_id.name }} {{ object.payment_receipt_title }} (Ref {{ "
 "object.name or 'n/a' }})"
 msgstr "{{ object.company_id.name }} {{ object.payment_receipt_title }} (Tham chiếu {{ object.name or 'n/a' }})"
-
-#. module: account
-#: model:ir.model,website_form_label:account.model_res_partner
-msgid "Create a Customer"
-msgstr "Tạo khách hàng"

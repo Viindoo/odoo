@@ -1182,8 +1182,9 @@ export class SearchModel extends EventBus {
      * @param {Object} [options={}]
      * @param {string} [options.domain=false] domain to edit (false to use default domain).
      * @param {number} [options.groupId=false] facet groupId to edit a facet group in place
+     * @param {Function} [options.onConfirm] called after the filter is applied
      * */
-    spawnCustomFilterDialog({ domain = false, groupId = false } = {}) {
+    spawnCustomFilterDialog({ domain = false, groupId = false, onConfirm } = {}) {
         const create = !groupId; // no facet group to replace: we are adding a new filter
         this.dialog.add(DomainSelectorDialog, {
             resModel: this.resModel,
@@ -1194,6 +1195,7 @@ export class SearchModel extends EventBus {
                 if (nextDomain !== domain || create) {
                     this.splitAndAddDomain(nextDomain, groupId);
                 }
+                onConfirm?.();
             },
             disableConfirmButton: (domain) => domain === `[]`,
             title: _t("Custom Filter"),
@@ -1373,10 +1375,14 @@ export class SearchModel extends EventBus {
      */
     async _fetchPropertiesDefinition(resModel, fieldName) {
         const domain = [];
-        if (this.context.active_id) {
-            // assume the active id is the definition record
-            // and show only its properties
-            domain.push(["id", "=", this.context.active_id]);
+        if (this.context.active_id && this.context.active_model) {
+            // if the active record is the definition record, show only its
+            // properties; otherwise the active id has nothing to do with it
+            const fieldDefs = await this.fieldService.loadFields(resModel);
+            const { definition_record: definitionRecord } = fieldDefs[fieldName];
+            if (fieldDefs[definitionRecord].relation === this.context.active_model) {
+                domain.push(["id", "=", this.context.active_id]);
+            }
         }
 
         const definitions = await this.fieldService.loadPropertyDefinitions(
@@ -1422,8 +1428,9 @@ export class SearchModel extends EventBus {
     }
 
     /**
-     * Creates 1 "Shared" filter from URl encoded domain.
-     * @param {string} urlDomain - Uri encoded domain
+     * Creates 1 "Shared" filter from the URL domain.
+     * The router already decodes the query string: values are used as is.
+     * @param {string} urlDomain - domain from the URL
      * @param {{ anyErrors: boolean, anySuccess: boolean }} urlApplyStatus
      */
     _createUrlFilter(urlDomain, urlApplyStatus) {
@@ -1431,11 +1438,10 @@ export class SearchModel extends EventBus {
             return;
         }
         try {
-            const decodedDomain = decodeURIComponent(urlDomain);
             this.createNewFilters([
                 {
                     description: "Shared",
-                    domain: new Domain(decodedDomain).toString(),
+                    domain: new Domain(urlDomain).toString(),
                     name: "sharedDomainFromUrl",
                 },
             ]);
@@ -1447,12 +1453,12 @@ export class SearchModel extends EventBus {
 
     /**
      * Recreates GroupBys (including sub items and order) filter from encoded parameters
-     * @param {string} urlGroupBy - encoded list of fields to group by
+     * @param {string} urlGroupBy - JSON list of fields to group by
      * @param {{ anyErrors: boolean, anySuccess: boolean }} urlApplyStatus
      */
     _createUrlGroupBy(urlGroupBy, urlApplyStatus) {
         try {
-            const decodedGroupBys = urlGroupBy ? JSON.parse(decodeURIComponent(urlGroupBy)) : [];
+            const decodedGroupBys = urlGroupBy ? JSON.parse(urlGroupBy) : [];
             if (decodedGroupBys.length === 0) {
                 return;
             }
@@ -1465,7 +1471,7 @@ export class SearchModel extends EventBus {
 
     /**
      * Recreates ordering logic (either from fields or groupBy)
-     * @param {Object} urlOrderBy - encoded orderBy (can be multiple)
+     * @param {string} urlOrderBy - JSON orderBy (can be multiple)
      * @param {{ anyErrors: boolean, anySuccess: boolean }} urlApplyStatus
      */
     _createUrlOrderBy(urlOrderBy, urlApplyStatus) {
@@ -1473,7 +1479,7 @@ export class SearchModel extends EventBus {
             return;
         }
         try {
-            this.globalOrderBy = JSON.parse(decodeURIComponent(urlOrderBy));
+            this.globalOrderBy = JSON.parse(urlOrderBy);
             const orderByCount = this.globalOrderBy.find((o) => o.name == "__count");
             if (orderByCount) {
                 this.orderByCount = orderByCount.asc ? "Asc" : "Desc";

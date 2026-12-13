@@ -870,6 +870,7 @@ class HrLeave(models.Model):
                 domain = [
                     ('start_date', '<=', leave.request_date_to),
                     ('end_date', '>=', leave.request_date_from),
+                    ('company_id', '=', (leave.employee_company_id or self.env.company).id),
                     '|',
                         ('resource_calendar_id', '=', False),
                         ('resource_calendar_id', '=', leave.resource_calendar_id.id),
@@ -1318,8 +1319,8 @@ class HrLeave(models.Model):
         """Move the end of the requests to give them the ``number_of_hours`` set.
 
         Only for requests to approve: the end is planned on the version's schedule from
-        ``date_from`` (or on the clock, see :meth:`_plans_hours_on_the_clock`) and written on
-        ``request_date_to``/``request_hour_to``.
+        ``date_from`` (or on the clock, see :meth:`_plans_hours_on_the_clock`, and for a single
+        day on a flexible schedule) and written on ``request_date_to``/``request_hour_to``.
 
         :raise ValidationError: if the hours do not fit in the working time of the request days
         """
@@ -1337,7 +1338,8 @@ class HrLeave(models.Model):
             days_start = leave._to_utc(leave.request_date_from, 0, leave.employee_id).replace(tzinfo=UTC)
             days_end = leave._to_utc(leave.request_date_to + timedelta(days=1), 0, leave.employee_id).replace(tzinfo=UTC)
             worked_hours = calendar.get_work_hours_count(days_start, days_end, compute_leaves=compute_leaves)
-            if leave._plans_hours_on_the_clock(worked_hours):
+            flexible_day = calendar._is_flexible() and leave.request_date_from == leave.request_date_to
+            if flexible_day or leave._plans_hours_on_the_clock(worked_hours):
                 request_date_hour_to = leave.date_from + relativedelta(hours=leave.number_of_hours)
             else:
                 request_date_hour_to = calendar.plan_hours(
@@ -1657,14 +1659,17 @@ class HrLeave(models.Model):
         'work_entry_type_id', 'number_of_hours',
         'work_entry_type_request_unit', 'number_of_days', 'department_id',
     )
-    @api.depends_context('short_name', 'hide_employee_name', 'groupby', 'scale')
+    @api.depends_context('uid', 'short_name', 'hide_employee_name', 'groupby', 'scale')
     def _compute_display_name(self):
+        is_officer = self.env.user.has_group('hr_holidays.group_hr_holidays_user')
         for leave in self:
+            # Same users as _compute_description, checked on the user because the name is also computed under sudo.
+            show_type = is_officer or self.env.user in (leave.user_id, leave.employee_id.leave_manager_id)
             leave.display_name = self._build_leave_display_name(
                 tz=leave.tz,
                 leave=leave,
                 employee_name=leave.employee_id.name or "",
-                work_entry_type_display=(
+                work_entry_type_display=show_type and (
                     leave.work_entry_type_id.display_code
                     or leave.work_entry_type_id.name
                 ),

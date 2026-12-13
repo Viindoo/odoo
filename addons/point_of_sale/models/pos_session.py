@@ -520,7 +520,7 @@ class PosSession(models.Model):
         self._handle_bank_payment_method_difference(payment_method_closing)
         self._handle_cash_statement_entries(payment_method_closing)
 
-        statement = self.bank_statement_id
+        statement = self.sudo().bank_statement_id
         if statement:
             statement._compute_balance_end_real()
 
@@ -588,7 +588,7 @@ class PosSession(models.Model):
         cash_payments_summary = sum(cash_payments.mapped('amount'))
         non_cash_payment_method_ids = self.payment_method_ids - cash_pm
         non_cash_payments_grouped_by_method_id = {pm: orders.payment_ids.filtered(lambda p: p.payment_method_id == pm) for pm in non_cash_payment_method_ids}
-        ending_cash_balance = self.bank_statement_id.balance_end or 0
+        ending_cash_balance = self.sudo().bank_statement_id.balance_end or 0
         cash_in_out_list = self.get_cash_in_out_list()
         opening_amount = self.config_id._get_opening_balance()
 
@@ -783,7 +783,7 @@ class PosSession(models.Model):
         signed_amount = amount * sign
         # partner_id is the cashier, not the counterpart of the cash move
         cash_pm._create_payment_line(
-            self,
+            self._get_cash_move_session(),
             signed_amount,
             cash_pm.journal_id.suspense_account_id,
             message,
@@ -813,6 +813,16 @@ class PosSession(models.Model):
             invoice_list.append(invoice)
 
         return invoice_list
+
+    def _get_cash_move_session(self):
+        self.ensure_one()
+        if self.state not in ('closing_control', 'closed'):
+            return self
+        open_session = self.search([
+            ('state', '=', 'opened'),
+            ('config_id', '=', self.config_id.id),
+        ], limit=1)
+        return open_session or self
 
     def _get_total_invoice(self):
         amount = 0
@@ -933,7 +943,7 @@ class PosSession(models.Model):
             })
             difference = counted - last_balance
         else:
-            end = self.bank_statement_id.balance_end
+            end = self.sudo().bank_statement_id.balance_end
             difference = counted - end
 
         rounding = self.currency_id.rounding

@@ -1415,6 +1415,15 @@ msgid "All Warehouses"
 msgstr "Tất cả kho"
 
 #. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"All our contractual relations will be governed exclusively by United States "
+"law."
+msgstr ""
+"Tất cả các mối quan hệ hợp đồng của chúng tôi sẽ chỉ được điều chỉnh bởi "
+"luật pháp Hoa Kỳ."
+
+#. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_move__returned_move_ids
 msgid "All returned moves"
 msgstr "Tất cả dịch chuyển trả hàng"
@@ -1861,6 +1870,27 @@ msgstr ""
 "Nếu không, số lượng này bao gồm số lượng được lưu trữ trong bất kỳ Địa điểm tồn kho nào có loại là 'nội bộ'."
 
 #. module: stock
+#: model:ir.model.fields,help:stock.field_product_product__free_qty
+msgid ""
+"Available quantity (computed as Quantity On Hand - reserved quantity - "
+"quantity to remove)\n"
+"In a context with a single Stock Location, this includes goods stored in "
+"this location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods stored in the "
+"Stock Location of this Warehouse, or any of its children.\n"
+"Otherwise, this includes goods stored in any Stock Location with 'internal' "
+"type."
+msgstr ""
+"Số lượng có sẵn (được tính bằng Số lượng hiện có - Số lượng đặt trước - Số "
+"lượng cần loại bỏ)\n"
+"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng được lưu trữ trong "
+"vị trí này, hoặc các vị trí phụ của nó.\n"
+"Đối với một Kho hàng, số lượng này bao gồm số lượng được lưu trữ trong Vị "
+"trí tồn kho của Kho hàng này, hoặc các vị trí phụ của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng được lữu trữ trong bất kỳ Vị trí "
+"tồn kho nào có loại là 'nội bộ'."
+
+#. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking__backorder_id
 msgid "Back Order of"
 msgstr "Phiếu còn lại của"
@@ -2059,6 +2089,15 @@ msgid "Before scheduled date"
 msgstr "Trước ngày dự kiến"
 
 #. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"Below text serves as a suggestion and doesn’t engage Odoo S.A. "
+"responsibility."
+msgstr ""
+"Văn bản dưới đây được xem như một gợi ý và không liên quan đến trách nhiệm "
+"của Odoo S.A."
+
+#. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_package__quant_ids
 msgid "Bulk Content"
 msgstr "Hàng rời"
@@ -2242,6 +2281,25 @@ msgstr "Nhóm"
 #: model:ir.model.fields,field_description:stock.field_product_template__route_from_categ_ids
 msgid "Category Routes"
 msgstr "Tuyến cung ứng của nhóm"
+
+#. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"Certain countries apply withholding at source on the amount of invoices, in "
+"accordance with their internal legislation. Any withholding at source will "
+"be paid by the client to the tax authorities. Under no circumstances can My "
+"Company (Chicago) become involved in costs related to a country's "
+"legislation. The amount of the invoice will therefore be due to My Company "
+"(Chicago) in its entirety and does not include any costs relating to the "
+"legislation of the country in which the client is located."
+msgstr ""
+"Một số quốc gia áp dụng khấu lưu tại nguồn đối với số tiền hóa đơn, theo "
+"luật nội bộ của họ. Mọi khoản khấu trừ tại nguồn sẽ được khách hàng thanh "
+"toán cho cơ quan thuế. Trong mọi trường hợp, Công ty của tôi (Chicago) không "
+"được tạo ra các chi phí liên quan đến luật pháp của một quốc gia. Do đó, "
+"toàn bộ số tiền của hóa đơn sẽ do Công ty của tôi (Chicago) thanh toán hết "
+"và không bao gồm bất kỳ chi phí nào liên quan đến luật pháp của quốc gia nơi "
+"khách hàng cư trú."
 
 #. module: stock
 #. odoo-python
@@ -2451,6 +2509,12 @@ msgid "Confirm"
 msgstr "Xác nhận"
 
 #. module: stock
+#: model:res.company,free_order_label:stock.res_company_1
+#, fuzzy
+msgid "Confirm Order"
+msgstr "Xác nhận đơn hàng"
+
+#. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid "Confirmation Email"
 msgstr "Email xác nhận"
@@ -2632,6 +2696,11 @@ msgstr "Tạo số lô/sê-ri mới"
 #: model_terms:ir.ui.view,arch_db:stock.view_stock_quant_form
 msgid "Create Stock"
 msgstr "Tạo tồn kho"
+
+#. module: stock
+#: model:ir.model,website_form_label:stock.model_res_partner
+msgid "Create a Customer"
+msgstr "Tạo một khách hàng"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.view_backorder_confirmation
@@ -4003,6 +4072,27 @@ msgstr ""
 "Nếu không, số lượng này bao gồm số lượng được lưu trữ trong bất kỳ Địa điểm tồn kho nào có loại là 'nội bộ'."
 
 #. module: stock
+#: model:ir.model.fields,help:stock.field_product_product__virtual_available
+msgid ""
+"Forecast quantity (computed as Quantity On Hand - Outgoing + Incoming - "
+"Quantity to Remove)\n"
+"In a context with a single Stock Location, this includes goods stored in "
+"this location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods stored in the "
+"Stock Location of this Warehouse, or any of its children.\n"
+"Otherwise, this includes goods stored in any Stock Location with 'internal' "
+"type."
+msgstr ""
+"Số lượng dự kiến (được tính bằng Số lượng hiện có - Số lượng sắp xuất + Số "
+"lượng sắp nhập - Số lượng cần loại bỏ)\n"
+"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng được lưu trữ trong "
+"vị trí này, hoặc các vị trí phụ của nó.\n"
+"Đối với một Kho hàng, số lượng này bao gồm số lượng được lưu trữ trong Vị "
+"trí tồn kho của Kho hàng này, hoặc các vị trí phụ của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng được lữu trữ trong bất kỳ Vị trí "
+"tồn kho nào có loại là 'nội bộ'."
+
+#. module: stock
 #. odoo-javascript
 #: code:addons/stock/static/src/stock_forecasted/forecasted_header.xml:0
 #: model_terms:ir.ui.view,arch_db:stock.product_product_stock_tree
@@ -4445,6 +4535,18 @@ msgid "Icon to indicate an exception activity."
 msgstr "Biểu tượng báo hoạt động ngoại lệ."
 
 #. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"If a payment is still outstanding more than sixty (60) days after the due "
+"payment date, My Company (Chicago) reserves the right to call on the "
+"services of a debt recovery company. All legal expenses will be payable by "
+"the client."
+msgstr ""
+"Nếu khoản thanh toán vẫn chưa được thanh toán quá sáu mươi (60) ngày sau "
+"ngày đến hạn, Công ty của Tôi (Chicago) có quyền sử dụng dịch vụ của một "
+"công ty thu hồi nợ. Mọi chi phí pháp lý sẽ được thanh toán bởi khách hàng."
+
+#. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 msgid ""
 "If a separator is defined, a QR code containing all serial numbers contained"
@@ -4733,6 +4835,19 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:stock.stock_package_view_search
 msgid "In internal locations"
 msgstr "Trong địa điểm nội bộ"
+
+#. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"In order for it to be admissible, My Company (Chicago) must be notified of "
+"any claim by means of a letter sent by recorded delivery to its registered "
+"office within 8 days of the delivery of the goods or the provision of the "
+"services."
+msgstr ""
+"Để được chấp nhận, Công ty của Tôi (Chicago) phải được thông báo về mọi "
+"khiếu nại nào bằng thư, được gửi theo phương thức chuyển phát cụ thể đến văn "
+"phòng đã đăng ký của công ty trong vòng 8 ngày kể từ ngày giao hàng hoặc "
+"cung cấp dịch vụ."
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking_batch__state__in_progress
@@ -5984,6 +6099,11 @@ msgid "May"
 msgstr "Tháng 5"
 
 #. module: stock
+#: model:res.company,partnership_label:stock.res_company_1
+msgid "Members"
+msgstr "Thành viên"
+
+#. module: stock
 #: model:ir.actions.server,name:stock.action_merge_batch_picking
 msgid "Merge"
 msgstr "Hợp nhất"
@@ -6198,6 +6318,24 @@ msgid "My Activity Deadline"
 msgstr "Hạn hoạt động của tôi"
 
 #. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"My Company (Chicago) undertakes to do its best to supply performant services "
+"in due time in accordance with the agreed timeframes. However, none of its "
+"obligations can be considered as being an obligation to achieve results. My "
+"Company (Chicago) cannot under any circumstances, be required by the client "
+"to appear as a third party in the context of any claim for damages filed "
+"against the client by an end consumer."
+msgstr ""
+"Công ty của tôi (Chicago) cam kết sẽ cố gắng hết sức để cung cấp các dịch vụ "
+"hiệu quả trong thời gian thích hợp theo khung thời gian đã thỏa thuận. Tuy "
+"nhiên, không có nghĩa vụ nào của nó có thể được coi là nghĩa vụ phải đạt "
+"được kết quả. Trong bất kỳ trường hợp nào, Công ty của tôi (Chicago) không "
+"được khách hàng yêu cầu xuất hiện với tư cách là bên thứ ba trong bối cảnh "
+"người tiêu dùng cuối cùng có khiếu nại về những thiệt hại mà khách hàng đã "
+"nộp cho khách hàng."
+
+#. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.quant_search_view
 msgid "My Counts"
 msgstr "Kiểm kê của tôi"
@@ -6266,6 +6404,13 @@ msgstr "Mới"
 #: model:ir.actions.act_window,name:stock.action_picking_form
 msgid "New Transfer"
 msgstr "Phiếu kho mới"
+
+#. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_lot__activity_calendar_event_id
+#: model:ir.model.fields,field_description:stock.field_stock_picking__activity_calendar_event_id
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện trên lịch cho hoạt động tiếp theo"
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_lot__activity_date_deadline
@@ -6591,6 +6736,15 @@ msgstr ""
 " của sản phẩm"
 
 #. module: stock
+#: model:ir.model.fields,help:stock.field_stock_quant__available_quantity
+msgid ""
+"On hand quantity which hasn't been reserved on a transfer and is still "
+"fresh, in the default unit of measure of the product"
+msgstr ""
+"Số lượng hiện có chưa được đặt trước trong một lệnh chuyển hàng và vẫn còn "
+"mới, theo đơn vị đo lường mặc định của sản phẩm"
+
+#. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__lot_label_layout__label_quantity__lots
 msgid "One per lot/SN"
 msgstr "Một trên mỗi số lô/sê-ri"
@@ -6836,6 +6990,24 @@ msgstr "Quy tắc đặt hàng lại gốc"
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_form
 msgid "Other Information"
 msgstr "Thông tin khác"
+
+#. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"Our invoices are payable within 21 working days, unless another payment "
+"timeframe is indicated on either the invoice or the order. In the event of "
+"non-payment by the due date, My Company (Chicago) reserves the right to "
+"request a fixed interest payment amounting to 10% of the sum remaining due. "
+"My Company (Chicago) will be authorized to suspend any provision of services "
+"without prior warning in the event of late payment."
+msgstr ""
+"Hóa đơn của chúng tôi được thanh toán trong vòng 21 ngày làm việc, trừ khi "
+"khung thời gian thanh toán khác được ghi trên hóa đơn hoặc đơn đặt hàng. "
+"Trong trường hợp không thanh toán trước hạn, Công ty của Tôi (Chicago) có "
+"quyền yêu cầu thanh toán lãi suất cố định lên tới 10% số tiền còn lại chưa "
+"thanh toán. Công ty của Tôi (Chicago) sẽ được ủy quyền để đình chỉ bất kỳ "
+"hoạt động cung cấp dịch vụ nào mà không cần cảnh báo trước trong trường hợp "
+"thanh toán chậm."
 
 #. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__out_type_id
@@ -7250,6 +7422,12 @@ msgid "Partner-Specific Instructions"
 msgstr "Hướng dẫn riêng cho đối tác"
 
 #. module: stock
+#: model:res.company,pay_now_label:stock.res_company_1
+#, fuzzy
+msgid "Pay now"
+msgstr "Thanh toán ngay"
+
+#. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_orderpoint_suggest__percent_factor
 #: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__percent_factor
 msgid "Percent Factor"
@@ -7445,6 +7623,11 @@ msgid ""
 msgstr ""
 "Nhấn nút \"Mới\" để xác định số lượng cho sản phẩm trong tồn kho của bạn "
 "hoặc nhập số lượng từ bảng tính thông qua menu Tác vụ"
+
+#. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_move__price_unit
+msgid "Price Unit"
+msgstr "Đơn giá"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking__validate_button_style__primary
@@ -8163,6 +8346,13 @@ msgid "RETURN OF"
 msgstr "TRẢ HÀNG CỦA"
 
 #. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_lot__rating_ids
+#: model:ir.model.fields,field_description:stock.field_stock_picking__rating_ids
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_picking__state__assigned
 #: model_terms:ir.ui.view,arch_db:stock.view_move_search
 #: model_terms:ir.ui.view,arch_db:stock.view_picking_internal_search
@@ -8845,9 +9035,21 @@ msgid "SMS Confirmation"
 msgstr "Xác nhận qua SMS"
 
 #. module: stock
+#: model:ir.model.fields,field_description:stock.field_stock_lot__message_has_sms_error
+#: model:ir.model.fields,field_description:stock.field_stock_picking__message_has_sms_error
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
+
+#. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.package_pdf_label
 msgid "SSCC:"
 msgstr ""
+
+#. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid "STANDARD TERMS AND CONDITIONS OF SALE"
+msgstr "ĐIỀU KHOẢN VÀ ĐIỀU KIỆN CỦA BÁN HÀNG TIÊU CHUẨN"
 
 #. module: stock
 #: model:ir.model.fields.selection,name:stock.selection__stock_orderpoint_suggest__based_on__last_year
@@ -9852,6 +10054,11 @@ msgid "Stock by Location"
 msgstr "Tồn kho theo địa điểm"
 
 #. module: stock
+#: model:ir.model,name:stock.model_stock_replenishment_info
+msgid "Stock delivery time information"
+msgstr ""
+
+#. module: stock
 #: model:ir.model.fields,field_description:stock.field_stock_picking_batch__move_line_ids
 msgid "Stock move lines"
 msgstr "Chi tiết dịch chuyển kho"
@@ -10155,6 +10362,19 @@ msgstr "Phiếu còn lại %(backorder_picking_link)s đã được tạo."
 #: model:ir.model.constraint,message:stock.constraint_stock_location_barcode_company_uniq
 msgid "The barcode for a location must be unique per company!"
 msgstr "Mã vạch cho một địa điểm của mỗi công ty phải là duy nhất!"
+
+#. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid ""
+"The client explicitly waives its own standard terms and conditions, even if "
+"these were drawn up after these standard terms and conditions of sale. In "
+"order to be valid, any derogation must be expressly agreed to in advance in "
+"writing."
+msgstr ""
+"Khách hàng từ bỏ một cách rõ ràng các điều khoản và điều kiện tiêu chuẩn của "
+"riêng mình, ngay cả khi những điều khoản và điều kiện đó được soạn thảo sau "
+"các điều khoản và điều kiện bán hàng tiêu chuẩn này. Để có hiệu lực, việc "
+"huỷ bỏ phải được đồng ý trước một cách rõ ràng bằng văn bản."
 
 #. module: stock
 #. odoo-python
@@ -11516,6 +11736,7 @@ msgstr "Phiếu kho đang chờ"
 #: model:ir.model.fields,field_description:stock.field_stock_rule__warehouse_id
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse__name
 #: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__warehouse_id
+#: model_terms:ir.ui.view,arch_db:stock.quant_search_view
 #: model_terms:ir.ui.view,arch_db:stock.replenishment_option_tree_view
 #: model_terms:ir.ui.view,arch_db:stock.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:stock.stock_reorder_report_search
@@ -12233,6 +12454,11 @@ msgid "You need to supply a Lot/Serial number for products %s."
 msgstr "Bạn cần cung cấp số lô/sê-ri cho sản phẩm %s."
 
 #. module: stock
+#: model_terms:res.company,invoice_terms_html:stock.res_company_1
+msgid "You should update this document to reflect your T&amp;C."
+msgstr "Bạn nên cập nhật tài liệu này để phản ánh T&amp;C."
+
+#. module: stock
 #. odoo-python
 #: code:addons/stock/models/stock_warehouse.py:0
 msgid ""
@@ -12262,6 +12488,15 @@ msgstr ""
 "Bạn sẽ tìm thấy ở đây các đề xuất bổ sung hàng thông minh dựa trên dự báo tồn kho.\n"
 "            Tạo quy tắc bổ sung hàng mới nếu bạn muốn duy trì mức tồn kho tối thiểu cho\n"
 "            một số sản phẩm, và tự động hóa các quy tắc này để tạo yêu cầu báo giá (RFQ) hoặc đơn đặt hàng Sản xuất."
+
+#. module: stock
+#: model_terms:res.company,lunch_notify_message:stock.res_company_1
+msgid ""
+"Your lunch has been delivered.\n"
+"Enjoy your meal!"
+msgstr ""
+"Bữa trưa của bạn đã được giao.\n"
+"Chúc bạn ngon miệng!"
 
 #. module: stock
 #: model_terms:ir.ui.view,arch_db:stock.return_label_header

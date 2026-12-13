@@ -202,6 +202,7 @@ class AccountFiscalPosition(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        self._clear_auto_apply_cache()
         for vals in vals_list:
             zip_from = vals.get('zip_from')
             zip_to = vals.get('zip_to')
@@ -210,6 +211,7 @@ class AccountFiscalPosition(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
+        self._clear_auto_apply_cache()
         zip_from = vals.get('zip_from')
         zip_to = vals.get('zip_to')
         if zip_from or zip_to:
@@ -217,10 +219,15 @@ class AccountFiscalPosition(models.Model):
                 vals['zip_from'], vals['zip_to'] = self._convert_zip_values(zip_from or rec.zip_from, zip_to or rec.zip_to)
         return super(AccountFiscalPosition, self).write(vals)
 
+    @api.ondelete(at_uninstall=False)
+    def _clear_auto_apply_cache(self):
+        self.env.cr.cache.pop('auto_apply_fpos', None)
+
     def _get_first_matching_fpos(self, partner):
         sorted_fpos = self.sorted(key=lambda f: (-len(f.company_id.sudo().parent_ids), f.sequence))  # company specific first, then sequence
+        validation_functions = self._get_fpos_validation_functions(partner)
         for fpos in sorted_fpos:
-            if all(fn(fpos) for fn in self._get_fpos_validation_functions(partner)):
+            if all(fn(fpos) for fn in validation_functions):
                 return fpos
         return self.env['account.fiscal.position']
 
@@ -286,8 +293,10 @@ class AccountFiscalPosition(models.Model):
         if not partner.country_id:
             return self.env['account.fiscal.position']
 
-        all_auto_apply_fpos = self.search(self._check_company_domain(self.env.company) + [('auto_apply', '=', True)])
-
+        cache = self.env.cr.cache.setdefault('auto_apply_fpos', {})  # {company: auto_apply_fpos_ids}
+        if cache.get(self.env.company) is None:
+            cache[self.env.company] = self.search(self._check_company_domain(self.env.company) + [('auto_apply', '=', True)]).ids
+        all_auto_apply_fpos = self.browse(cache[self.env.company])
         return all_auto_apply_fpos._get_first_matching_fpos(delivery)
 
     def action_open_related_taxes(self):
@@ -978,30 +987,33 @@ class ResPartner(models.Model):
         if not self.new({'vat': vat}).has_vat:
             return
 
+        criteria = []
+        name = (customer_values.get('name') or '').strip()
+
+        def add_vat_criteria(vat_domain):
+            if name:
+                criteria.append({'domain': [*vat_domain, ('name', '=ilike', name)]})
+            criteria.append({'domain': vat_domain})
+
         # Sometimes, the vat is specified with some whitespaces or dots.
         normalized_vat = vat.replace(' ', '').replace('.', '')
         country_prefix = re.match('^[a-zA-Z]{2}|^', vat).group()
 
-        criteria = []
         if country_code := customer_values.get('country_code'):
-            criteria.append({'domain': [('vat', 'in', (normalized_vat, vat)), ('country_id.code', '=', country_code.upper())]})
-        criteria.append({'domain': [('vat', 'in', (normalized_vat, vat))]})
+            add_vat_criteria([('vat', 'in', (normalized_vat, vat)), ('country_id.code', '=', country_code.upper())])
+        add_vat_criteria([('vat', 'in', (normalized_vat, vat))])
         extra_vat_values = self._get_country_specific_vat_variants(normalized_vat, country_prefix)
         if extra_vat_values:
-            criteria.append({'domain': [('vat', 'in', extra_vat_values)]})
+            add_vat_criteria([('vat', 'in', extra_vat_values)])
         if country_prefix:
-            criteria.append({
-                'domain': [
-                    ('vat', 'in', (normalized_vat[2:], vat[2:])),
-                    ('country_id.code', '=', country_prefix.upper()),
-                ],
-            })
-            criteria.append({
-                'domain': [
-                    ('vat', 'in', (normalized_vat[2:], vat[2:])),
-                    ('country_id.code', '=', False),
-                ],
-            })
+            add_vat_criteria([
+                ('vat', 'in', (normalized_vat[2:], vat[2:])),
+                ('country_id.code', '=', country_prefix.upper()),
+            ])
+            add_vat_criteria([
+                ('vat', 'in', (normalized_vat[2:], vat[2:])),
+                ('country_id.code', '=', False),
+            ])
 
         try:
             vat_only_numeric = str(int(re.sub(r'^\D{2}', '', normalized_vat) or 0))
@@ -1013,7 +1025,10 @@ class ResPartner(models.Model):
                 static_domain = values['static_domain']
                 vat_prefix_regex = values['vat_prefix_regex']
 
-                query = self._search(static_domain + [('active', '=', True)], limit=2)
+                domain = static_domain + [('active', '=', True)]
+                if values.get('name'):
+                    domain += [('name', '=ilike', values['name'])]
+                query = self._search(domain, limit=2)
                 query.add_where(SQL(
                     "%s ~ %s",
                     self._field_to_sql(self._table, 'vat'),
@@ -1028,10 +1043,13 @@ class ResPartner(models.Model):
             else:
                 vat_prefix_regex = '([A-z]{2})?'
 
-            criteria.append({
+            regex_criterion = {
                 'vat_prefix_regex': vat_prefix_regex,
                 'search_method': search_vat_regex,
-            })
+            }
+            if name:
+                criteria.append({**regex_criterion, 'name': name})
+            criteria.append(regex_criterion)
 
         return {
             'criteria': criteria,

@@ -211,6 +211,15 @@ msgid "6 months"
 msgstr "6 tháng"
 
 #. module: product
+#: model_terms:product.template,website_description:product.product_product_4_product_template
+msgid ""
+"<a href=\"/contactus\" class=\"mb-2 btn btn-primary "
+"o_translate_inline\">Contact Us</a>"
+msgstr ""
+"<a href=\"/contactus\" class=\"mb-2 btn btn-primary o_translate_inline\">"
+"Liên hệ</a>"
+
+#. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_pricelist_item_form_view
 msgid ""
 "<i class=\"oi mx-2 oe_edit_only\" data-icon=\"east\" aria-label=\"Arrow "
@@ -737,6 +746,19 @@ msgid "Available Packaging"
 msgstr "Quy cách đóng gói khả dụng"
 
 #. module: product
+#: model:ir.model.fields,help:product.field_product_product__free_qty
+msgid ""
+"Available quantity (computed as Quantity On Hand - reserved quantity - "
+"quantity to remove)\n"
+"In a context with a single Stock Location, this includes goods stored in "
+"this location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods stored in the "
+"Stock Location of this Warehouse, or any of its children.\n"
+"Otherwise, this includes goods stored in any Stock Location with 'internal' "
+"type."
+msgstr ""
+
+#. module: product
 #. odoo-javascript
 #: code:addons/product/static/src/product_catalog/kanban_controller.js:0
 msgid "Back to Order"
@@ -1156,6 +1178,11 @@ msgid "Create"
 msgstr "Tạo"
 
 #. module: product
+#: model:ir.model,website_form_label:product.model_res_partner
+msgid "Create a Customer"
+msgstr "Tạo một khách hàng"
+
+#. module: product
 #: model_terms:ir.actions.act_window,help:product.product_pricelist_action2
 msgid "Create a new pricelist"
 msgstr "Tạo bảng giá mới"
@@ -1261,6 +1288,29 @@ msgstr "Mét khối (m³)"
 #: model:ir.model.fields,field_description:product.field_product_template_attribute_value__currency_id
 msgid "Currency"
 msgstr "Tiền tệ"
+
+#. module: product
+#: model:ir.model.fields,help:product.field_product_product__qty_available
+msgid ""
+"Current quantity of products.\n"
+"In a context with a single Stock Location, this includes goods stored at "
+"this Location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods stored in the "
+"Stock Location of this Warehouse, or any of its children.\n"
+"stored in the Stock Location of the Warehouse of this Shop, or any of its "
+"children.\n"
+"Otherwise, this includes goods stored in any Stock Location with 'internal' "
+"type."
+msgstr ""
+"Số lượng hiện tại của sản phẩm.\n"
+"Trong ngữ cảnh với một Vị trí tồn kho, số lượng này bao gồm hàng hoá được "
+"lưu trữ tại vị trí này, hoặc bất kỳ vị trí phụ nào.\n"
+"Trong ngữ cảnh với một Kho hàng, số lượng này bao gồm hàng hoá được lưu trữ "
+"trong Vị trí tồn kho của Kho hàng này, hoặc bất kỳ vị trí phụ nào\n"
+"được lưu trữ tại Vị trí tồn kho trong Kho hàng của Xưởng này, hoặc bất kỳ vị "
+"trí phụ nào.\n"
+"Nếu không, số lượng này bao gồm hàng hoá được lưu trữ trong bất kỳ Vị trí "
+"tồn kho nào có loại 'nội bộ'."
 
 #. module: product
 #: model:product.attribute.value,name:product.pav_custom
@@ -1628,6 +1678,11 @@ msgstr ""
 "Giá trị được hiển thị phụ thuộc vào múi giờ được thiết lập trong tùy chọn của bạn."
 
 #. module: product
+#: model_terms:product.template,website_description:product.product_product_4_product_template
+msgid "Ergonomic"
+msgstr "Dễ sử dụng"
+
+#. module: product
 #. odoo-javascript
 #: code:addons/product/static/src/js/pricelist_report/product_pricelist_report.js:0
 msgid "Error exporting file. Please try again."
@@ -1770,6 +1825,27 @@ msgstr ""
 "Được biểu thị theo đơn vị tính mặc định của sản phẩm."
 
 #. module: product
+#: model:ir.model.fields,help:product.field_product_product__virtual_available
+msgid ""
+"Forecast quantity (computed as Quantity On Hand - Outgoing + Incoming - "
+"Quantity to Remove)\n"
+"In a context with a single Stock Location, this includes goods stored in "
+"this location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods stored in the "
+"Stock Location of this Warehouse, or any of its children.\n"
+"Otherwise, this includes goods stored in any Stock Location with 'internal' "
+"type."
+msgstr ""
+"Số lượng dự kiến (được tính bằng Số lượng hiện có - Số lượng sắp xuất + Số "
+"lượng sắp nhập - Số lượng cần loại bỏ)\n"
+"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng được lưu trữ trong "
+"vị trí này, hoặc các vị trí phụ của nó.\n"
+"Đối với một Kho hàng, số lượng này bao gồm số lượng được lưu trữ trong Vị "
+"trí tồn kho của Kho hàng này, hoặc các vị trí phụ của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng được lữu trữ trong bất kỳ Vị trí "
+"tồn kho nào có loại là 'nội bộ'."
+
+#. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_view_list_qty
 msgid "Forecasted"
 msgstr "Dự kiến"
@@ -1803,6 +1879,11 @@ msgstr "Bàn làm việc cho bốn người"
 #: model:ir.model.fields,field_description:product.field_product_template__free_qty
 msgid "Free To Use"
 msgstr "Có thể sử dụng"
+
+#. module: product
+#: model:ir.model.fields,field_description:product.field_product_product__free_qty
+msgid "Free To Use Quantity "
+msgstr ""
 
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_attribute_value__is_custom
@@ -2414,9 +2495,23 @@ msgid "Local Delivery"
 msgstr "Giao hàng trong nước"
 
 #. module: product
+#: model_terms:product.template,website_description:product.product_product_4_product_template
+msgid "Locally handmade"
+msgstr "Sản xuất thủ công tại địa phương"
+
+#. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_template_form_view
 msgid "Logistics"
 msgstr "Kho vận"
+
+#. module: product
+#: model_terms:product.template,website_description:product.product_product_4_product_template
+msgid ""
+"Looking for a custom bamboo stain to match existing furniture? Contact us "
+"for a quote."
+msgstr ""
+"Bạn đang tìm sản phẩm tre có thể điều chỉnh được để phù hợp với nội thất đã "
+"có? Hãy liên hệ để nhận báo giá."
 
 #. module: product
 #: model:product.attribute.value,name:product.pav_size_m
@@ -2607,6 +2702,13 @@ msgstr "Mới"
 #: model:product.attribute.value,name:product.pav_brand_new_balance
 msgid "New Balance"
 msgstr ""
+
+#. module: product
+#: model:ir.model.fields,field_description:product.field_product_pricelist__activity_calendar_event_id
+#: model:ir.model.fields,field_description:product.field_product_product__activity_calendar_event_id
+#: model:ir.model.fields,field_description:product.field_product_template__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "Sự kiện trên lịch cho hoạt động tiếp theo"
 
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_pricelist__activity_date_deadline
@@ -3008,6 +3110,15 @@ msgstr "Vui lòng chỉ định biến thể sản phẩm mà quy tắc này s�
 #: model:ir.model.fields.selection,name:product.selection__res_config_settings__product_weight_in_lbs__1
 msgid "Pounds (lb)"
 msgstr "Pound (lb)"
+
+#. module: product
+#: model_terms:product.template,website_description:product.product_product_4_product_template
+msgid ""
+"Press a button and watch your desk glide effortlessly from sitting to "
+"standing height in seconds."
+msgstr ""
+"Nhấn nút và xem chiếc bàn nhẹ nhàng hạ xuống từ vị trí đứng xuống vị trí "
+"ngồi trong tích tắc."
 
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_pricelist_item__price
@@ -3496,6 +3607,44 @@ msgid ""
 "Quantity of planned outgoing quantities from all confirmed sale orders not "
 "delivered."
 msgstr "Số lượng dự kiến xuất từ tất cả đơn bán đã xác nhận nhưng chưa giao."
+
+#. module: product
+#: model:ir.model.fields,help:product.field_product_product__incoming_qty
+msgid ""
+"Quantity of planned incoming products.\n"
+"In a context with a single Stock Location, this includes goods arriving to "
+"this Location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods arriving to the "
+"Stock Location of this Warehouse, or any of its children.\n"
+"Otherwise, this includes goods arriving to any Stock Location with "
+"'internal' type."
+msgstr ""
+"Số lượng sản phẩm sắp nhập theo kế hoạch. \n"
+"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng hàng về vị trí "
+"này, hoặc các vị trí con của nó.\n"
+"Đối với một Kho hàng, số lượng này bao gồm số lượng hàng về Vị trí tồn kho "
+"của Kho hàng này, hoặc các vị trí con của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng hàng về bất kỳ Vị trí tồn kho nào "
+"có loại là 'nội bộ'."
+
+#. module: product
+#: model:ir.model.fields,help:product.field_product_product__outgoing_qty
+msgid ""
+"Quantity of planned outgoing products.\n"
+"In a context with a single Stock Location, this includes goods leaving this "
+"Location, or any of its children.\n"
+"In a context with a single Warehouse, this includes goods leaving the Stock "
+"Location of this Warehouse, or any of its children.\n"
+"Otherwise, this includes goods leaving any Stock Location with 'internal' "
+"type."
+msgstr ""
+"Số lượng sản phẩm sắp xuất theo kế hoạch. \n"
+"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng hàng xuất khỏi vị "
+"trí này, hoặc các vị trí con của nó.\n"
+"Đối với một Kho hàng, số lượng này bao gồm số lượng hàng xuất khỏi Vị trí "
+"tồn kho của Kho hàng này, hoặc các vị trí con của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng hàng xuất khỏi bất kỳ Vị trí tồn "
+"kho nào có loại là 'nội bộ'."
 
 #. module: product
 #: model:ir.model.fields,help:product.field_product_product__free_qty
@@ -3997,11 +4146,11 @@ msgstr "Mã tham chiếu '%s' đã tồn tại."
 #. odoo-python
 #: code:addons/product/models/product_template_attribute_line.py:0
 msgid ""
-"The attribute %(attribute)s must have at least one value for the product "
-"%(product)s."
+"The attribute %(attribute)s must have at least one value for the product %"
+"(product)s."
 msgstr ""
-"Thuộc tính %(attribute)s phải có ít nhất một giá trị cho sản phẩm "
-"%(product)s."
+"Thuộc tính %(attribute)s phải có ít nhất một giá trị cho sản phẩm %(product)"
+"s."
 
 #. module: product
 #: model:ir.model.fields,help:product.field_product_attribute_value__attribute_id
@@ -4048,6 +4197,14 @@ msgstr ""
 "Sản phẩm hiện có có giá trị thuộc tính khác. \"%(imported_values)s\" không "
 "tương đương với \"%(existing_values)s\" đối với \"%(external_id)s\", "
 "\"%(id)s\""
+
+#. module: product
+#: model_terms:product.template,website_description:product.product_product_4_product_template
+msgid ""
+"The minimum height is 65 cm, and for standing work the maximum height "
+"position is 125 cm."
+msgstr ""
+"Chiều cao tối thiểu là 65cm, và chiều cao tối đa ở vị trí đứng là 125cm."
 
 #. module: product
 #. odoo-python
@@ -4697,6 +4854,15 @@ msgstr "Nhãn đơn vị tính thể tích"
 #: model_terms:ir.ui.view,arch_db:product.product_template_search_view
 msgid "Warnings"
 msgstr "Cảnh báo"
+
+#. module: product
+#: model_terms:product.template,website_description:product.product_product_4_product_template
+msgid ""
+"We pay special attention to detail, which is why our desks are of a superior "
+"quality."
+msgstr ""
+"Chúng tôi đặc biệt chú ý đến các tiểu tiết và điều đó lý giải cho chất lượng "
+"vượt trội của những chiếc bàn làm việc mà chúng tôi tạo ra."
 
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_product__weight

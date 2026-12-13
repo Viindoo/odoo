@@ -244,11 +244,11 @@ msgstr "<i class=\"oi oi-fw\" data-icon=\"deployed_code\" title=\"Các sản ph�
 #. module: loyalty
 #: model_terms:ir.ui.view,arch_db:loyalty.loyalty_rule_view_kanban
 msgid ""
-"<i class=\"oi oi-fw\" data-icon=\"deployed_code\" "
-"title=\"Products\"/><span>All Products</span>"
+"<i class=\"oi oi-fw\" data-icon=\"deployed_code\" title=\"Products\"/"
+"><span>All Products</span>"
 msgstr ""
-"<i class=\"oi oi-fw\" data-icon=\"deployed_code\" "
-"title=\"Products\"/><span>Tất cả sản phẩm</span>"
+"<i class=\"oi oi-fw\" data-icon=\"deployed_code\" title=\"Products\"/><span>"
+"Tất cả sản phẩm</span>"
 
 #. module: loyalty
 #: model_terms:ir.ui.view,arch_db:loyalty.loyalty_reward_view_kanban
@@ -679,8 +679,7 @@ msgstr "Mua X tặng Y"
 #. odoo-python
 #: code:addons/loyalty/wizard/loyalty_generate_wizard.py:0
 msgid "Can not generate coupon, no program is set."
-msgstr ""
-"Không thể tạo phiếu giảm giá, không có chương trình nào được thiết lập."
+msgstr "Không thể tạo phiếu giảm giá, không có chương trình nào được thiết lập."
 
 #. module: loyalty
 #: model:ir.model.fields,field_description:loyalty.field_loyalty_card_update_balance__card_id
@@ -830,6 +829,11 @@ msgstr "Phiếu giảm giá"
 #: model:ir.module.module,shortdesc:base.module_loyalty
 msgid "Coupons & Loyalty"
 msgstr "Phiếu giảm giá & Khách hàng thân thiết"
+
+#. module: loyalty
+#: model:ir.model,website_form_label:loyalty.model_res_partner
+msgid "Create a Customer"
+msgstr "Tạo khách hàng"
 
 #. module: loyalty
 #: model_terms:ir.actions.act_window,help:loyalty.loyalty_program_gift_ewallet_action
@@ -1838,6 +1842,11 @@ msgid "Quantity to generate"
 msgstr "Số lượng để tạo"
 
 #. module: loyalty
+#: model:ir.model.fields,field_description:loyalty.field_loyalty_card__rating_ids
+msgid "Ratings"
+msgstr "Đánh giá"
+
+#. module: loyalty
 #: model:ir.model.fields,field_description:loyalty.field_loyalty_rule__reward_point_amount
 #: model_terms:ir.ui.view,arch_db:loyalty.loyalty_reward_view_form
 msgid "Reward"
@@ -1888,6 +1897,11 @@ msgstr "Phần thưởng điểm quy tắc phải là số dương."
 #: model_terms:ir.ui.view,arch_db:loyalty.loyalty_program_view_form
 msgid "Rules & Rewards"
 msgstr "Quy tắc & Phần thưởng"
+
+#. module: loyalty
+#: model:ir.model.fields,field_description:loyalty.field_loyalty_card__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Lỗi gửi SMS"
 
 #. module: loyalty
 #: model:ir.model.fields.selection,name:loyalty.selection__loyalty_generate_wizard__mode__selected
@@ -2265,11 +2279,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/loyalty/wizard/loyalty_generate_wizard.py:0
 msgid ""
-"You're about to generate %(program_type)s with a value of %(value)s for "
-"%(customer_number)i customers"
+"You're about to generate %(program_type)s with a value of %(value)s for %"
+"(customer_number)i customers"
 msgstr ""
-"Bạn sắp tạo %(program_type)s với giá trị là %(value)s cho "
-"%(customer_number)i khách hàng"
+"Bạn sắp tạo %(program_type)s với giá trị là %(value)s cho %(customer_number)"
+"i khách hàng"
 
 #. module: loyalty
 #: model:mail.template,subject:loyalty.mail_template_gift_card
@@ -2280,8 +2294,8 @@ msgstr "Thẻ quà tặng của bạn tại {{ object.company_id.name }}"
 #: model:mail.template,subject:loyalty.mail_template_loyalty_card
 msgid "Your reward coupon from {{ object.program_id.company_id.name }} "
 msgstr ""
-"Phiếu giảm giá tặng thưởng của bạn từ {{ object.program_id.company_id.name "
-"}} "
+"Phiếu giảm giá tặng thưởng của bạn từ {{ "
+"object.program_id.company_id.name }} "
 
 #. module: loyalty
 #: model_terms:ir.ui.view,arch_db:loyalty.loyalty_reward_view_kanban
@@ -2444,8 +2458,3 @@ msgstr ""
 #: code:addons/loyalty/models/loyalty_reward.py:0
 msgid "your order"
 msgstr "đơn hàng của bạn"
-
-#. module: loyalty
-#: model:ir.model,website_form_label:loyalty.model_res_partner
-msgid "Create a Customer"
-msgstr "Tạo khách hàng"

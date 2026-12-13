@@ -561,8 +561,12 @@ class HrExpense(models.Model):
     @api.depends('employee_id', 'employee_id.department_id')
     def _compute_from_employee_id(self):
         for expense in self:
-            expense.department_id = expense.employee_id.department_id
-            expense.manager_id = expense._get_default_responsible_for_approval()
+            if expense.state not in {'draft', 'submitted'}:
+                expense.department_id = expense.department_id
+                expense.manager_id = expense.manager_id
+            else:
+                expense.department_id = expense.employee_id.department_id
+                expense.manager_id = expense._get_default_responsible_for_approval()
 
     @api.depends('quantity', 'price_unit', 'tax_ids')
     def _compute_total_amount_currency(self):
@@ -1411,6 +1415,8 @@ class HrExpense(models.Model):
         for expense in self:
             if user.employee_id != expense.employee_id and not expense.can_approve:
                 raise UserError(_("You do not have the required permission to submit this expense."))
+            if expense.state != 'draft':
+                raise UserError(self.env._("You can not submit an expense that's not in 'draft' state."))
             if not expense.manager_id:
                 expense.sudo().manager_id = expense._get_default_responsible_for_approval()
         expenses_autovalidated = self.filtered(lambda expense: expense._can_be_autovalidated())
@@ -1437,6 +1443,8 @@ class HrExpense(models.Model):
     def action_refuse(self):
         """ Refuse an expense with a reason """
         self._check_can_refuse()
+        if any(expense.state not in ['submitted', 'approved'] for expense in self):
+            raise UserError(self.env._("All expenses must be in Submitted or Approved state to perform this action."))
         refuse_wizard = self.env["ir.actions.act_window"]._for_xml_id('hr_expense.hr_expense_refuse_wizard_action')
         refuse_wizard['context'] = dict(ast.literal_eval(refuse_wizard['context']), default_expense_ids=self.ids)
         return refuse_wizard
@@ -1561,7 +1569,7 @@ class HrExpense(models.Model):
 
     @api.model
     def get_expense_dashboard(self, domain=None):
-        expense_state = {
+        expense_filters = {
             'draft': {
                 'description': _("To Submit"),
                 'amount': 0.0,
@@ -1572,18 +1580,18 @@ class HrExpense(models.Model):
                 'amount': 0.0,
                 'currency': self.env.company.currency_id.id,
             },
-            'approved': {
+            'to_pay': {
                 'description': _("Waiting Reimbursement"),
                 'amount': 0.0,
                 'currency': self.env.company.currency_id.id,
             }
         }
         if not self.env.user.employee_ids:
-            return expense_state
+            return expense_filters
         # Counting the expenses to display in the dashboard:
         # - To Submit: contains the expenses paid either by the employee or by the company, and that are draft or reported
         # - Waiting approval: contains expenses paid by the employee or paid by the company, and that have been submitted but still need to be approved/refused
-        # - To be reimbursed: contains ONLY expenses paid by the employee that are approved or posted, the payment has not yet been made
+        # - Waiting Reimbursement: contains ONLY expenses paid by the employee that are approved or posted, the payment has not yet been made
         base_domain = [
             ('employee_id', 'child_of', self.env.user.employee_ids.ids),
             '|', ('state', 'in', ('draft', 'submitted')),
@@ -1594,8 +1602,11 @@ class HrExpense(models.Model):
 
         fetched_expenses = self._read_group(base_domain, ['state'], ['total_amount:sum'])
         for state, total_amount_sum in fetched_expenses:
-            expense_state['approved' if state == 'posted' else state]['amount'] += total_amount_sum
-        return expense_state
+            if state in ('approved', 'posted'):
+                expense_filters['to_pay']['amount'] += total_amount_sum
+            else:
+                expense_filters[state]['amount'] += total_amount_sum
+        return expense_filters
 
     def action_approve_duplicates(self):
         root = self.env['ir.model.data']._xmlid_to_res_id("base.partner_root")

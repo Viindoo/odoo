@@ -38,6 +38,7 @@ class AccountJournal(models.Model):
     has_unhashed_entries = fields.Boolean(string='Unhashed Entries', compute='_compute_has_unhashed_entries')
     last_statement_id = fields.Many2one(comodel_name='account.bank.statement', compute='_compute_last_bank_statement')
 
+    @api.depends_context('allowed_company_ids')
     def _compute_current_statement_balance(self):
         query_result = self._get_journal_dashboard_bank_running_balance()
         for journal in self:
@@ -835,7 +836,7 @@ class AccountJournal(models.Model):
 
             dashboard_data[journal.id].update({
                 'number_to_check': number_to_check,
-                'to_check_balance': currency.format(sum_to_check),
+                'to_check_balance': currency.format(sum_to_check * (1 if journal.type == 'sale' else -1)),
                 'title': _('Bills to pay') if journal.type == 'purchase' else _('Invoices owed to you'),
                 'number_draft': number_draft,
                 'number_waiting': number_waiting,

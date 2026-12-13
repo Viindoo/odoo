@@ -286,6 +286,8 @@ class ProductProduct(models.Model):
                     warehouse = self.env['stock.warehouse'].search(
                         [('company_id', '=', self.env.company.id)], limit=1
                     )
+                if not warehouse:
+                    warehouse._warehouse_redirect_warning()
                 self.env['stock.quant'].with_context(inventory_mode=True, from_inverse_qty=True).create({
                     'product_id': product.id,
                     'location_id': warehouse.lot_stock_id.id,
@@ -691,7 +693,7 @@ class ProductProduct(models.Model):
 
     def write(self, vals):
         if 'active' in vals:
-            self.filtered(lambda p: p.active != vals['active']).with_context(active_test=False).orderpoint_ids.write({
+            self.filtered(lambda p: p.active != vals['active']).sudo().with_context(active_test=False).orderpoint_ids.write({
                 'active': vals['active']
             })
         return super().write(vals)

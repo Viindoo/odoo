@@ -44,7 +44,7 @@ SECURITY_FIELDS = ('res_model', 'res_id', 'create_uid', 'public', 'res_field')
 MAX_COMODELS_FOR_DOMAIN = 5
 MAX_SEARCH_LIMIT = IN_MAX * 10
 CREATE_FROM_STREAM_FLAG = object()  # sentinel that cannot be given over RPC
-DIRECTORY_MODE = 0o751
+DIRECTORY_MODE = 0o775
 GC_FILE_SUFFIX = '.__gc'
 GC_GRACE_PERIOD = 1800  # 30 minutes
 GC_GRACE_PERIOD_MAX = 604800  # 1 week
@@ -1190,7 +1190,7 @@ class IrAttachment(models.Model):
             mimetype=self.mimetype,
             download_name=self.name,
             etag=self.checksum,
-            public=self.public,
+            public=self.public or self.env.user._is_public(),
         )
 
         if self.store_fname and (path := self._full_path(self.store_fname)):

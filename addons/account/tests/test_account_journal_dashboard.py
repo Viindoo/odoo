@@ -431,6 +431,20 @@ class TestAccountJournalDashboard(TestAccountJournalDashboardCommon):
         self.assertEqual(dashboard_data.get('misc_operations_balance', 0), None)
         self.assertEqual(dashboard_data.get('misc_class', ''), 'text-warning')
 
+    def test_current_statement_balance_allowed_companies(self):
+        branch = self.env['res.company'].create({'name': 'Branch', 'parent_id': self.env.company.id})
+        self.env.user.company_ids |= branch
+        bank_journal = self.company_data['default_journal_bank']
+        self.env['account.bank.statement.line'].create({
+            'journal_id': bank_journal.id,
+            'amount': 100,
+            'payment_ref': 'test',
+        })
+        self.env.flush_all()
+        branch_journal = bank_journal.with_context(allowed_company_ids=branch.ids)
+        self.assertEqual(branch_journal.current_statement_balance, 0)
+        self.assertEqual(branch_journal.with_company(self.env.company).current_statement_balance, 100)
+
     def test_to_check_posted(self):
         """We want to only have the information on posted moves"""
         journal = self.env['account.journal'].create({
@@ -650,3 +664,28 @@ class TestAccountJournalDashboard(TestAccountJournalDashboardCommon):
 
         kpi_amount = self.env['account.journal']._get_cashflow_kpi_amount()
         self.assertEqual(kpi_amount, -800.0)
+
+    def test_to_check_purchase_journal(self):
+        """Vendor bills marked To Review must appear as positive on the dashboard, like To Pay and Late."""
+        journal = self.company_data['default_journal_purchase']
+        currency = journal.currency_id or self.env.company.currency_id
+        bill = self.env['account.move'].create({
+            'move_type': 'in_invoice',
+            'journal_id': journal.id,
+            'partner_id': self.partner_a.id,
+            'invoice_date': '2026-01-01',
+            'invoice_line_ids': [
+                Command.create({
+                    'product_id': self.product_a.id,
+                    'quantity': 1,
+                    'price_unit': 800,
+                    'tax_ids': [],
+                }),
+            ],
+        })
+        bill.action_post()
+        bill.review_state = 'todo'
+
+        dashboard_data = journal._get_journal_dashboard_data_batched()[journal.id]
+        self.assertEqual(dashboard_data['number_to_check'], 1)
+        self.assertEqual(dashboard_data['to_check_balance'], currency.format(800))
