@@ -757,6 +757,10 @@ msgid ""
 "Otherwise, this includes goods stored in any Stock Location with 'internal' "
 "type."
 msgstr ""
+"Số lượng có sẵn (được tính bằng Số lượng hiện có - Số lượng đã giữ - Số lượng cần rút khỏi kho)\n"
+"Đối với một Địa điểm tồn kho, số lượng này bao gồm số lượng được lưu trữ trong địa điểm này, hoặc các địa điểm con của nó.\n"
+"Đối với một Kho, số lượng này bao gồm số lượng được lưu trữ trong Địa điểm tồn kho của Kho này, hoặc các địa điểm con của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng được lưu trữ trong bất kỳ Địa điểm tồn kho nào có loại là 'nội bộ'."
 
 #. module: product
 #. odoo-javascript
@@ -1303,14 +1307,10 @@ msgid ""
 "type."
 msgstr ""
 "Số lượng hiện tại của sản phẩm.\n"
-"Trong ngữ cảnh với một Vị trí tồn kho, số lượng này bao gồm hàng hoá được "
-"lưu trữ tại vị trí này, hoặc bất kỳ vị trí phụ nào.\n"
-"Trong ngữ cảnh với một Kho hàng, số lượng này bao gồm hàng hoá được lưu trữ "
-"trong Vị trí tồn kho của Kho hàng này, hoặc bất kỳ vị trí phụ nào\n"
-"được lưu trữ tại Vị trí tồn kho trong Kho hàng của Xưởng này, hoặc bất kỳ vị "
-"trí phụ nào.\n"
-"Nếu không, số lượng này bao gồm hàng hoá được lưu trữ trong bất kỳ Vị trí "
-"tồn kho nào có loại 'nội bộ'."
+"Trong ngữ cảnh một Địa điểm tồn kho, số lượng này bao gồm hàng hóa được lưu trữ tại địa điểm này, hoặc bất kỳ địa điểm con nào.\n"
+"Trong ngữ cảnh một Kho, số lượng này bao gồm hàng hóa được lưu trữ trong Địa điểm tồn kho của Kho này, hoặc bất kỳ địa điểm con nào.\n"
+"Hàng hóa được lưu trữ trong Địa điểm tồn kho của Kho thuộc Cửa hàng này, hoặc bất kỳ địa điểm con nào.\n"
+"Nếu không, số lượng này bao gồm hàng hóa được lưu trữ trong bất kỳ Địa điểm tồn kho nào có loại 'nội bộ'."
 
 #. module: product
 #: model:product.attribute.value,name:product.pav_custom
@@ -1680,7 +1680,7 @@ msgstr ""
 #. module: product
 #: model_terms:product.template,website_description:product.product_product_4_product_template
 msgid "Ergonomic"
-msgstr "Dễ sử dụng"
+msgstr "Công thái học"
 
 #. module: product
 #. odoo-javascript
@@ -1836,14 +1836,10 @@ msgid ""
 "Otherwise, this includes goods stored in any Stock Location with 'internal' "
 "type."
 msgstr ""
-"Số lượng dự kiến (được tính bằng Số lượng hiện có - Số lượng sắp xuất + Số "
-"lượng sắp nhập - Số lượng cần loại bỏ)\n"
-"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng được lưu trữ trong "
-"vị trí này, hoặc các vị trí phụ của nó.\n"
-"Đối với một Kho hàng, số lượng này bao gồm số lượng được lưu trữ trong Vị "
-"trí tồn kho của Kho hàng này, hoặc các vị trí phụ của nó.\n"
-"Nếu không, số lượng này bao gồm số lượng được lữu trữ trong bất kỳ Vị trí "
-"tồn kho nào có loại là 'nội bộ'."
+"Số lượng dự kiến (được tính bằng Số lượng hiện có - Số lượng sắp xuất + Số lượng sắp nhập - Số lượng cần rút khỏi kho)\n"
+"Đối với một Địa điểm tồn kho, số lượng này bao gồm số lượng được lưu trữ trong địa điểm này, hoặc các địa điểm con của nó.\n"
+"Đối với một Kho, số lượng này bao gồm số lượng được lưu trữ trong Địa điểm tồn kho của Kho này, hoặc các địa điểm con của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng được lưu trữ trong bất kỳ Địa điểm tồn kho nào có loại là 'nội bộ'."
 
 #. module: product
 #: model_terms:ir.ui.view,arch_db:product.product_view_list_qty
@@ -1883,7 +1879,7 @@ msgstr "Có thể sử dụng"
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_product__free_qty
 msgid "Free To Use Quantity "
-msgstr ""
+msgstr "Số lượng có thể sử dụng "
 
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_attribute_value__is_custom
@@ -2509,9 +2505,7 @@ msgstr "Kho vận"
 msgid ""
 "Looking for a custom bamboo stain to match existing furniture? Contact us "
 "for a quote."
-msgstr ""
-"Bạn đang tìm sản phẩm tre có thể điều chỉnh được để phù hợp với nội thất đã "
-"có? Hãy liên hệ để nhận báo giá."
+msgstr "Bạn đang tìm màu nhuộm tre theo yêu cầu để phù hợp với nội thất hiện có? Hãy liên hệ với chúng tôi để nhận báo giá."
 
 #. module: product
 #: model:product.attribute.value,name:product.pav_size_m
@@ -3116,9 +3110,7 @@ msgstr "Pound (lb)"
 msgid ""
 "Press a button and watch your desk glide effortlessly from sitting to "
 "standing height in seconds."
-msgstr ""
-"Nhấn nút và xem chiếc bàn nhẹ nhàng hạ xuống từ vị trí đứng xuống vị trí "
-"ngồi trong tích tắc."
+msgstr "Chỉ cần nhấn nút, chiếc bàn sẽ nhẹ nhàng nâng từ độ cao ngồi lên độ cao đứng trong vài giây."
 
 #. module: product
 #: model:ir.model.fields,field_description:product.field_product_pricelist_item__price
@@ -3620,12 +3612,9 @@ msgid ""
 "'internal' type."
 msgstr ""
 "Số lượng sản phẩm sắp nhập theo kế hoạch. \n"
-"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng hàng về vị trí "
-"này, hoặc các vị trí con của nó.\n"
-"Đối với một Kho hàng, số lượng này bao gồm số lượng hàng về Vị trí tồn kho "
-"của Kho hàng này, hoặc các vị trí con của nó.\n"
-"Nếu không, số lượng này bao gồm số lượng hàng về bất kỳ Vị trí tồn kho nào "
-"có loại là 'nội bộ'."
+"Đối với một Địa điểm tồn kho, số lượng này bao gồm số lượng hàng về địa điểm này, hoặc các địa điểm con của nó.\n"
+"Đối với một Kho, số lượng này bao gồm số lượng hàng về Địa điểm tồn kho của Kho này, hoặc các địa điểm con của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng hàng về bất kỳ Địa điểm tồn kho nào có loại là 'nội bộ'."
 
 #. module: product
 #: model:ir.model.fields,help:product.field_product_product__outgoing_qty
@@ -3639,12 +3628,9 @@ msgid ""
 "type."
 msgstr ""
 "Số lượng sản phẩm sắp xuất theo kế hoạch. \n"
-"Đối với một Vị trí tồn kho, số lượng này bao gồm số lượng hàng xuất khỏi vị "
-"trí này, hoặc các vị trí con của nó.\n"
-"Đối với một Kho hàng, số lượng này bao gồm số lượng hàng xuất khỏi Vị trí "
-"tồn kho của Kho hàng này, hoặc các vị trí con của nó.\n"
-"Nếu không, số lượng này bao gồm số lượng hàng xuất khỏi bất kỳ Vị trí tồn "
-"kho nào có loại là 'nội bộ'."
+"Đối với một Địa điểm tồn kho, số lượng này bao gồm số lượng hàng xuất khỏi địa điểm này, hoặc các địa điểm con của nó.\n"
+"Đối với một Kho, số lượng này bao gồm số lượng hàng xuất khỏi Địa điểm tồn kho của Kho này, hoặc các địa điểm con của nó.\n"
+"Nếu không, số lượng này bao gồm số lượng hàng xuất khỏi bất kỳ Địa điểm tồn kho nào có loại là 'nội bộ'."
 
 #. module: product
 #: model:ir.model.fields,help:product.field_product_product__free_qty
