@@ -124,7 +124,7 @@ class AccountMove(models.Model):
     # TODO: remove in master
     @api.model
     def fields_get(self, allfields=None, attributes=None):
-        self.env['res.config.settings']._pdp_ensure_selection_value('account.move', 'peppol_move_state', 'completed')
+        self.env['res.config.settings']._pdp_ensure_selection_value('account.move', 'peppol_move_state', 'endorsed')
         return super().fields_get(allfields, attributes)
 
     @api.depends(
@@ -586,7 +586,7 @@ class AccountMove(models.Model):
                     yield _("Invalid partner VAT (%(vat)s).", vat=self.commercial_partner_id.vat)
                 # G2.19 limits Flow 10 VAT identifiers to 18 characters.
                 for partner in (self.company_id.partner_id, self.commercial_partner_id):
-                    if len(partner.vat or '') > 18:
+                    if len(partner._l10n_fr_pdp_get_normalized_vat(partner.vat, partner.country_id.code) or '') > 18:
                         yield _(
                             "VAT number for %s must not exceed 18 characters.",
                             partner.display_name,
@@ -712,7 +712,9 @@ class AccountMove(models.Model):
                 # Ensure the RE flow exists for the move period. This must happen before clearing
                 # l10n_fr_pdp_sent_in_flow_ids: a move that left the Flow 10 scope gets its RE scope
                 # from the last flow it was sent in.
-                self.env['l10n.fr.pdp.reports.flow']._get_open_flow_and_create_if_needed(move)
+                # Flows are created by the system: an invoicing user may reset the move but only
+                # has read access on them, hence the sudo.
+                self.env['l10n.fr.pdp.reports.flow'].sudo()._get_open_flow_and_create_if_needed(move)
                 # A move out of the Flow 10 scope won't be part of the RE, even if posted again.
                 # Keep it in the sent moves of the previous flow, so the RE differs from it and
                 # its removal is transmitted.
