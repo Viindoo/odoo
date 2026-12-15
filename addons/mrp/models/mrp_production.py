@@ -997,12 +997,11 @@ class MrpProduction(models.Model):
             del vals['move_byproduct_ids']
         if 'bom_id' in vals and 'move_byproduct_ids' in vals and 'move_finished_ids' in vals:
             # If byproducts are given, they take precedence over move_finished for byproduts definition
-            bom = self.env['mrp.bom'].browse(vals.get('bom_id'))
-            bom_product = bom.product_id or bom.product_tmpl_id.product_variant_id
+            product_id = vals.get('product_id') or self.product_id.id
             joined_move_ids = vals.get('move_byproduct_ids', [])
             for move_finished in vals.get('move_finished_ids', []):
                 # Remove CREATE lines from finished_ids as they do not reflect the form current state (nor the byproduct vals)
-                if move_finished[0] == Command.CREATE and move_finished[2].get('product_id') != bom_product.id:
+                if move_finished[0] == Command.CREATE and move_finished[2].get('product_id') != product_id:
                     continue
                 joined_move_ids.append(move_finished)
             vals['move_finished_ids'] = joined_move_ids
@@ -1657,13 +1656,15 @@ class MrpProduction(models.Model):
         moves_to_confirm._action_confirm(merge=False)
         workorder_to_confirm._action_confirm()
         workorder_to_confirm._set_cost_mode()
-        # run scheduler for moves forecasted to not have enough in stock
-        self.move_raw_ids.with_context(ignore_mo_ids=ignored_mo_ids + self.ids)._trigger_scheduler()
-        self.picking_ids.filtered(
-            lambda p: p.state not in ['cancel', 'done']).action_confirm()
         # Force confirm state only for draft production not for more advanced state like
-        # 'progress' (in case of backorders with some qty_producing)
+        # 'progress' (in case of backorders with some qty_producing). Done before running
+        # the scheduler, as it can merge new needs into these productions.
         self.filtered(lambda mo: mo.state == 'draft').state = 'confirmed'
+        # run scheduler for moves forecasted to not have enough in stock
+        ignored_mo_ids = ignored_mo_ids + self.ids
+        self.move_raw_ids.with_context(ignore_mo_ids=ignored_mo_ids)._trigger_scheduler()
+        self.picking_ids.with_context(ignore_mo_ids=ignored_mo_ids).filtered(
+            lambda p: p.state not in ['cancel', 'done']).action_confirm()
         return True
 
     def _link_workorders_and_moves(self):
@@ -2111,7 +2112,8 @@ class MrpProduction(models.Model):
                         new_ml_vals = dict(
                             ml_vals,
                             quantity=move.product_uom_qty,
-                            move_id=move.id
+                            move_id=move.id,
+                            production_id=move.raw_material_production_id.id,
                         )
                         move_lines_vals.append(new_ml_vals)
                     moves_to_consume |= move
@@ -2139,6 +2141,7 @@ class MrpProduction(models.Model):
                 move_line.write({
                     'quantity': taken_qty_uom,
                     'move_id': move.id,
+                    'production_id': move.raw_material_production_id.id,
                 })
                 move_qty_to_reserve -= taken_qty
                 ml_by_move[index] = (quantity - taken_qty, move_line, ml_vals)
@@ -2159,7 +2162,8 @@ class MrpProduction(models.Model):
                         new_ml_vals = dict(
                             ml_vals,
                             quantity=taken_qty_uom,
-                            move_id=move.id
+                            move_id=move.id,
+                            production_id=move.raw_material_production_id.id,
                         )
                         move_lines_vals.append(new_ml_vals)
                     quantity -= taken_qty
@@ -2690,6 +2694,7 @@ class MrpProduction(models.Model):
         workorders_values = []
         for operation in operations_by_id.values():
             workorder_vals = {
+                'cost_mode': operation.cost_mode,
                 'name': operation.name,
                 'operation_id': operation.id,
                 'product_uom_id': self.product_uom_id.id,

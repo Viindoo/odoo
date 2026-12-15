@@ -37,6 +37,7 @@ class AccountEdiCii(models.AbstractModel):
             vals['partner_shipping'] = vals['customer'].child_ids.filtered(lambda p: p.type == 'delivery')[:1] or vals['customer']
 
         vals['base_lines'], vals['tax_lines'] = invoice._get_rounded_base_and_tax_lines()
+        self._invoice_collapse_base_lines_composition(vals)
 
         self._turn_price_unit_positive(vals)
         self._cii_extract_cash_rounding_lines(vals)
@@ -1553,6 +1554,8 @@ class AccountEdiCii(models.AbstractModel):
         self._import_invoice_post_processing(collected_values)
 
     def _cii_import_invoice(self, invoice, file_data, new=False):
+        if invoice.invoice_line_ids:
+            return invoice._reason_cannot_decode_has_invoice_lines()
 
         collected_values = self._import_cii_init_collected_values(invoice, file_data)
 

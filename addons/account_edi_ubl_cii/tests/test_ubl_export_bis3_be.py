@@ -657,6 +657,19 @@ class TestUblExportBis3BE(TestUblBis3Common, TestUblCiiBECommon):
         self._generate_invoice_ubl_file(invoice)
         self._assert_invoice_ubl_file(invoice, 'test_invoice_early_pay_discount_with_0_tax')
 
+    def test_invoice_early_pay_discount_zero_amount(self):
+        invoice = self._create_invoice_one_line(
+            partner_id=self.partner_be,
+            product_id=self.product_a,
+            price_unit=0.0,
+            tax_ids=self.percent_tax(21.0),
+            invoice_payment_term_id=self._create_mixed_early_payment_term(),
+            invoice_date="2026-05-12",
+            post=True,
+        )
+        self._generate_invoice_ubl_file(invoice)
+        self._assert_invoice_ubl_file(invoice, 'test_invoice_early_pay_discount_zero_amount')
+
     def test_invoice_with_global_discount_line_sale_order(self):
         self.ensure_installed('sale')
 
@@ -1119,10 +1132,10 @@ class TestUblExportBis3BE(TestUblBis3Common, TestUblCiiBECommon):
             partner_id=self.partner_be,
             invoice_line_ids=[
                 # This section should be ignored, the product line should be exported instead.
-                self._prepare_invoice_line(name="Section 2", display_type='line_section', collapse_composition=False, price_unit=0.0),
+                self._prepare_invoice_line(name="Section 2", display_type='line_section', collapse_composition=False),
                 self._prepare_invoice_line(product_id=product_4, tax_ids=tax_21),
                 # This section should be exported twice : one for 12%, other for 21%.
-                self._prepare_invoice_line(name="Section 1", display_type='line_section', collapse_composition=True, price_unit=0.0),
+                self._prepare_invoice_line(name="Section 1", display_type='line_section', collapse_composition=True),
                 self._prepare_invoice_line(product_id=product_1, tax_ids=tax_12),
                 self._prepare_invoice_line(product_id=product_2, tax_ids=tax_12),
                 self._prepare_invoice_line(product_id=product_3, tax_ids=tax_21),
@@ -1137,15 +1150,15 @@ class TestUblExportBis3BE(TestUblBis3Common, TestUblCiiBECommon):
             partner_id=self.partner_be,
             invoice_line_ids=[
                 self._prepare_invoice_line(product_id=product_1, tax_ids=tax_21),
-                self._prepare_invoice_line(name="Section 1", display_type='line_section', collapse_composition=True, price_unit=0.0),
-                self._prepare_invoice_line(name="Section 1 1", display_type='line_section', collapse_composition=False, price_unit=0.0),
+                self._prepare_invoice_line(name="Section 1", display_type='line_section', collapse_composition=True),
+                self._prepare_invoice_line(name="Section 1 1", display_type='line_section', collapse_composition=False),
                 self._prepare_invoice_line(product_id=product_3, tax_ids=tax_21),  # will be swap with the one below
                 self._prepare_invoice_line(product_id=product_2, tax_ids=tax_12),  # will be swap with the one above
-                self._prepare_invoice_line(name="Section 2", display_type='line_section', collapse_prices=True, collapse_composition=False, price_unit=0.0),
+                self._prepare_invoice_line(name="Section 2", display_type='line_section', collapse_prices=True, collapse_composition=False),
                 self._prepare_invoice_line(product_id=product_1, tax_ids=tax_21),
-                self._prepare_invoice_line(name="Section 2 1", display_type='line_section', collapse_composition=True, price_unit=0.0),
+                self._prepare_invoice_line(name="Section 2 1", display_type='line_section', collapse_composition=True),
                 self._prepare_invoice_line(product_id=product_1, tax_ids=tax_21),
-                self._prepare_invoice_line(name="Section 2 2", display_type='line_section', collapse_composition=True, price_unit=0.0),
+                self._prepare_invoice_line(name="Section 2 2", display_type='line_section', collapse_composition=True),
                 self._prepare_invoice_line(product_id=product_2, tax_ids=tax_6),
             ],
         )
@@ -1176,7 +1189,7 @@ class TestUblExportBis3BE(TestUblBis3Common, TestUblCiiBECommon):
             self.env.company.tax_calculation_rounding_method = rounding_method
             invoice_line_ids = []
             for index, lines in enumerate(sections):
-                invoice_line_ids.append(self._prepare_invoice_line(name=f"Section {index}", display_type='line_section', collapse_composition=True, price_unit=0.0))
+                invoice_line_ids.append(self._prepare_invoice_line(name=f"Section {index}", display_type='line_section', collapse_composition=True))
                 invoice_line_ids += [self._prepare_invoice_line(product_id=self.product_a, price_unit=price_unit, tax_ids=tax) for price_unit, tax in lines]
             invoice = self._create_invoice(partner_id=self.partner_be, invoice_line_ids=invoice_line_ids, post=True)
 
@@ -1238,7 +1251,7 @@ class TestUblExportBis3BE(TestUblBis3Common, TestUblCiiBECommon):
         invoice = self._create_invoice(
             partner_id=self.partner_be,
             invoice_line_ids=[
-                self._prepare_invoice_line(name="Collapsed Mixed Section", display_type='line_section', collapse_composition=True, price_unit=0.0),
+                self._prepare_invoice_line(name="Collapsed Mixed Section", display_type='line_section', collapse_composition=True),
                 self._prepare_invoice_line(product_id=product_1, price_unit=100.0, tax_ids=[tax_21_included.id]),
                 self._prepare_invoice_line(product_id=product_2, price_unit=50.0, tax_ids=[tax_21_included.id]),
                 self._prepare_invoice_line(product_id=product_3, price_unit=80.0, tax_ids=[tax_21_excluded.id]),
