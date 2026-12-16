@@ -53,12 +53,14 @@ class AccountEdiXmlUblTr(models.AbstractModel):
 
         For export invoices, a buyer party node is created based on the customer,
         and the PartyIdentification values are updated to indicate an export customer.
+        The PartyName is kept even when the customer is an individual.
 
         :param document_node: dict representing the invoice XML structure to modify.
         :param vals: dict containing invoice-related values, including 'invoice'.
         """
         if vals['invoice'].l10n_tr_is_export_invoice:
             buyer_party_node = self._get_party_node({**vals, 'partner': vals['customer'], 'role': 'buyer'})
+            buyer_party_node['cac:PartyName'] = {'cbc:Name': {'_text': vals['customer'].display_name}}
             buyer_party_node['cac:PartyIdentification'] = [{'cbc:ID': {
                 '_text': 'EXPORT',
                 'schemeID': 'PARTYTYPE',
@@ -440,6 +442,15 @@ class AccountEdiXmlUblTr(models.AbstractModel):
                 for tax_details in aggregated_tax_details_by_l10n_tr_tax_withholding_code_id['withholding_tax'].values()
             ]
 
+    def _get_tax_total_node(self, vals):
+        # EXTENDS account.edi.xml.ubl_20
+        tax_total_node = super()._get_tax_total_node(vals)
+        # Only the TrInvoice template has a slot for it: credit notes use the standard UBL template
+        if vals['document_type'] == 'invoice':
+            for sequence, tax_subtotal_node in enumerate(tax_total_node['cac:TaxSubtotal'], start=1):
+                tax_subtotal_node['cbc:CalculationSequenceNumeric'] = {'_text': sequence}
+        return tax_total_node
+
     @api.model
     def _get_withholding_tax_total_node(self, vals):
         """Build the TaxTotal node for withholding taxes in TR E-Invoicing.
@@ -455,6 +466,7 @@ class AccountEdiXmlUblTr(models.AbstractModel):
         precision = vals['currency_dp']
         sign = vals.get('sign', 1)
         is_withholding = vals.get('withholding')
+        is_invoice = vals['document_type'] == 'invoice'
 
         def get_tax_amount_total():
             """Compute total tax amount depending on whether it is withholding."""
@@ -493,10 +505,13 @@ class AccountEdiXmlUblTr(models.AbstractModel):
                         # The percentatge can't be a float as it is expected to return as an integer
                         '_text': grouping_key['percent_withheld'] if is_withholding else grouping_key['amount'],
                     },
+                    'cbc:CalculationSequenceNumeric': {'_text': sequence} if is_invoice else None,
                     'cac:TaxCategory': self._get_tax_category_node({**vals, 'grouping_key': grouping_key}),
                 }
-                for grouping_key, details in aggregated_tax_details.items()
-                if grouping_key
+                for sequence, (grouping_key, details) in enumerate(
+                    ((grouping_key, details) for grouping_key, details in aggregated_tax_details.items() if grouping_key),
+                    start=1,
+                )
             ],
         }
 
