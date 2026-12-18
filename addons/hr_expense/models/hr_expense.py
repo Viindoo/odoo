@@ -423,7 +423,8 @@ class HrExpense(models.Model):
                 ):
                     expense._set_expense_currency_rate(date_today=date_today)
                 else:
-                    expense.currency_rate = expense.total_amount / expense.total_amount_currency if expense.total_amount_currency else 1.0
+                    origin = expense._origin
+                    expense.currency_rate = origin.total_amount / origin.total_amount_currency if origin.total_amount_currency else 1.0
             else:  # Mono-currency case computation shortcut, no need for the label if there is no conversion
                 expense.currency_rate = 1.0
                 expense.label_currency_rate = False
@@ -1230,7 +1231,8 @@ class HrExpense(models.Model):
             default_values_list=[{'invoice_date': fields.Date.context_today(move_sudo)} for move_sudo in non_draft_moves_sudo],
             cancel=True
         )
-        draft_moves_sudo.unlink()
+        draft_moves_sudo.origin_payment_id.unlink()  # Also deletes their draft entry, else we have lingering payments
+        draft_moves_sudo.exists().unlink()
         self._do_reset_approval()
 
     def attach_document(self, **kwargs):
@@ -1492,7 +1494,8 @@ class HrExpense(models.Model):
             raise UserError(_("You cannot cancel an expense linked to a posted journal entry"))
 
         if draft_moves_sudo:
-            draft_moves_sudo.unlink()  # Else we have lingering moves
+            draft_moves_sudo.origin_payment_id.unlink()  # Also deletes their draft entry, else we have lingering payments
+            draft_moves_sudo.exists().unlink()  # Else we have lingering moves
 
         self.approval_state = 'refused'
         subtype_id = self.env['ir.model.data']._xmlid_to_res_id('mail.mt_comment')

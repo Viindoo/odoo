@@ -675,6 +675,39 @@ class TestExpenses(TestExpenseCommon):
 
         payment.write({'is_sent': True})
 
+    def test_expense_paid_by_company_reset_and_refuse_delete_draft_payment(self):
+        """ Resetting or refusing a company-paid expense whose payment was reset to draft must delete that payment with its
+        entry, else the payment is left behind without entry nor expense, and confirming it books the expense twice
+        """
+        expense_to_reset = self.create_expenses({
+            'name': 'Expense to reset',
+            'payment_mode': 'company_account',
+            'total_amount_currency': 100.0,
+        })
+        expense_to_refuse = self.create_expenses({
+            'name': 'Expense to refuse',
+            'payment_mode': 'company_account',
+            'total_amount_currency': 200.0,
+        })
+        expenses = expense_to_reset | expense_to_refuse
+        expenses.action_submit()
+        expenses.action_approve()
+        expenses.action_post()
+        payments = expenses.account_move_id.origin_payment_id
+        self.assertEqual(len(payments), 2)
+        payments.action_draft()
+
+        expense_to_reset.action_reset()
+        expense_to_refuse._do_refuse('Wrong expense')
+        self.assertRecordValues(expenses, [{'state': 'draft'}, {'state': 'refused'}])
+        self.assertFalse(payments.exists(), "The draft payments should be deleted with their journal entry")
+
+        # Posting the expense again creates a single payment
+        expense_to_reset.action_submit()
+        expense_to_reset.action_approve()
+        expense_to_reset.action_post()
+        self.assertEqual(self.env['account.payment'].search_count([('memo', 'in', expenses.mapped('name'))]), 1)
+
     def test_corner_case_expense_submitted_cannot_be_zero(self):
         """
         Test that the expenses are not submitted if the total amount is 0.0 nor able to be edited that way
@@ -723,6 +756,54 @@ class TestExpenses(TestExpenseCommon):
 
         # CASE 7: ALLOWS Setting the amounts to 0 while resetting the expense to draft
         expense.write({'total_amount_currency': 0.0, 'total_amount': 0.0, 'state': 'draft'})
+
+    def test_expense_currency_rate_revert_without_saving(self):
+        """
+        Checks that the currency rate is not computed from an outdated company currency total when the foreign amount
+        or the currency is changed back to its saved value before saving
+        """
+        foreign_currency_1 = self.other_currency  # rate is 1:2
+        foreign_currency_2 = self.setup_other_currency('GBP', rounding=0.01, rates=([('2016-01-01', 1 / 1.52)]))
+        expense, overridden_expense = self.env['hr.expense'].create([{
+            'name': name,
+            'employee_id': self.expense_employee.id,
+            'product_id': self.product_c.id,
+            'total_amount_currency': 1000.00,
+            'date': self.frozen_today,
+            'currency_id': foreign_currency_2.id,
+            'tax_ids': [Command.clear()],
+        } for name in ('Default rate', 'Overridden rate')])
+        overridden_expense.total_amount = 3000.00
+        self.assertRecordValues(expense | overridden_expense, [
+            {'currency_rate': 1.52, 'total_amount': 1520.00},
+            {'currency_rate': 3.00, 'total_amount': 3000.00},
+        ])
+
+        with Form(expense) as expense_form:
+            expense_form.total_amount_currency = 900.00
+            self.assertEqual(expense_form.total_amount, 1368.00)
+            expense_form.total_amount_currency = 1000.00
+            self.assertEqual(expense_form.currency_rate, 1.52)
+            self.assertEqual(expense_form.total_amount, 1520.00)
+
+            expense_form.currency_id = foreign_currency_1
+            self.assertEqual(expense_form.total_amount, 500.00)
+            expense_form.currency_id = foreign_currency_2
+            self.assertEqual(expense_form.currency_rate, 1.52)
+            self.assertEqual(expense_form.total_amount, 1520.00)
+
+        # Going back to the saved values keeps the saved overridden rate
+        with Form(overridden_expense) as expense_form:
+            expense_form.total_amount_currency = 900.00
+            self.assertEqual(expense_form.total_amount, 1368.00)
+            expense_form.total_amount_currency = 1000.00
+            self.assertEqual(expense_form.currency_rate, 3.00)
+            self.assertEqual(expense_form.total_amount, 3000.00)
+
+        self.assertRecordValues(expense | overridden_expense, [
+            {'currency_rate': 1.52, 'total_amount_currency': 1000.00, 'total_amount': 1520.00},
+            {'currency_rate': 3.00, 'total_amount_currency': 1000.00, 'total_amount': 3000.00},
+        ])
 
     def test_foreign_currencies_total(self):
         """ Check that the dashboard computes amount properly in company currency """
