@@ -2563,7 +2563,8 @@ class AccountMove(models.Model):
             invoice_ids=tuple(self.ids),
         ))) if self.ids else {}
         for move in self:
-            move.reconciled_payment_ids = self.env['account.payment'].browse(invoice_payment_links.get(move.id))._filtered_access('read') | move.matched_payment_ids
+            payments = self.env['account.payment'].browse(invoice_payment_links.get(move.id)) | move.sudo().matched_payment_ids
+            move.sudo().reconciled_payment_ids = payments._filtered_access('read')
 
     def _search_next_payment_date(self, operator, value):
         if operator not in ('in', '<', '<='):
@@ -3399,6 +3400,8 @@ class AccountMove(models.Model):
             return record._fields[field].convert_to_write(record[field], record)
 
         def get_tax_line_tracked_fields(line):
+            if line.move_id.is_invoice(include_receipts=True):
+                return ('amount_currency', 'analytic_distribution')
             return ('amount_currency', 'balance', 'analytic_distribution')
 
         def get_base_line_tracked_fields(line):
@@ -3996,7 +3999,7 @@ class AccountMove(models.Model):
         return vals
 
     def _stolen_move(self, vals):
-        for command in vals.get('line_ids', ()):
+        for command in (*vals.get('line_ids', ()), *vals.get('invoice_line_ids', ())):
             if command[0] == Command.LINK:
                 yield self.env['account.move.line'].browse(command[1]).move_id.id
             if command[0] == Command.SET:
@@ -4827,7 +4830,7 @@ class AccountMove(models.Model):
 
         sequence_number_reset = last_move_in_chain._deduce_sequence_number_reset(last_move_in_chain.name)
         date_start, date_end, _, _ = last_move_in_chain._get_sequence_date_range(sequence_number_reset)
-        last_move_hashed = self.env['account.move'].search_fetch([
+        last_move_hashed = self.env['account.move'].sudo().search_fetch([
             *common_domain,
             ('inalterable_hash', '!=', False),
             ('date', '>=', date_start),
@@ -7909,10 +7912,9 @@ class AccountMove(models.Model):
             return
 
         unaffected_earnings_account = self.company_id.get_unaffected_earnings_account().id
-        lines_by_journal = defaultdict(lambda: self.env['account.move.line'])
-        for line in self.line_ids:
-            if journal := journal_by_account_id.get(line.account_id.id):
-                lines_by_journal[journal] += line
+        lines_by_journal = self.line_ids.filtered(
+            lambda line: line.account_id.id in journal_by_account_id
+        ).grouped(lambda line: journal_by_account_id[line.account_id.id])
 
         opening_balance_payment_ref = self.env._("Opening balance")
 

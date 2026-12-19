@@ -19,7 +19,7 @@ import {
     orderUsageUTCtoLocalUtil,
     getTimeUtil,
 } from "@point_of_sale/utils";
-import { getOrderLineValues, getBestMatchingVariant } from "./card_utils";
+import { getAttributeValues, getOrderLineValues, getBestMatchingVariant } from "./card_utils";
 import { initLNA } from "@point_of_sale/app/utils/init_lna";
 import { SnoozeTracker } from "@point_of_sale/app/models/utils/snooze_tracker";
 import { InfoPopup } from "@pos_self_order/app/components/info_popup/info_popup";
@@ -65,6 +65,7 @@ export class SelfOrder extends Reactive {
         this.priceLoading = false;
         this.rpcLoading = false;
         this.paymentError = false;
+        this.rescheduleSlot = false;
         this.selectedOrderUuid = null;
         this.orderSyncMutex = new Mutex();
         this.ordering = false;
@@ -412,6 +413,9 @@ export class SelfOrder extends Reactive {
         customValues = {},
         comboValues = {}
     ) {
+        if (productTemplate.isDeletedCombination(getAttributeValues(selectedValues, this.models))) {
+            return;
+        }
         const product = productTemplate.product_variant_ids[0];
         this.resetTip();
         const values = getOrderLineValues(
@@ -856,7 +860,8 @@ export class SelfOrder extends Reactive {
         if (
             (Object.keys(order.changes).length === 0 &&
                 !hasTipLine &&
-                !order.hasGeneralNoteChange) ||
+                !order.hasGeneralNoteChange &&
+                !order.uiState.forceNextSync) ||
             order.lines.length === 0
         ) {
             return order;
@@ -876,6 +881,7 @@ export class SelfOrder extends Reactive {
                     table_identifier: tableIdentifier, // Always trust URL one, is the one user scanned
                 }
             );
+            order.uiState.forceNextSync = false;
             const syncedOrder = this.models.connectNewData(data)["pos.order"][0];
             if (syncedOrder.uuid !== order.uuid) {
                 this.orderTakeAwayState[syncedOrder.uuid] = this.orderTakeAwayState[order.uuid];
