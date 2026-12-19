@@ -45,7 +45,10 @@ export class SaleTemplateDropdown extends Component {
             })
             .searchRead(
                 "sale.order.template",
-                [["template_type", "=", "quotation"]],
+                [
+                    ["template_type", "=", "quotation"],
+                    ["company_id", "in", [false, user.activeCompany.id]],
+                ],
                 ["id", "name"]
             ).catch(() => []);
     }
@@ -80,7 +83,7 @@ export class SaleTemplateDropdown extends Component {
             await this.props.record.model.load({
                 resId: false,
                 mode: "edit",
-                context: additionalContext,
+                context: { ...this.props.record.model.config.context, ...additionalContext },
             });
             return;
         }
