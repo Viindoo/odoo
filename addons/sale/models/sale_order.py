@@ -443,13 +443,15 @@ class SaleOrder(models.Model):
             ("started", "Started"),
             ("partial", "Partially Delivered"),
             ("full", "Fully Delivered"),
+            ('cancel', 'Cancelled'),
         ],
         string="Delivery Status",
         compute="_compute_delivery_status",
         store=True,
         help="Blue: Not Delivered/Started\n\
             Orange: Partially Delivered\n\
-            Green: Fully Delivered",
+            Green: Fully Delivered\n\
+            Red: Cancelled",
     )
     duplicated_order_ids = fields.Many2many(
         comodel_name="sale.order", compute="_compute_duplicated_order_ids"
@@ -1651,6 +1653,17 @@ class SaleOrder(models.Model):
             self._send_order_confirmation_mail()
 
         return True
+
+    def _action_confirm_demo(self):
+        """ Reset already-confirmed demo SOs (and remove their demo invoices) before
+        confirming so reinstallation of downstream modules cleanly regenerates demo data. """
+        orders_to_reset = self.filtered(lambda so: so.state not in ('draft', 'sent'))
+        if orders_to_reset:
+            if invoices := orders_to_reset.invoice_ids:
+                invoices.filtered(lambda m: m.state == 'posted').button_draft()
+                invoices.with_context(force_delete=True).unlink()
+            orders_to_reset.with_context(tracking_disable=True).write({'state': 'draft'})
+        return self.action_confirm()
 
     def _should_be_locked(self):
         self.ensure_one()

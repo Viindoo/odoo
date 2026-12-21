@@ -358,8 +358,8 @@ class HrJob(models.Model):
             self.sudo().interviewer_ids._create_recruitment_interviewers()
 
         # Subscribe the recruiter if it has changed.
-        if "recruiter_id" in vals:
-            for job in self:
+        if "recruiter_id" in vals or "company_id" in vals:
+            for job in self.filtered(lambda job: job.recruiter_id != old_recruiters[job]):
                 to_unsubscribe = [
                     partner
                     for partner in old_recruiters[job].user_partner_id.ids
@@ -378,7 +378,7 @@ class HrJob(models.Model):
         # Since the alias is created upon record creation, the default values do not reflect the current values unless
         # specifically rewritten
         # List of fields to keep synched with the alias
-        alias_fields = {'department_id', 'recruiter_id'}
+        alias_fields = {'department_id', 'recruiter_id', 'company_id'}
         if any(field for field in alias_fields if field in vals):
             for job in self:
                 alias_default_vals = job._alias_get_creation_values().get('alias_defaults', '{}')

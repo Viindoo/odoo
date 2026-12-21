@@ -9,8 +9,17 @@ class AccountEdiUBLCenEn16931(models.AbstractModel):
     _description = "UBL CEN-EN16931"
 
     # -------------------------------------------------------------------------
-    # EXPORT: NODES
+    # EXPORT
     # -------------------------------------------------------------------------
+
+    def _ubl_export_early_payment_discount_as(self, vals, base_line):
+        return 'allowances_charges'
+
+    def _ubl_export_global_discount_lines_as(self, vals, base_line):
+        return 'allowances_charges'
+
+    def _ubl_export_cash_rounding_as(self, vals, base_line):
+        return 'payable_rounding_amount'
 
     def _ubl_add_notes_nodes(self, vals):
         super()._ubl_add_notes_nodes(vals)
@@ -67,18 +76,6 @@ class AccountEdiUBLCenEn16931(models.AbstractModel):
         ):
             allowance_charge_reason_node['_text'] = allowance_charge_reason_node['_text'][:1024]
 
-    def _ubl_should_export_early_payment_discount_as_line(self, vals):
-        # Early payment discount lines should not appear as lines but as allowances/charges.
-        return False
-
-    def _ubl_should_export_global_discount_as_line(self, vals):
-        # Global discount lines should not appear as lines but as allowances/charges.
-        return False
-
-    def _ubl_should_export_cash_rounding_as_line(self, vals):
-        # Cash rounding lines should not appear as lines but in PayableRoundingAmount.
-        return False
-
     def _need_party_tax_scheme_nodes(self, vals):
         # [BR-O-03]/[BR-O-04]/[BR-O-05] no party tax scheme with "Not subject to VAT" VAT Category Code
         if (
@@ -91,19 +88,6 @@ class AccountEdiUBLCenEn16931(models.AbstractModel):
         ):
             return False
         return super()._need_party_tax_scheme_nodes(vals)
-
-    def _ubl_default_tax_category_grouping_key(self, base_line, tax_data, vals, currency):
-        # Recycling contribution taxes / excises should not appear anywhere as taxes but as allowances/charges.
-        # Cash rounding lines should not appear as lines but in PayableRoundingAmount.
-        # Since this method produces a default 0% tax automatically when no tax is set on the line by default,
-        # we have to do something here to avoid it.
-        if (
-            self._ubl_is_cash_rounding_base_line(base_line)
-            or self._ubl_is_recycling_contribution_tax(tax_data)
-            or self._ubl_is_excise_tax(tax_data)
-        ):
-            return
-        return super()._ubl_default_tax_category_grouping_key(base_line, tax_data, vals, currency)
 
     def _ubl_tax_totals_node_grouping_key(self, base_line, tax_data, vals, currency):
         tax_total_keys = super()._ubl_tax_totals_node_grouping_key(base_line, tax_data, vals, currency)
@@ -196,14 +180,14 @@ class AccountEdiUBLCenEn16931(models.AbstractModel):
         if has_service_outside_scope_of_tax and not has_only_service_outside_scope_of_tax:
             constraints['cen_en16931_tax_category_o'] = _("Taxes of category 'Service outside scope of tax' shall not be mixed with tax from other categories. You should split your invoice in two")
 
-        for party_node, role in (
-            (document_node['cac:AccountingSupplierParty'], 'supplier'),
-            (document_node['cac:AccountingCustomerParty'], 'customer'),
+        for party_node, role, translated_role in (
+            (document_node['cac:AccountingSupplierParty'], 'supplier', self.env._('supplier')),
+            (document_node['cac:AccountingCustomerParty'], 'customer', self.env._('customer')),
         ):
             # [BR-09] Seller postal address must contain Seller country code (BT-40).
             # [BR-11] Buyer postal address must contain Buyer country code (BT-55).
             if dict_to_xml(party_node['cac:Party']['cac:PostalAddress']['cac:Country']['cbc:IdentificationCode'], nsmap=nsmap, tag='cbc:IdentificationCode') is None:
-                constraints[f'cen_en16931_{role}_country'] = _("The country is required for the %s.", role)
+                constraints[f'cen_en16931_{role}_country'] = _("The country is required for the %s.", translated_role)
 
             # [BR-CO-09]-The Seller VAT identifier (BT-31), the Seller tax representative VAT identifier (BT-63)
             # and the Buyer VAT identifier (BT-48) shall have a prefix in accordance with ISO code ISO 3166-1
@@ -213,7 +197,7 @@ class AccountEdiUBLCenEn16931(models.AbstractModel):
                     tax_scheme_node['cac:TaxScheme']['cbc:ID']['_text'] == 'VAT'
                     and not tax_scheme_node['cbc:CompanyID']['_text'][:2].isalpha()
                 ):
-                    constraints[f'cen_en16931_{role}_vat_country_code'] = _("The VAT of the %s should be prefixed with its country code.", role)
+                    constraints[f'cen_en16931_{role}_vat_country_code'] = _("The VAT of the %s should be prefixed with its country code.", translated_role)
 
         # [BR-57]-Each Deliver to address (BG-15) shall contain a Deliver to country code (BT-80).
         if (
