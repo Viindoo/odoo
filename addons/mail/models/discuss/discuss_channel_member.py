@@ -2,7 +2,7 @@
 
 import logging
 import requests
-from datetime import timedelta
+from datetime import datetime, timedelta
 from markupsafe import Markup
 
 from odoo import api, fields, models, _
@@ -411,9 +411,7 @@ class DiscussChannelMember(models.Model):
         name_members_by_channel = {
             channel: channel.channel_name_member_ids for channel in self.channel_id
         }
-        members_by_channel = {
-            channel: self.filtered(lambda m: m.channel_id == channel) for channel in self.channel_id
-        }
+        members_by_channel = self.grouped('channel_id')
         res = super().unlink()
         stores = Store.Stores()
         for channel, members in name_members_by_channel.items():
@@ -449,7 +447,7 @@ class DiscussChannelMember(models.Model):
 
     def _set_cron_for_unmute(self):
         for member in self:
-            if member.mute_until_dt and member.mute_until_dt != -1:
+            if member.mute_until_dt and member.mute_until_dt != datetime.max:
                 self.env.ref("mail.ir_cron_discuss_channel_member_unmute")._trigger(member.mute_until_dt)
 
     @api.model

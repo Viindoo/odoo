@@ -1,6 +1,7 @@
 import copy
 import odoo
 
+from freezegun import freeze_time
 from unittest.mock import patch
 from odoo import fields
 from odoo.fields import Command
@@ -161,6 +162,44 @@ class TestPointOfSaleFlow(CommonPosTest):
             with refund_form.lines.edit(0) as line:
                 with self.assertRaises(ValidationError, msg="You cannot refund more than the original order."):
                     line.qty = -3
+
+    def test_backend_refund_edit_qty_keeps_refund_sign(self):
+        """ Editing the quantity of a backend refund line must keep the refund
+        amounts positive, like the lines created by refund(), so that the margin
+        of the refund stays negative."""
+        self.pos_config_usd.open_ui()
+        self.ten_dollars_with_10_incl.standard_price = 5
+        self.twenty_dollars_with_15_incl.standard_price = 10
+
+        order, _ = self.create_backend_pos_order({
+            'line_data': [
+                {'product_id': self.ten_dollars_with_10_incl.product_variant_id.id, 'qty': 6},
+                {'product_id': self.twenty_dollars_with_15_incl.product_variant_id.id, 'qty': 2},
+            ],
+            'payment_data': [
+                {'payment_method_id': self.cash_payment_method.id, 'amount': 100},
+            ]
+        })
+
+        refund_action = order.refund()
+        refund = self.env['pos.order'].browse(refund_action['res_id'])
+
+        with Form(refund) as refund_form:
+            with refund_form.lines.edit(0) as line:
+                line.qty = -1
+        refund = refund_form.save()
+
+        edited_line, untouched_line = refund.lines
+        self.assertAlmostEqual(edited_line.price_subtotal_incl, 10.0)
+        self.assertAlmostEqual(edited_line.price_subtotal, 9.09)
+        self.assertAlmostEqual(untouched_line.price_subtotal_incl, 40.0)
+        self.assertAlmostEqual(untouched_line.price_subtotal, 34.78)
+        self.assertAlmostEqual(refund.amount_total, -50.0)
+
+        refund._compute_total_cost_in_real_time()
+        self.assertAlmostEqual(edited_line.margin, -4.09)
+        self.assertAlmostEqual(untouched_line.margin, -14.78)
+        self.assertAlmostEqual(refund.margin, -18.87)
 
     def test_order_to_invoice_no_tax(self):
         order, _ = self.create_backend_pos_order({
@@ -954,6 +993,30 @@ class TestPointOfSaleFlow(CommonPosTest):
         order.cancel_order_from_pos()
         self.assertEqual(order.state, 'cancel')
 
+    def test_order_of_closed_session_keeps_preset_slot(self):
+        """Book a slot an hour later, close the session, then check the slot is still booked."""
+        preset = self.env['pos.preset'].create({'name': 'Delivery'})
+        slot = fields.Datetime.to_string(fields.Datetime.now() + timedelta(hours=1))
+        order, _ = self.create_backend_pos_order({
+            'order_data': {'preset_id': preset.id, 'preset_time': slot},
+        })
+        self.pos_config_usd.current_session_id.close_session_from_ui()
+        usage = preset.get_available_slots()['usage_utc']
+        self.assertEqual(usage[slot], [order.id])
+
+    def test_order_older_than_a_day_keeps_preset_slot(self):
+        """Book a slot in 3 days, then check 2 days later the slot is still booked."""
+        preset = self.env['pos.preset'].create({'name': 'Delivery'})
+        self.pos_config_usd.open_ui()
+        self.pos_config_usd.current_session_id.set_opening_control(0, None)
+        slot = fields.Datetime.to_string(fields.Datetime.now() + timedelta(days=3))
+        order, _ = self.create_backend_pos_order({
+            'order_data': {'preset_id': preset.id, 'preset_time': slot},
+        })
+        with freeze_time(fields.Datetime.now() + timedelta(days=2)):
+            usage = preset.get_available_slots()['usage_utc']
+        self.assertEqual(usage[slot], [order.id])
+
     def _create_and_invoice_order(self):
         current_session = self.pos_config_usd.current_session_id
         order = self.env["pos.order"].create({
@@ -1014,6 +1077,16 @@ class TestPointOfSaleFlow(CommonPosTest):
             blocked_bank.id,
             "Invoice should not use journal bank account when not allowed."
         )
+
+    def test_invoiced_order_keeps_preset_slot(self):
+        preset = self.env['pos.preset'].create({'name': 'Delivery'})
+        self.pos_config_usd.open_ui()
+        self.pos_config_usd.current_session_id.set_opening_control(0, None)
+        slot = fields.Datetime.to_string(fields.Datetime.now() + timedelta(days=1))
+        order = self._create_and_invoice_order().pos_order_ids
+        order.write({'preset_id': preset.id, 'preset_time': slot})
+        usage = preset.get_available_slots()['usage_utc']
+        self.assertEqual(usage[slot], [order.id])
 
     def test_invoice_rounding_overpaid_backend(self):
         rouding_method = self.env['account.cash.rounding'].create({
@@ -1809,3 +1882,39 @@ class TestPointOfSaleFlow(CommonPosTest):
         # Collect {notification name: message} of every notifications
         messages = {call.args[0]: call.args[1] for call in mock_notify.call_args_list}
         self.assertEqual(messages['SYNCHRONISATION'].get('deleted_record_ids'), {'pos.snooze': [snooze.id]})
+
+    def test_pos_invoice_in_multiple_active_company(self):
+        """ Invoicing with another active company uses the order company's receivable and reconciles the reversal. """
+        company_a = self.env.company
+        company_b = self.setup_other_company(name='Company B')['company']
+        partner_a = self.env['res.partner'].create({'name': 'Partner A'})
+        receivable_account = partner_a.with_company(company_a).property_account_receivable_id
+
+        self.pos_config_usd.open_ui()
+        session = self.pos_config_usd.current_session_id
+        self.twenty_dollars_with_15_incl.taxes_id = [Command.set(self.tax_fiften_incl.ids)]
+        order, _ = self.create_backend_pos_order({
+            'order_data': {
+                'partner_id': partner_a.id,
+            },
+            'line_data': [
+                {'product_id': self.twenty_dollars_with_15_incl.product_variant_id.id},
+            ],
+            'payment_data': [
+                {'payment_method_id': self.credit_payment_method.id, 'amount': 20},
+            ],
+        })
+        self.assertEqual(order.state, 'paid')
+        session.close_session_from_ui()
+        self.assertEqual(session.state, 'closed')
+
+        order.with_context(allowed_company_ids=[company_b.id, company_a.id]).action_pos_order_invoice()
+
+        reversal_line = order.reversed_move_ids.line_ids.filtered(lambda l: l.account_id == receivable_account)
+        transfer_line = reversal_line.reconciled_lines_ids
+        invoice_line = order.account_move.line_ids.filtered(lambda l: l.display_type == 'payment_term')
+        self.assertRecordValues(transfer_line + reversal_line + invoice_line, [
+            {'account_id': receivable_account.id, 'reconciled': True, 'reconciled_lines_ids': reversal_line.ids, 'amount_residual': 0.0},
+            {'account_id': receivable_account.id, 'reconciled': True, 'reconciled_lines_ids': transfer_line.ids, 'amount_residual': 0.0},
+            {'account_id': receivable_account.id, 'reconciled': False, 'reconciled_lines_ids': [], 'amount_residual': 20.0},
+        ])

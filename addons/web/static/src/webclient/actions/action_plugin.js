@@ -13,6 +13,7 @@ import { useBus, useService } from "@web/core/utils/hooks";
 import { View, ViewNotFoundError } from "@web/views/view";
 import { ActionDialog } from "./action_dialog";
 import { ReportAction } from "./reports/report_action";
+import { ServerActionConfirmationDialog } from "./server_action_confirmation_dialog";
 import { UPDATE_METHODS } from "@web/core/orm_plugin";
 import { CallbackRecorder } from "@web/search/action_hook";
 import { ControlPanel } from "@web/search/control_panel/control_panel";
@@ -132,6 +133,8 @@ const DIALOG_SIZES = {
 export class ControllerNotFoundError extends Error {}
 
 export class InvalidButtonParamsError extends Error {}
+
+export class ServerActionFromUrlError extends Error {}
 
 // -----------------------------------------------------------------------------
 // ActionManager
@@ -969,6 +972,7 @@ export function useActionManager(router = _router) {
                 bus.trigger("WEBCLIENT:LOAD_DEFAULT_APP");
             }
         };
+        controller.config.onLoadError = () => _recoverFromControllerError(controller);
         controller.config.isReloadingController = controller === controllerStack.at(-1);
 
         class ControllerComponent extends Component {
@@ -1037,29 +1041,7 @@ export function useActionManager(router = _router) {
                     removeDialogFn?.();
                     return;
                 }
-                const index = controllerStack.findIndex((ct) => ct.jsId === controller.jsId);
-                if (index > 0) {
-                    // The error occurred while rendering an existing controller,
-                    // so go back to the previous controller, of the current faulty one.
-                    // This occurs when clicking on a breadcrumbs.
-                    return _restore(controllerStack[index - 1].jsId, { keepDialogs: true });
-                }
-                if (index === 0) {
-                    // No previous controller to restore, so do nothing but display the error
-                    return;
-                }
-                const lastController = controllerStack.at(-1);
-                if (lastController) {
-                    if (lastController.jsId !== controller.jsId) {
-                        // the error occurred while rendering a new controller,
-                        // so go back to the last non faulty controller
-                        // (the error will be shown anyway as the promise
-                        // has been rejected)
-                        return _restore(lastController.jsId, { keepDialogs: true });
-                    }
-                } else {
-                    bus.trigger("ACTION_MANAGER:UPDATE", {});
-                }
+                return _recoverFromControllerError(controller);
             }
             onMounted() {
                 if (action.target === "new") {
@@ -1507,6 +1489,34 @@ export function useActionManager(router = _router) {
      * @returns {Promise<void>}
      */
     async function _executeServerAction(action, options) {
+        if (options.loadState) {
+            const storageKey = `web.server_actions_without_confirmation_${user.userId}`;
+            const allowedActionIds = JSON.parse(browser.localStorage.getItem(storageKey) || "[]");
+            if (!allowedActionIds.includes(action.id)) {
+                const confirmed = await new Promise((resolve) => {
+                    dialogService.add(
+                        ServerActionConfirmationDialog,
+                        {
+                            actionName: action.name,
+                            confirm: (dontAskAgain) => {
+                                if (dontAskAgain) {
+                                    allowedActionIds.push(action.id);
+                                    browser.localStorage.setItem(
+                                        storageKey,
+                                        JSON.stringify(allowedActionIds)
+                                    );
+                                }
+                                resolve(true);
+                            },
+                        },
+                        { onClose: () => resolve(false) }
+                    );
+                });
+                if (!confirmed) {
+                    throw new ServerActionFromUrlError();
+                }
+            }
+        }
         const runProm = rpc("/web/action/run", {
             action_id: action.id,
             context: makeContext([user.context, action.context]),
@@ -1802,6 +1812,38 @@ export function useActionManager(router = _router) {
     }
 
     /**
+     * Brings the action container back to an unbroken state after the given
+     * controller failed to render or to load its data.
+     *
+     * @param {Object} controller
+     */
+    function _recoverFromControllerError(controller) {
+        const index = controllerStack.findIndex((ct) => ct.jsId === controller.jsId);
+        if (index > 0) {
+            // The error occurred while rendering an existing controller,
+            // so go back to the previous controller, of the current faulty one.
+            // This occurs when clicking on a breadcrumbs.
+            return _restore(controllerStack[index - 1].jsId, { keepDialogs: true });
+        }
+        if (index === 0) {
+            // No previous controller to restore, so do nothing but display the error
+            return;
+        }
+        const lastController = controllerStack.at(-1);
+        if (lastController) {
+            if (lastController.jsId !== controller.jsId) {
+                // the error occurred while rendering a new controller,
+                // so go back to the last non faulty controller
+                // (the error will be shown anyway as the promise
+                // has been rejected)
+                return _restore(lastController.jsId, { keepDialogs: true });
+            }
+        } else {
+            bus.trigger("ACTION_MANAGER:UPDATE", {});
+        }
+    }
+
+    /**
      * Restores a controller from the controller stack given its id. Typically,
      * this function is called when clicking on the breadcrumbs. If no id is given
      * restores the previous controller from the stack (penultimate).
@@ -1885,9 +1927,13 @@ export function useActionManager(router = _router) {
             } else {
                 options.newStack = newStack;
             }
+            options.loadState = true;
             try {
                 await doAction(actionRequest, options);
             } catch (error) {
+                if (error instanceof ServerActionFromUrlError) {
+                    return false;
+                }
                 if (
                     error.exceptionName === "odoo.addons.web.controllers.action.MissingActionError"
                 ) {
