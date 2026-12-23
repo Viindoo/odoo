@@ -124,6 +124,10 @@ class StockRule(models.Model):
     def _get_stock_move_values(self, product_id, product_qty, product_uom, location_id, name, origin, company_id, values):
         res = super()._get_stock_move_values(product_id, product_qty, product_uom, location_id, name, origin, company_id, values)
         res['production_group_id'] = values.get('production_group_id')
+        # sudo: a procurement coming from another company carries a line the user may not have access to
+        bom_line = self.env['mrp.bom.line'].sudo().browse(res.get('bom_line_id'))
+        if bom_line.company_id.id not in (False, res['company_id']):
+            res['bom_line_id'] = False
         return res
 
     def _get_moves_to_assign_domain(self, company_id):
@@ -247,6 +251,9 @@ class StockRule(models.Model):
         new_move_vals = super()._push_prepare_move_copy_values(move_to_copy, new_date)
         new_move_vals['production_group_id'] = move_to_copy.production_group_id.id if move_to_copy.production_id else False
         new_move_vals['production_id'] = False
+        # sudo: the line of the pushed move can belong to a company the user has no access to
+        if move_to_copy.sudo().bom_line_id.company_id.id not in (False, new_move_vals['company_id']):
+            new_move_vals['bom_line_id'] = False
         return new_move_vals
 
 
