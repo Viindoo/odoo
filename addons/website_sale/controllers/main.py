@@ -138,7 +138,11 @@ class WebsiteSale(payment_portal.PaymentPortal):
         # OrderBy will be parsed in orm and so no direct sql injection
         # id is added to be sure that order is a unique sort key
         order = post.get("order") or self.env.website.shop_default_sort
-        return "is_published desc, %s, id desc" % order
+        if request.env.user._is_internal():
+            # Only internal users see unpublished products: show the published ones first
+            return "is_published desc, %s, id desc" % order
+        # Leading with `is_published` would prevent the use of an index for the sort
+        return "%s, id desc" % order
 
     def _add_search_subdomains_hook(self, _search):
         return []
@@ -341,6 +345,7 @@ class WebsiteSale(payment_portal.PaymentPortal):
             # - The category's parents (if any) weren't included in the path.
             if not_reload_request and path != request.httprequest.path:
                 url = urlparse(request.httprequest.url)
+                path = self.env["ir.http"]._url_for(path)
                 return request.redirect(url._replace(path=path).geturl(), code=301)
 
         try:
@@ -476,7 +481,8 @@ class WebsiteSale(payment_portal.PaymentPortal):
         IN_MAX = 10_000
         if search_term and product_count <= IN_MAX:
             filters_ids = (
-                self.env["product.template"]
+                self
+                .env["product.template"]
                 ._search(filters_domain, limit=IN_MAX + 1)
                 .get_result_ids()
             )
@@ -1915,7 +1921,8 @@ class WebsiteSale(payment_portal.PaymentPortal):
         sale_order_id = request.session.get("sale_last_order_id")
         if sale_order_id:
             sale_order = self.env["sale.order"].sudo().browse(sale_order_id)
-            filename = "%s.pdf" % (f"Order - {sale_order.name}" or "Order")
+            order_name = sale_order.name
+            filename = "%s.pdf" % (f"Order - {order_name}" if order_name else "Order")
             pdf, _ = (
                 self
                 .env["ir.actions.report"]
@@ -2196,4 +2203,6 @@ class WebsiteSale(payment_portal.PaymentPortal):
         for pa, pavs in grouped_attributes_values.items():
             query[slug(pa)] = ",".join([slug(pav) for pav in pavs])
         url = urlparse(request.httprequest.url)
-        return url._replace(query=urlencode(query, doseq=True)).geturl()
+        return url._replace(
+            path=self.env["ir.http"]._url_for(url.path), query=urlencode(query, doseq=True)
+        ).geturl()
