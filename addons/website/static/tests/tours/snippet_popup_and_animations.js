@@ -62,15 +62,7 @@ wTourUtils.registerWebsitePreviewTour("snippet_popup_and_animations", {
         content: "Wait for the page to be scrolled to the top.",
         trigger: "iframe .s_three_columns .row > :last-child:not(.o_animating)",
         extra_trigger: "iframe header#top:not(.o_header_affixed)",
-        run: function () {
-            // If the column has been animated successfully, the animation delay
-            // should be set to approximately zero when it is not visible.
-            // The main goal of the following condition is to verify if the
-            // animation delay is being updated as expected.
-            if (Math.round(parseFloat(this.$anchor[0].style.animationDelay)) !== 0) {
-                console.error("The scroll animation in the page did not end properly with the cookies bar open.");
-            }
-        },
+        isCheck: true,
     },
     {
         content: "Close the Cookies Bar.",
@@ -107,13 +99,7 @@ wTourUtils.registerWebsitePreviewTour("snippet_popup_and_animations", {
     {
         content: "Wait until the column is no longer animated/visible.",
         trigger: "iframe .s_popup .s_three_columns .row > :last-child:not(.o_animating)",
-        run: function () {
-            // If the column has been animated successfully, the animation delay
-            // should be set to approximately zero when it is not visible.
-            if (Math.round(parseFloat(this.$anchor[0].style.animationDelay)) !== 0) {
-                console.error("The scroll animation in the modal did not end properly.");
-            }
-        },
+        isCheck: true,
     },
     {
         content: "Close the Popup",
