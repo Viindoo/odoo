@@ -828,6 +828,7 @@ class TestSaleMRPAngloSaxonValuation(TestSaleStockCommon, ValuationReconciliatio
         })
         components = self.compo01 | self.compo02
         components.standard_price = 10
+        components.with_company(other_company).standard_price = 10
         self.env['mrp.bom'].create({
             'product_tmpl_id': self.kit.product_tmpl_id.id,
             'company_id': False,
