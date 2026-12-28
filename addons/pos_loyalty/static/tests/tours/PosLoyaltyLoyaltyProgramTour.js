@@ -212,11 +212,13 @@ registry.category("web_tour.tours").add("PosLoyaltyDontGrantPointsForRewardOrder
             ProductScreen.confirmOpeningPopup(),
             ProductScreen.clickHomeCategory(),
 
-            ProductScreen.clickPartnerButton(),
-            ProductScreen.clickCustomer("AAA Test Partner"),
-
+            // The customer comes after the products: adding a product while the card of the
+            // customer is still loading makes the points be reset and loaded again, and
+            // clicking on the reward button meanwhile opens nothing.
             ProductScreen.addOrderline("Desk Organizer", "1"),
             ProductScreen.addOrderline("Whiteboard Pen", "1"),
+            ProductScreen.clickPartnerButton(),
+            ProductScreen.clickCustomer("AAA Test Partner"),
 
             PosLoyalty.isRewardButtonHighlighted(true),
             PosLoyalty.claimReward("100% on the cheapest product"),
