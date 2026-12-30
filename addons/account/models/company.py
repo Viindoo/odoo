@@ -229,6 +229,7 @@ class ResCompany(models.Model):
         compute='_compute_vat_disabled',
         inverse='_inverse_vat_disabled',
         store=True,
+        recursive=True,
     )
     vat_disabled_available = fields.Boolean(
         string="'Not Subject to VAT' Available",
@@ -397,6 +398,7 @@ class ResCompany(models.Model):
         use batch_payment_sequence_id to get it (eventually create it first): e.g BATCH/2024/00001
         '''
         self.ensure_one()
+        self.sudo()._create_batch_payment_sequence()
         return self.sudo().batch_payment_sequence_id.next_by_id()
 
     def _get_company_root_delegated_field_names(self):
@@ -503,7 +505,7 @@ class ResCompany(models.Model):
         for company in self:
             company.vat_disabled_available = 'EU' in company.account_fiscal_country_group_codes or company.country_code == 'CH'
 
-    @api.depends('parent_id')
+    @api.depends('parent_id.vat_disabled')
     def _compute_vat_disabled(self):
         for company in self:
             if company.parent_id:

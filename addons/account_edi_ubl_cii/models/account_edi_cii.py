@@ -45,13 +45,11 @@ class AccountEdiCii(models.AbstractModel):
         self._cii_extract_early_pay_discount_lines(vals)
 
         # [BR-IC-11] An intra-community supply needs a delivery date (BT-72) or an invoicing period (BG-14).
-        # The invoicing period is only exported when every line has a start and an end date: it then goes from the
-        # earliest start to the latest end, so that it contains every line period (PEPPOL-EN16931-R110/R111), and
-        # the delivery date is not needed. The due date is never used: it is a payment deadline, not a period end.
-        line_periods = [(base_line.get('deferred_start_date'), base_line.get('deferred_end_date')) for base_line in vals['base_lines']]
-        if line_periods and all(start_date and end_date for start_date, end_date in line_periods):
-            start_dates, end_dates = zip(*line_periods)
-            self._cii_add_values_billing_dates(vals, min(start_dates), max(end_dates))
+        # When every line has a period, the invoicing period is exported and the delivery date is not needed.
+        # The due date is never used: it is a payment deadline, not a period end.
+        start_date, end_date = self._get_invoice_period_dates(vals['base_lines'])
+        if start_date or end_date:
+            self._cii_add_values_billing_dates(vals, start_date, end_date)
             self._cii_add_values_delivery_date(vals, None)
         else:
             self._cii_add_values_billing_dates(vals, None, None)
@@ -483,11 +481,7 @@ class AccountEdiCii(models.AbstractModel):
         invoice = vals['invoice']
         supplier = vals['supplier']
         commercial_partner = supplier.commercial_partner_id
-        scheme_id = None
-        legal_organization_val = False
-        if siret := commercial_partner._get_additional_identifier('FR_SIRET'):
-            scheme_id = "0002"
-            legal_organization_val = siret[:9]
+        legal_organization_values = self._cii_get_partner_legal_organization_values(vals, commercial_partner)
         supplier_vat = invoice.fiscal_position_id.foreign_vat or commercial_partner.vat
         if self._cii_is_vat_void(supplier_vat):
             supplier_vat = None
@@ -498,8 +492,7 @@ class AccountEdiCii(models.AbstractModel):
         return self._cii_get_partner_trade_party_node(vals, {
             'gln': supplier.global_location_number or (supplier.routing_endpoint if supplier.routing_scheme == '0088' else None),
             'name': supplier.name,
-            'partner_specified_legal_organization': legal_organization_val,
-            'partner_specified_legal_organization_scheme': scheme_id,
+            **legal_organization_values,
             'contact_values': {
                 'name': supplier.name,
                 'phone': supplier.phone,
@@ -517,6 +510,29 @@ class AccountEdiCii(models.AbstractModel):
             'partner_tax_registration': supplier_vat,
             'extra_partner_tax_registrations': seller_extra_tax_registrations,
         })
+
+    def _cii_get_partner_legal_organization_values(self, vals, commercial_partner):
+        """ French partners are identified by their SIREN (scheme 0002), as required by BR-FR-10.
+        Chorus Pro (manual Factur-X upload) only accepts a SIRET there, so we use it (scheme 0009)
+        when the customer is behind Chorus Pro.
+        """
+        if siret := commercial_partner._get_additional_identifier('FR_SIRET'):
+            if self._cii_is_customer_behind_chorus_pro(vals):
+                return {
+                    'partner_specified_legal_organization': siret,
+                    'partner_specified_legal_organization_scheme': '0009',
+                }
+            return {
+                'partner_specified_legal_organization': siret[:9],
+                'partner_specified_legal_organization_scheme': '0002',
+            }
+        return {
+            'partner_specified_legal_organization': False,
+            'partner_specified_legal_organization_scheme': None,
+        }
+
+    def _cii_is_customer_behind_chorus_pro(self, vals):
+        return self.env['account.edi.xml.ubl_bis3']._is_customer_behind_chorus_pro(vals['customer'].commercial_partner_id)
 
     def _cii_get_partner_trade_party_node(self, vals, partner_values):
         tax_registrations = partner_values.get('extra_partner_tax_registrations', [])
@@ -577,17 +593,12 @@ class AccountEdiCii(models.AbstractModel):
     def _cii_get_buyer_trade_party_node(self, vals):
         customer = vals['customer']
         commercial_partner = customer.commercial_partner_id
-        scheme_id = None
-        legal_organization_val = False
-        if siret := commercial_partner._get_additional_identifier('FR_SIRET'):
-            scheme_id = "0002"
-            legal_organization_val = siret[:9]
+        legal_organization_values = self._cii_get_partner_legal_organization_values(vals, commercial_partner)
         buyer_vat = customer.vat if not self._cii_is_vat_void(customer.vat) else None
         return self._cii_get_partner_trade_party_node(vals, {
             'gln': commercial_partner.global_location_number or (commercial_partner.routing_endpoint if commercial_partner.routing_scheme == '0088' else None),
             'name': commercial_partner.name,
-            'partner_specified_legal_organization': legal_organization_val,
-            'partner_specified_legal_organization_scheme': scheme_id,
+            **legal_organization_values,
             'contact_values': {
                 'name': customer.name or commercial_partner.name,
                 'phone': customer.phone,

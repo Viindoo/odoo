@@ -238,6 +238,10 @@ class AccountMove(models.Model):
                     collected_amounts[percent] = float(collected_amounts.get(percent, 0)) + float(payment_info.get('amount', 0))
         return collected_amounts
 
+    def _get_peppol_move_state_responses(self):
+        # EXTENDS account_peppol: only keep the regular Peppol responses, see `_pdp_get_response_status` for flow 2
+        return super()._get_peppol_move_state_responses().filtered(lambda r: not r.pdp_flow_number)
+
     def _pdp_get_response_status(self):
         """Return the PDP response status of the message"""
         self.ensure_one()
@@ -260,12 +264,17 @@ class AccountMove(models.Model):
         if not tax_extract_responses and self.partner_id.commercial_partner_id.routing_scheme == '0225':
             return 'in_progress'
         states = set(tax_extract_responses.mapped('response_code'))
-        if {'refused', 'RE'} & states:
+        # We prioritize 500 (admissible / 'AB') over 501 (inadmissible 'RE') in case we get both.
+        # This is because sometimes there is an error during the sending after the PPF received the message.
+        # Then they send us a 500 / 'admissible' while the PPF message is still "processing" on IAP side.
+        if 'refused' in states:
             state = 'error'
         elif 'AP' in states:
             state = 'done'
         elif 'AB' in states:
             state = 'sent'
+        elif 'RE' in states:
+            state = 'error'
         else:
             state = False
         return state
