@@ -300,6 +300,11 @@
             $('.oe_login_form input[name="redirect"]').val("/shop/cart");
             $('.oe_login_form').submit();
         },
+    },
+    {
+        content: "Wait for the cart page the login redirects to",
+        trigger: '.oe_website_sale .oe_cart',
+        isCheck: true,
     }]});
 
     registry.category("web_tour.tours").add('website_sale_tour_2', {
