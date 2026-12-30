@@ -135,6 +135,31 @@ class TestL10nFrPdpXml(TestL10nFrPdpCommon):
         self._send_patched(credit_note)
         self._assert_invoice_ubl_file(credit_note, "ubl_21_fr_out_credit_note")
 
+    def test_export_paid_credit_note_round_globally(self):
+        """ [BR-FR-CO-09] The tax rounding delta of a paid document must be on its lines, not in PayableRoundingAmount. """
+        self.env.company.tax_calculation_rounding_method = 'round_globally'
+        tax = self.env['account.chart.template'].ref('tva_normale')
+        tax.price_include_override = 'tax_included'
+        invoice = self._create_french_invoice(invoice_line_ids=[
+            Command.create({
+                'product_id': self.product_a.id,
+                'price_unit': 10.0,
+                'tax_ids': [Command.set(tax.ids)],
+            })
+            for _i in range(2)
+        ])
+        invoice.action_post()
+        self.env['account.move.reversal'].with_company(self.company).create({
+            'move_ids': [Command.set(invoice.ids)],
+            'date': invoice.invoice_date,
+            'journal_id': invoice.journal_id.id,
+        }).reverse_moves()
+        credit_note = invoice.reversal_move_ids
+        credit_note.action_post()
+        self.assertEqual(credit_note.payment_state, 'paid')
+        self._send_patched(credit_note)
+        self._assert_invoice_ubl_file(credit_note, "ubl_21_fr_out_credit_note_paid_round_globally")
+
     def test_export_invoice_partner_fr_b2g(self):
         if self.env['ir.module.module']._get('l10n_fr_facturx_chorus_pro').state != 'installed':
             self.skipTest("'l10n_fr_facturx_chorus_pro' is not installed")
@@ -389,6 +414,21 @@ class TestL10nFrPdpXml(TestL10nFrPdpCommon):
             'peppol_eas': '0225',
             'peppol_endpoint': '334175221_33417522105821',
         }])
+        self.assertTrue(invoice.pdp_can_send_response)
+
+    def test_import_retrieve_partner_from_sender_identifier_case_insensitive(self):
+        """ Peppol identifiers are case insensitive and the envelope one comes lowercased from the proxy:
+        a partner whose endpoint only differs by its case must be kept, and no duplicate created.
+        """
+        self.partner_a.peppol_eas = '0225'
+        self.partner_a.peppol_endpoint = '334175221_CDVTRF'
+        partner_count = self.env['res.partner'].search_count([])
+        invoice = self._import_invoice_from_pdp(
+            'ubl_21_fr_in_partial_invoice_retrieve_partner_siret', 'sender-uuid-case', sender='0225:334175221_cdvtrf',
+        )
+        self.assertEqual(invoice.partner_id, self.partner_a)
+        self.assertEqual(self.env['res.partner'].search_count([]), partner_count)
+        self.assertRecordValues(self.partner_a, [{'peppol_eas': '0225', 'peppol_endpoint': '334175221_CDVTRF'}])
         self.assertTrue(invoice.pdp_can_send_response)
 
 # Tests below tests unusuals invoice line.
