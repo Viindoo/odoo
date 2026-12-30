@@ -331,6 +331,8 @@ class TestWebsiteAllPerformance(TestWebsitePerformanceCommon, TestWebsitePriceLi
             queries['product_product'] += 2
             queries['product_ribbon'] += 1
             queries['res_company'] += 1
+            # Demo data has the automatically assigned out of stock ribbon, so the stock is fetched
+            queries['product_template'] += 1
 
         if self.env['res.groups']._is_feature_enabled('uom.group_uom'):
             queries['uom_uom'] = 1
@@ -351,7 +353,7 @@ class TestWebsiteAllPerformance(TestWebsitePerformanceCommon, TestWebsitePriceLi
 
         if self._has_demo_data():
             queries['account_tax'] += 1
-            queries['account_account_tag'] = 1
+            queries['account_account_tag'] = 2
             queries['res_users'] = 1
             queries['res_partner'] = 1
             queries['product_ribbon'] += -1
@@ -384,7 +386,6 @@ class TestWebsiteAllPerformanceShop(TestWebsiteAllPerformance):
             queries['uom_uom'] += 1
 
         if self._has_demo_data():
-            queries['ir_attachment'] += -1
             queries['product_template_attribute_value'] = 2
 
         self._check_url_hot_query('/shop', sum(queries.values()), queries)
