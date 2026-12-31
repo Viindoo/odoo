@@ -604,7 +604,7 @@ class AccountEdiCii(models.AbstractModel):
         legal_organization_values = self._cii_get_partner_legal_organization_values(vals, commercial_partner)
         buyer_vat = customer.vat if not self._cii_is_vat_void(customer.vat) else None
         return self._cii_get_partner_trade_party_node(vals, {
-            'gln': customer.peppol_endpoint if customer.peppol_eas == '0088' else None,
+            'gln': commercial_partner.peppol_endpoint if commercial_partner.peppol_eas == '0088' else None,
             'name': commercial_partner.name,
             **legal_organization_values,
             'contact_values': {
@@ -634,9 +634,13 @@ class AccountEdiCii(models.AbstractModel):
 
     def _cii_get_ship_to_trade_party_node(self, vals):
         partner_shipping = vals['partner_shipping']
+        if partner_shipping.name:
+            name = partner_shipping.display_name
+        else:
+            name = partner_shipping.commercial_partner_id.display_name
         return self._cii_get_partner_trade_party_node(vals, {
             'gln': 'global_location_number' in partner_shipping._fields and partner_shipping.global_location_number,
-            'name': partner_shipping.name,
+            'name': name,
             'partner_specified_legal_organization': False,
             'partner_specified_legal_organization_scheme': None,
             'contact_values': {
