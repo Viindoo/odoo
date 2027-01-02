@@ -1952,6 +1952,32 @@ test("show warning when blur hardware acceleration is not available", async () =
     await contains(".o-discuss-BlurPerformanceWarning-button", { count: 0 });
 });
 
+test("outdated voice activation setups release the microphone", async () => {
+    patchWithCleanup(window.AudioWorklet.prototype, { addModule: () => new Promise(() => {}) });
+    const micClones = [];
+    patchWithCleanup(MediaStreamTrack.prototype, {
+        clone() {
+            const track = super.clone();
+            micClones.push(track);
+            return track;
+        },
+    });
+    const pyEnv = await startServer();
+    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
+    const env = await start();
+    const rtc = env.services["discuss.rtc"];
+    await openDiscuss(channelId);
+    await click("[title='Start Call']");
+    await waitUntil(() => micClones.length === 1);
+    rtc.linkVoiceActivation();
+    await waitUntil(() => micClones.length === 2);
+    expect(micClones[0].readyState).toBe("ended");
+    expect(micClones[1].readyState).toBe("live");
+    await click("[title='Disconnect']");
+    await contains(".o-discuss-Call", { count: 0 });
+    expect(micClones[1].readyState).toBe("ended");
+});
+
 test("camera turns on without blur when the blur model fails", async () => {
     patchWithCleanup(browser.navigator.mediaDevices, {
         getUserMedia(constraints) {
@@ -1993,5 +2019,42 @@ test("camera turns on without blur when the blur model fails", async () => {
     await click("button[title='Turn camera on']");
     await waitFor(".o_notification:has(:text('Background blur could not be loaded'))");
     await waitFor("button[title='Stop camera']");
-    await waitForSteps(["warn: Blur model unavailable", "blur model closed"]);
+    await expect.waitForSteps(["warn: Blur model unavailable", "blur model closed"]);
+});
+
+test("another member leaving a call before we join removes their card when logRtc is enabled", async () => {
+    const pyEnv = await startServer();
+    const partnerId = pyEnv["res.partner"].create({ name: "Bob" });
+    const channelId = pyEnv["discuss.channel"].create({ name: "General" });
+    const memberId = pyEnv["discuss.channel.member"].create({
+        channel_id: channelId,
+        partner_id: partnerId,
+    });
+    const rtcSessionId = pyEnv["discuss.channel.rtc.session"].create({
+        channel_id: channelId,
+        channel_member_id: memberId,
+    });
+    pyEnv["discuss.channel"].write([channelId], {
+        rtc_session_ids: [rtcSessionId],
+    });
+
+    const env = await start();
+    env.services["discuss.rtc"].store.settings.logRtc = true;
+    await openDiscuss(channelId);
+    await contains(".o-discuss-CallParticipantCard");
+
+    pyEnv["bus.bus"]._sendone(
+        pyEnv["discuss.channel"].search_read([["id", "=", channelId]])[0],
+        "mail.record/insert",
+        {
+            "discuss.channel": [
+                {
+                    id: channelId,
+                    rtc_session_ids: [["DELETE", rtcSessionId]],
+                },
+            ],
+        }
+    );
+
+    await contains(".o-discuss-CallParticipantCard", { count: 0 });
 });
